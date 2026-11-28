@@ -22,6 +22,11 @@ button{cursor:pointer;font-weight:bold}
 #accountName{font-weight:bold;color:#eadcff}
 #accountCaption{font-size:11px;color:#a99ab8;margin-top:3px}
 #ownerPanel{display:none}
+.userCard{border-top:1px solid #382b46;padding:12px 0;display:grid;grid-template-columns:42px 1fr;gap:10px}
+.userCard img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.userActions{grid-column:1/-1;display:flex;gap:7px;flex-wrap:wrap}
+.userActions select,.userActions input{width:auto;min-width:110px;margin:0;padding:9px}
+.userActions button{padding:9px}
 .adminRow{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:center;margin:10px 0}
 .adminRow select,.adminRow input{margin:0;min-width:0}
 @media(max-width:560px){.adminRow{grid-template-columns:1fr 1fr}.adminRow button{grid-column:span 2}}
@@ -89,14 +94,24 @@ footer{text-align:center;color:#766b80;padding:30px;font-size:12px}
 </form>
 <div id="adminPlayers" class="sub">Loading player records…</div>
 <div id="adminStatus" class="sub" aria-live="polite"></div>
+<hr style="border-color:#382b46;margin:22px 0">
+<h3>User Management</h3>
+<p class="sub">Manage member accounts, staff roles, temporary bans and messages. Profile details are visible to authorized staff.</p>
+<div id="userStatus" class="sub" aria-live="polite">Loading members…</div>
+<div id="userList"></div>
+<h3>Send a message</h3>
+<select id="messageRecipient"><option value="">Choose a member…</option></select>
+<textarea id="messageBody" maxlength="1000" placeholder="Write an in-site message…" style="width:100%;min-height:85px;background:#1a1425;color:white;border:1px solid #49345f;border-radius:9px;padding:12px"></textarea>
+<button type="button" id="sendMessage">Send message</button>
+<div id="messageStatus" class="sub" aria-live="polite"></div>
 </div>
 <div class="panel" id="terms">
 <h3>Terms &amp; Privacy Notice</h3>
 <p class="sub">Last updated: 28 November 2026</p>
 <p><strong>1. Using ACRO TIERS</strong><br>ACRO TIERS displays Minecraft player rankings and tier information. Please use the site respectfully and do not submit false, abusive, or misleading player information.</p>
-<p><strong>2. Google sign-in and account information</strong><br>If you choose to sign in with Google, Google shares basic profile information with this site, such as your name, email address, profile picture, and a Google account identifier. We use this information to sign you in and show your profile on ACRO TIERS. This does <strong>not</strong> give ACRO TIERS access to your Gmail, Google Drive, contacts, passwords, or your entire Google account. We do not ask for your Google password.</p>
+<p><strong>2. Google sign-in and account information</strong><br>If you choose to sign in with Google, Google shares basic profile information with this site, such as your name, email address, profile picture, account identifier, and last sign-in time. Authorized site staff can view these details for account moderation, roles, bans, and in-site messages. We use this information to sign you in and show your profile on ACRO TIERS. This does <strong>not</strong> give ACRO TIERS access to your Gmail, Google Drive, contacts, passwords, or your entire Google account. We do not ask for your Google password.</p>
 <p><strong>3. Public rankings</strong><br>Player names, platforms, game modes, and tiers displayed on the leaderboard may be visible to anyone who visits the site. Do not include private or sensitive information in player names.</p>
-<p><strong>4. Ranking management</strong><br>Only the site owner is permitted to add, edit, or remove ranking records. Signing in does not give ordinary users permission to change tiers.</p>
+<p><strong>4. Ranking and account management</strong><br>The owner, admins, and moderators have different permissions to manage rankings and member accounts. Staff may view basic Google profile details, assign permitted roles, issue permitted temporary bans, and send in-site messages. Only the owner can change staff roles or issue permanent bans. Bans restrict access to member features on this website; they do not disable a Google account.</p>
 <p><strong>5. Data and security</strong><br>Sign-in is handled by Google Firebase Authentication. Ranking records are stored using Firebase Firestore. We take reasonable steps to restrict ranking changes to the site owner, but no online service can guarantee absolute security.</p>
 <p><strong>6. Your choice</strong><br>Signing in is optional for viewing public rankings. You can sign out at any time. If you do not agree to these terms, do not sign in.</p>
 <p><strong>7. Changes and contact</strong><br>These terms may be updated as the site changes. Continued use after an update means you accept the revised terms. For questions or data requests, contact the ACRO TIERS site owner through the channel where you received this site.</p>
@@ -175,7 +190,7 @@ render();
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
   import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-  import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, updateDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+  import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, updateDoc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyDYukgBhdPfsSy9coS3SRZgSEQdlrbwxoU",
@@ -191,7 +206,7 @@ render();
   const googleProvider = new GoogleAuthProvider();
   const db = getFirestore(app);
   const ownerUid = "rJIbifrRsfZenGymonKFrR8sySM2";
-  let isOwner = false;
+  let isOwner = false;\n  let currentUser = null;\n  let currentRole = "member";\n  let memberCache = [];\n  let stopUsersListener = null;
   const ownerPanel = document.getElementById("ownerPanel");
   const adminPlayers = document.getElementById("adminPlayers");
   const adminStatus = document.getElementById("adminStatus");
@@ -294,29 +309,110 @@ render();
     render();
   });
 
-  onAuthStateChanged(auth, (user) => {
-    isOwner = !!user && user.uid === ownerUid;
-    ownerPanel.style.display = isOwner ? "block" : "none";
-    if (user) {
-      const displayName = user.displayName || "Google user";
-      authStatus.textContent = isOwner ? "Signed in · Owner" : "Signed in";
-      accountName.textContent = "Signed in as " + displayName;
-      accountProfile.style.display = "flex";
-      if (user.photoURL) {
-        accountPhoto.src = user.photoURL;
-        accountPhoto.hidden = false;
-      } else {
-        accountPhoto.hidden = true;
+
+  const userList = document.getElementById("userList");
+  const userStatus = document.getElementById("userStatus");
+  const messageRecipient = document.getElementById("messageRecipient");
+  const messageBody = document.getElementById("messageBody");
+  const messageStatus = document.getElementById("messageStatus");
+  const canManageUsers = () => ["owner","admin","mod"].includes(currentRole);
+  const canManageBans = () => ["owner","admin","mod"].includes(currentRole);
+  const usersRef = collection(db,"users");
+  function renderUsers(){
+    userList.innerHTML = memberCache.map(u => {
+      const isSelf = currentUser && u.uid === currentUser.uid;
+      const isStaff = ["owner","admin","mod"].includes(u.role);
+      const canBanThis = !isSelf && (currentRole==="owner" || (currentRole==="admin" && !["owner","admin"].includes(u.role)) || (currentRole==="mod" && !isStaff));
+      const roleControl = currentRole==="owner" && !isSelf
+        ? '<select data-role><option value="member">Member</option><option value="mod">Moderator</option><option value="admin">Admin</option></select><button data-user-action="role">Save role</button>' : '';
+      const banControl = canBanThis
+        ? '<select data-duration><option value="1">1 day</option><option value="3">3 days</option><option value="7" selected>7 days</option><option value="30">30 days</option><option value="permanent">Permanent (owner only)</option></select><button data-user-action="ban">Ban</button>' : '';
+      const unbanControl = canManageBans() && u.banned ? '<button data-user-action="unban">Unban</button>' : '';
+      return '<div class="userCard" data-uid="'+escapeHtml(u.uid)+'">'+
+        (u.photoURL ? '<img src="'+escapeHtml(u.photoURL)+'" alt="">' : '<div></div>')+
+        '<div><strong>'+escapeHtml(u.displayName||"Google user")+'</strong><div class="sub">'+escapeHtml(u.email||"No email")+'</div><div class="sub">Role: '+escapeHtml(u.role||"member")+' · '+(u.banned?'BANNED':'Active')+'</div><div class="sub">Last sign-in: '+(u.lastSignInAt?.toDate ? u.lastSignInAt.toDate().toLocaleString() : "Not recorded")+'</div></div>'+
+        '<div class="userActions">'+roleControl+banControl+unbanControl+'<button data-user-action="message">Message</button></div></div>';
+    }).join("") || '<p class="sub">No member profiles yet. Members appear after they sign in.</p>';
+    messageRecipient.innerHTML = '<option value="">Choose a member…</option>'+memberCache.map(u=>'<option value="'+escapeHtml(u.uid)+'">'+escapeHtml(u.displayName||u.email||u.uid)+'</option>').join("");
+    userList.querySelectorAll("[data-role]").forEach(sel=>{const u=memberCache.find(x=>x.uid===sel.closest("[data-uid]").dataset.uid);if(u)sel.value=u.role||"member";});
+  }
+  userList.addEventListener("click", async e=>{
+    const b=e.target.closest("button[data-user-action]"); if(!b)return;
+    const card=b.closest("[data-uid]"); const uid=card.dataset.uid;
+    const target=memberCache.find(x=>x.uid===uid); if(!target)return;
+    const action=b.dataset.userAction;
+    try{
+      if(action==="role"){
+        if(currentRole!=="owner" || uid===currentUser.uid) throw new Error("Only the owner can change another member’s role.");
+        const roleValue=card.querySelector("[data-role]").value;
+        await updateDoc(doc(db,"users",uid),{role:roleValue});
+        userStatus.textContent="Role updated.";
+      }else if(action==="ban"){
+        if(!canBanThisUser(target)) throw new Error("You cannot ban this account.");
+        const duration=card.querySelector("[data-duration]").value;
+        const permanent=duration==="permanent";
+        if(permanent && currentRole!=="owner") throw new Error("Only the owner can issue permanent bans.");
+        const days=permanent?null:Number(duration);
+        await setDoc(doc(db,"bans",uid),{uid,permanent,until:permanent?null:new Date(Date.now()+days*86400000),reason:"Site moderation",createdBy:currentUser.uid,createdAt:serverTimestamp()});
+        await updateDoc(doc(db,"users",uid),{banned:true});
+        userStatus.textContent="Ban saved.";
+      }else if(action==="unban"){
+        await deleteDoc(doc(db,"bans",uid));
+        await updateDoc(doc(db,"users",uid),{banned:false});
+        userStatus.textContent="Member unbanned.";
+      }else if(action==="message"){
+        messageRecipient.value=uid; messageBody.focus();
       }
-      signInButton.hidden = true;
-      signOutButton.hidden = false;
-    } else {
-      authStatus.textContent = "Not signed in";
-      accountProfile.style.display = "none";
-      accountPhoto.removeAttribute("src");
-      signInButton.hidden = false;
-      signOutButton.hidden = true;
+    }catch(err){userStatus.textContent="Action failed: "+err.message;}
+  });
+  function canBanThisUser(u){return !!currentUser && u.uid!==currentUser.uid && (currentRole==="owner" || (currentRole==="admin" && !["owner","admin"].includes(u.role)) || (currentRole==="mod" && !["owner","admin","mod"].includes(u.role)));}
+  document.getElementById("sendMessage").addEventListener("click",async()=>{
+    if(!["owner","admin"].includes(currentRole)){messageStatus.textContent="Only the owner or an admin can send messages.";return;}
+    const toUid=messageRecipient.value, body=messageBody.value.trim();
+    if(!toUid||!body){messageStatus.textContent="Choose a member and write a message.";return;}
+    try{await addDoc(collection(db,"messages"),{toUid,fromUid:currentUser.uid,fromName:currentUser.displayName||"ACRO TIERS staff",body,read:false,createdAt:serverTimestamp()});messageBody.value="";messageStatus.textContent="Message sent in ACRO TIERS.";}
+    catch(err){messageStatus.textContent="Could not send: "+err.message;}
+  });
+\n  onAuthStateChanged(auth, async (user) => {
+    currentUser=user;
+    isOwner=!!user && user.uid===ownerUid;
+    if(stopUsersListener){stopUsersListener();stopUsersListener=null;}
+    if(!user){
+      currentRole="member"; ownerPanel.style.display="none";
+      authStatus.textContent="Not signed in"; accountProfile.style.display="none";
+      accountPhoto.removeAttribute("src"); signInButton.hidden=false; signOutButton.hidden=true;
+      return;
     }
+    try{
+      const profileRef=doc(db,"users",user.uid);
+      const profileSnap=await getDoc(profileRef);
+      if(!profileSnap.exists()){
+        await setDoc(profileRef,{uid:user.uid,displayName:user.displayName||"Google user",email:user.email||"",photoURL:user.photoURL||"",lastSignInAt:serverTimestamp(),role:"member",banned:false});
+        currentRole="member";
+      }else{
+        await setDoc(profileRef,{uid:user.uid,displayName:user.displayName||"Google user",email:user.email||"",photoURL:user.photoURL||"",lastSignInAt:serverTimestamp()},{merge:true});
+        currentRole=isOwner?"owner":(profileSnap.data().role||"member");
+      }
+      const banSnap=await getDoc(doc(db,"bans",user.uid));
+      if(banSnap.exists()){
+        const ban=banSnap.data();
+        const active=ban.permanent===true || (ban.until && ban.until.toDate && ban.until.toDate().getTime()>Date.now());
+        if(active){authStatus.textContent="This account is banned from ACRO TIERS."; await signOut(auth);return;}
+        await deleteDoc(doc(db,"bans",user.uid));
+        await updateDoc(profileRef,{banned:false});
+      }
+      const staff=canManageUsers();
+      ownerPanel.style.display=staff?"block":"none";
+      const roleLabel=isOwner?"Owner":currentRole==="admin"?"Admin":currentRole==="mod"?"Moderator":"Member";
+      authStatus.textContent="Signed in · "+roleLabel;
+      accountName.textContent="Signed in as "+(user.displayName||"Google user");
+      accountProfile.style.display="flex";
+      if(user.photoURL){accountPhoto.src=user.photoURL;accountPhoto.hidden=false;}else accountPhoto.hidden=true;
+      signInButton.hidden=true; signOutButton.hidden=false;
+      if(staff){
+        stopUsersListener=onSnapshot(usersRef,snap=>{memberCache=snap.docs.map(d=>({uid:d.id,...d.data()}));renderUsers();},err=>{userStatus.textContent="Could not load members: "+err.message;});
+      }
+    }catch(err){authStatus.textContent="Account setup error: "+err.message;ownerPanel.style.display="none";}
   });
 </script>
 </body>

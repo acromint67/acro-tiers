@@ -424,7 +424,7 @@ render();
     if(!["owner","admin"].includes(currentRole)){messageStatus.textContent="Only the owner or an admin can send messages.";return;}
     const toUid=messageRecipient.value, body=messageBody.value.trim();
     if(!toUid||!body){messageStatus.textContent="Choose a member and write a message.";return;}
-    try{await addDoc(collection(db,"messages"),{toUid,fromUid:currentUser.uid,fromName:currentUser.displayName||"ACRO TIERS staff",body,read:false,createdAt:serverTimestamp()});messageBody.value="";messageStatus.textContent="Message sent in ACRO TIERS.";}
+    try{await addDoc(collection(db,"messages"),{toUid,fromUid:currentUser.uid,fromName:currentUser.displayName||"ACRO TIERS staff",body,read:false,createdAt:serverTimestamp()});playMessageDing();messageBody.value="";messageStatus.textContent="Message sent in ACRO TIERS.";}
     catch(err){messageStatus.textContent="Could not send: "+err.message;}
   });
 

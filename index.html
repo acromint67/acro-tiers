@@ -131,7 +131,7 @@ render();
 </script>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
   import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -165,7 +165,7 @@ render();
   signInButton.addEventListener("click", async () => {
     authStatus.textContent = "Opening Google sign-in...";
     try {
-      await signInWithRedirect(auth, googleProvider);
+      await signInWithPopup(auth, googleProvider);
     } catch (error) {
       authStatus.textContent = "Sign-in error: " + error.message;
     }
@@ -177,10 +177,6 @@ render();
     } catch (error) {
       authStatus.textContent = "Sign-out error: " + error.message;
     }
-  });
-
-  getRedirectResult(auth).catch((error) => {
-    authStatus.textContent = "Sign-in error: " + error.message;
   });
 
   onAuthStateChanged(auth, (user) => {

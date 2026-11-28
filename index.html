@@ -104,7 +104,7 @@ main{padding:18px 12px 32px}
 <header>
 <div class="logo">ACRO TIERS</div>
 <p>MINECRAFT COMPETITIVE RANKINGS</p>
-<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<div id="signInArea" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid #ffad42;border-radius:12px;background:#21170e;max-width:650px;margin:12px auto;box-shadow:0 5px 18px #0005">
   <button id="googleSignIn" type="button">Sign in with Google</button>
   <button id="googleSignOut" type="button" hidden>Sign out</button>
   <span id="authStatus" class="sub" aria-live="polite">Not signed in</span>
@@ -177,7 +177,7 @@ main{padding:18px 12px 32px}
 <p><strong>7. Changes and contact</strong><br>These terms may be updated as the site changes. Continued use after an update means you accept the revised terms. For questions or data requests, contact the ACRO TIERS site owner through the channel where you received this site.</p>
 <div class="sub">ACRO TIERS is an independent community project and is not affiliated with or endorsed by Mojang, Microsoft, or Google.</div>
 </div>
-<div class="panel">
+<div class="panel" id="tierSystem">
 <h3>Tier System</h3>
 <p>HT1 · HT2 · HT3 · HT4 · HT5</p>
 <p>MT1 · MT2 · MT3 · MT4 · MT5</p>
@@ -567,8 +567,8 @@ render();
   {selector:'#mode',title:'Filter by game mode',text:'Choose Overall Rankings, Sword, Mace, Crystal, TNT Cart, or Elytra Spear.'},
   {selector:'#players',title:'Read the leaderboard',text:'Each row shows a player, their tier, and ranking points. Higher points appear first.'},
   {selector:'#terms',title:'Terms and privacy',text:'You can read how sign-in and account information are handled here.'},
-  {selector:'#googleSignIn',title:'Optional Google sign-in',text:'Sign-in unlocks member features. Read and accept the Terms & Privacy Notice first. You can still browse public rankings without signing in.'},
-  {selector:'.panel:last-of-type',title:'Understand the tiers',text:'The order is HT → MT → LT → ST. Within each group, tier 1 is highest and tier 5 is lowest.'}
+  {selector:'#signInArea',title:'Sign in with Google',text:'This box contains the Sign in with Google button. Tap it to unlock member features. You can browse public rankings without signing in. Read and accept the Terms & Privacy Notice first.'},
+  {selector:'#tierSystem',title:'Understand the tiers',text:'The order is HT → MT → LT → ST. Within each group, tier 1 is highest and tier 5 is lowest.'}
  ];
  const card=document.getElementById('tutorialCard'),spot=document.getElementById('tutorialSpotlight');
  const title=document.getElementById('tutorialTitle'),desc=document.getElementById('tutorialDescription');
@@ -578,7 +578,7 @@ render();
  function tone(freq,duration=.09){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audio=audio||new C();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.055,audio.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration+.02)}catch(e){}}
  function close(){card.style.display='none';spot.style.display='none';document.body.style.overflow=''}
  function placeSpotlight(target){const r=target.getBoundingClientRect();spot.style.display='block';spot.style.top=Math.max(4,r.top-5)+'px';spot.style.left=Math.max(4,r.left-5)+'px';spot.style.width=Math.max(0,Math.min(innerWidth-8,r.width+10))+'px';spot.style.height=Math.max(0,Math.min(innerHeight-8,r.height+10))+'px';}
- function show(){const step=steps[index],target=document.querySelector(step.selector);title.textContent=step.title;desc.textContent=step.text;count.textContent='STEP '+(index+1)+' OF '+steps.length;bar.style.width=((index+1)/steps.length*100)+'%';back.disabled=index===0;next.textContent=index===steps.length-1?'Finish':'Next';card.style.display='block';document.body.style.overflow='hidden';if(!target){desc.textContent='This section is not available right now. You can continue the tour.';spot.style.display='none';tone(660,.07);return;}const rect=target.getBoundingClientRect();if(rect.top<8||rect.bottom>innerHeight-8){target.scrollIntoView({behavior:'auto',block:'center',inline:'nearest'});}spot.style.display='none';requestAnimationFrame(()=>requestAnimationFrame(()=>{placeSpotlight(target);tone(660,.07);}));}
+ function show(){const step=steps[index],target=document.querySelector(step.selector);title.textContent=step.title;desc.textContent=step.text;count.textContent='STEP '+(index+1)+' OF '+steps.length;bar.style.width=((index+1)/steps.length*100)+'%';back.disabled=index===0;next.textContent=index===steps.length-1?'Finish':'Next';card.style.display='block';document.body.style.overflow='hidden';if(!target){desc.textContent='This section is not available right now. You can continue the tour.';spot.style.display='none';tone(660,.07);return;}target.scrollIntoView({behavior:'auto',block:'center',inline:'nearest'});spot.style.display='none';requestAnimationFrame(()=>requestAnimationFrame(()=>{placeSpotlight(target);const r=target.getBoundingClientRect();card.style.top=r.top>innerHeight/2?'14px':'auto';card.style.bottom=r.top>innerHeight/2?'auto':'14px';tone(660,.07);}));}
  function start(){index=0;show()}
  document.getElementById('startTutorial').addEventListener('click',()=>{tone(520);start()});
  next.addEventListener('click',()=>{tone(index===steps.length-1?880:740);if(index===steps.length-1){close();return}index++;show()});

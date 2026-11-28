@@ -206,7 +206,11 @@ render();
   const googleProvider = new GoogleAuthProvider();
   const db = getFirestore(app);
   const ownerUid = "rJIbifrRsfZenGymonKFrR8sySM2";
-  let isOwner = false;\n  let currentUser = null;\n  let currentRole = "member";\n  let memberCache = [];\n  let stopUsersListener = null;
+  let isOwner = false;
+  let currentUser = null;
+  let currentRole = "member";
+  let memberCache = [];
+  let stopUsersListener = null;
   const ownerPanel = document.getElementById("ownerPanel");
   const adminPlayers = document.getElementById("adminPlayers");
   const adminStatus = document.getElementById("adminStatus");
@@ -373,7 +377,8 @@ render();
     try{await addDoc(collection(db,"messages"),{toUid,fromUid:currentUser.uid,fromName:currentUser.displayName||"ACRO TIERS staff",body,read:false,createdAt:serverTimestamp()});messageBody.value="";messageStatus.textContent="Message sent in ACRO TIERS.";}
     catch(err){messageStatus.textContent="Could not send: "+err.message;}
   });
-\n  onAuthStateChanged(auth, async (user) => {
+
+  onAuthStateChanged(auth, async (user) => {
     currentUser=user;
     isOwner=!!user && user.uid===ownerUid;
     if(stopUsersListener){stopUsersListener();stopUsersListener=null;}

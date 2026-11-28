@@ -577,14 +577,34 @@ render();
  let index=0, audio=null;
  function tone(freq,duration=.09){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audio=audio||new C();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.055,audio.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration+.02)}catch(e){}}
  function close(){card.style.display='none';spot.style.display='none';document.body.style.overflow=''}
- function placeSpotlight(target){const r=target.getBoundingClientRect();spot.style.display='block';spot.style.top=Math.max(4,r.top-5)+'px';spot.style.left=Math.max(4,r.left-5)+'px';spot.style.width=Math.max(0,Math.min(innerWidth-8,r.width+10))+'px';spot.style.height=Math.max(0,Math.min(innerHeight-8,r.height+10))+'px';}
- function show(){const step=steps[index],target=document.querySelector(step.selector);title.textContent=step.title;desc.textContent=step.text;count.textContent='STEP '+(index+1)+' OF '+steps.length;bar.style.width=((index+1)/steps.length*100)+'%';back.disabled=index===0;next.textContent=index===steps.length-1?'Finish':'Next';card.style.display='block';document.body.style.overflow='hidden';if(!target){desc.textContent='This section is not available right now. You can continue the tour.';spot.style.display='none';tone(660,.07);return;}target.scrollIntoView({behavior:'auto',block:'center',inline:'nearest'});spot.style.display='none';requestAnimationFrame(()=>requestAnimationFrame(()=>{placeSpotlight(target);const r=target.getBoundingClientRect();card.style.top=r.top>innerHeight/2?'14px':'auto';card.style.bottom=r.top>innerHeight/2?'auto':'14px';tone(660,.07);}));}
+ function placeSpotlight(target){
+  if(!target||!target.isConnected){spot.style.display='none';return;}
+  const r=target.getBoundingClientRect(),pad=6;
+  const left=Math.max(4,Math.min(innerWidth-12,r.left-pad));
+  const top=Math.max(4,Math.min(innerHeight-12,r.top-pad));
+  const width=Math.max(0,Math.min(innerWidth-left-4,r.width+pad*2));
+  const height=Math.max(0,Math.min(innerHeight-top-4,r.height+pad*2));
+  spot.style.display='block';spot.style.top=top+'px';spot.style.left=left+'px';spot.style.width=width+'px';spot.style.height=height+'px';
+ }
+ function show(){
+  const step=steps[index],target=document.querySelector(step.selector);
+  title.textContent=step.title;desc.textContent=step.text;count.textContent='STEP '+(index+1)+' OF '+steps.length;
+  bar.style.width=((index+1)/steps.length*100)+'%';back.disabled=index===0;next.textContent=index===steps.length-1?'Finish':'Next';
+  card.style.display='block';document.body.style.overflow='';
+  if(!target){desc.textContent='This section is not available right now. You can continue the tour.';spot.style.display='none';tone(660,.07);return;}
+  spot.style.display='none';
+  target.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'});
+  const place=()=>{placeSpotlight(target);const r=target.getBoundingClientRect();card.style.top=r.top>innerHeight/2?'14px':'auto';card.style.bottom=r.top>innerHeight/2?'auto':'14px';};
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{place();tone(660,.07);}));
+  setTimeout(place,350);setTimeout(place,700);
+ }
  function start(){index=0;show()}
  document.getElementById('startTutorial').addEventListener('click',()=>{tone(520);start()});
  next.addEventListener('click',()=>{tone(index===steps.length-1?880:740);if(index===steps.length-1){close();return}index++;show()});
  back.addEventListener('click',()=>{if(index>0){index--;tone(500);show()}});
  document.getElementById('tutorialSkip').addEventListener('click',()=>{tone(330);close()});
  addEventListener('resize',()=>{if(card.style.display==='block'){const target=document.querySelector(steps[index].selector);if(target)placeSpotlight(target);}});
+ addEventListener('scroll',()=>{if(card.style.display==='block'){const target=document.querySelector(steps[index].selector);if(target)placeSpotlight(target);}},{passive:true});
 document.getElementById('inboxToggle').addEventListener('click',()=>{const panel=document.getElementById('inboxMessages'),toggle=document.getElementById('inboxToggle'),icon=document.getElementById('inboxToggleIcon');const open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));icon.textContent=open?'－':'＋';});
 })();
 </script>\n<script>

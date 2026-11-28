@@ -23,6 +23,10 @@ button{cursor:pointer;font-weight:bold}
 #accountPhoto{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #bd94ff;background:#30253b}
 #accountName{font-weight:bold;color:#eadcff}
 #accountCaption{font-size:11px;color:#a99ab8;margin-top:3px}
+#ownerPanel{display:none}
+.adminRow{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:center;margin:10px 0}
+.adminRow select,.adminRow input{margin:0;min-width:0}
+@media(max-width:560px){.adminRow{grid-template-columns:1fr 1fr}.adminRow button{grid-column:span 2}}
 .tab{flex:1}
 .active{background:#8444d6}
 input,select{width:100%;margin-bottom:12px}
@@ -66,6 +70,21 @@ footer{text-align:center;color:#766b80;padding:30px;font-size:12px}
 <div class="panel">
 <h3 id="heading">BEDROCK LEADERBOARD</h3>
 <div id="players"></div>
+</div>
+<div class="panel" id="ownerPanel">
+<h3>Owner Dashboard</h3>
+<p class="sub">Only your account can manage rankings.</p>
+<form id="addPlayerForm">
+<input id="newPlayerName" placeholder="Player name" maxlength="40" required>
+<div class="adminRow">
+<select id="newPlayerPlatform"><option>Bedrock</option><option>Java</option></select>
+<select id="newPlayerMode"><option>Sword</option><option>Mace</option><option>Crystal</option><option>TNT Cart</option><option>Elytra Spear</option></select>
+<select id="newPlayerTier"><option>HT1</option><option>HT2</option><option>HT3</option><option>HT4</option><option>HT5</option><option>LT1</option><option>LT2</option><option>LT3</option><option>LT4</option><option>LT5</option><option>MT1</option><option>MT2</option><option>MT3</option><option>MT4</option><option>MT5</option></select>
+<button type="submit">Add player</button>
+</div>
+</form>
+<div id="adminPlayers" class="sub">Loading player records…</div>
+<div id="adminStatus" class="sub" aria-live="polite"></div>
 </div>
 <div class="panel">
 <h3>Tier System</h3>
@@ -137,7 +156,7 @@ render();
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
   import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-  import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+  import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, updateDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyDYukgBhdPfsSy9coS3SRZgSEQdlrbwxoU",
@@ -152,6 +171,13 @@ render();
   const auth = getAuth(app);
   const googleProvider = new GoogleAuthProvider();
   const db = getFirestore(app);
+  const ownerUid = "rJIbifrRsfZenGymonKFrR8sySM2";
+  let isOwner = false;
+  const ownerPanel = document.getElementById("ownerPanel");
+  const adminPlayers = document.getElementById("adminPlayers");
+  const adminStatus = document.getElementById("adminStatus");
+  const playersCollection = collection(db, "players");
+  const escapeHtml = (value) => String(value).replace(/[&<>"\']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "\'":"&#39;"}[ch]));
 
   const signInButton = document.getElementById("googleSignIn");
   const signOutButton = document.getElementById("googleSignOut");
@@ -187,10 +213,75 @@ render();
     }
   });
 
+  document.getElementById("addPlayerForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!isOwner) return;
+    const player = {
+      name: document.getElementById("newPlayerName").value.trim(),
+      platform: document.getElementById("newPlayerPlatform").value,
+      mode: document.getElementById("newPlayerMode").value,
+      tier: document.getElementById("newPlayerTier").value
+    };
+    if (!player.name) return;
+    try {
+      await addDoc(playersCollection, player);
+      event.target.reset();
+      adminStatus.textContent = "Player added.";
+    } catch (error) { adminStatus.textContent = "Could not add player: " + error.message; }
+  });
+
+  adminPlayers.addEventListener("click", async (event) => {
+    const button = event.target.closest("button[data-id]");
+    if (!button || !isOwner) return;
+    const id = button.dataset.id;
+    const action = button.dataset.action;
+    try {
+      if (action === "delete") {
+        if (!confirm("Delete this player ranking?")) return;
+        await deleteDoc(doc(db, "players", id));
+      } else if (action === "save") {
+        const row = button.closest(".adminRow");
+        await updateDoc(doc(db, "players", id), {
+          name: row.querySelector("[data-field=name]").value.trim(),
+          platform: row.querySelector("[data-field=platform]").value,
+          mode: row.querySelector("[data-field=mode]").value,
+          tier: row.querySelector("[data-field=tier]").value
+        });
+      }
+      adminStatus.textContent = "Changes saved.";
+    } catch (error) { adminStatus.textContent = "Could not save: " + error.message; }
+  });
+
+  onSnapshot(playersCollection, (snapshot) => {
+    const records = snapshot.docs.map(item => ({id:item.id,...item.data()}));
+    if (records.length) {
+      window.acroFirestorePlayers = records;
+      window.dispatchEvent(new CustomEvent("acro-players-updated"));
+    }
+    adminPlayers.innerHTML = records.length ? records.map(p => `
+      <div class="adminRow" data-id="${escapeHtml(p.id)}">
+        <input data-field="name" aria-label="Player name" value="${escapeHtml(p.name || "")}">
+        <select data-field="platform"><option ${p.platform==="Bedrock"?"selected":""}>Bedrock</option><option ${p.platform==="Java"?"selected":""}>Java</option></select>
+        <select data-field="mode">${["Sword","Mace","Crystal","TNT Cart","Elytra Spear"].map(m=>`<option ${p.mode===m?"selected":""}>${m}</option>`).join("")}</select>
+        <select data-field="tier">${["HT1","HT2","HT3","HT4","HT5","LT1","LT2","LT3","LT4","LT5","MT1","MT2","MT3","MT4","MT5"].map(t=>`<option ${p.tier===t?"selected":""}>${t}</option>`).join("")}</select>
+        <button type="button" data-id="${escapeHtml(p.id)}" data-action="save">Save</button>
+        <button type="button" data-id="${escapeHtml(p.id)}" data-action="delete">Delete</button>
+      </div>`).join("") : "No player records yet. Add your first player above.";
+  }, (error) => { adminStatus.textContent = "Database error: " + error.message; });
+
+  window.addEventListener("acro-players-updated", () => {
+    const records = window.acroFirestorePlayers || [];
+    data.Bedrock = records.filter(p=>p.platform==="Bedrock");
+    data.Java = records.filter(p=>p.platform==="Java");
+    render();
+  });
+
   onAuthStateChanged(auth, (user) => {
+    isOwner = !!user && user.uid === ownerUid;
+    ownerPanel.style.display = isOwner ? "block" : "none";
     if (user) {
       const displayName = user.displayName || "Google user";
-      authStatus.textContent = "Signed in";
+      authStatus.textContent = isOwner ? "Signed in · Owner" : "Signed in";
       accountName.textContent = "Signed in as " + displayName;
       accountProfile.style.display = "flex";
       if (user.photoURL) {

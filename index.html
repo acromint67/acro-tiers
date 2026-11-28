@@ -88,6 +88,16 @@ main{padding:18px 12px 32px}
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Interactive tutorial */
+#startTutorial{background:linear-gradient(135deg,#d96b16,#ffb347);color:#1a1007;border:0;margin:0 0 8px;box-shadow:0 5px 18px #ff9b2f33}
+#tutorialSpotlight{position:fixed;z-index:10001;pointer-events:none;border:3px solid #ffd04a;border-radius:12px;box-shadow:0 0 0 9999px #080604c9,0 0 28px #ffad42;transition:all .25s ease;display:none}
+#tutorialCard{position:fixed;z-index:10002;left:50%;bottom:22px;transform:translateX(-50%);width:min(440px,calc(100vw - 24px));background:#1c150e;border:1px solid #ffad42;border-radius:16px;padding:17px;box-shadow:0 18px 55px #000b;display:none}
+#tutorialCard h3{margin:0 0 7px;color:#ffd04a}#tutorialCard p{margin:0 0 13px;color:#f3e5cf;font-size:14px;line-height:1.55}
+#tutorialProgress{height:5px;background:#49311c;border-radius:9px;overflow:hidden;margin:10px 0 14px}#tutorialProgressBar{height:100%;width:0;background:linear-gradient(90deg,#d96b16,#ffd04a);transition:width .2s}
+.tutorialActions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.tutorialActions button{padding:9px 13px}.tutorialActions #tutorialNext{background:#d96b16;border-color:#ffb347;color:white}
+#tutorialStepCount{font-size:11px;color:#b9a58c}
+@media(max-width:560px){#tutorialCard{bottom:12px;padding:14px}}
 </style>
 </head>
 <body>
@@ -111,7 +121,7 @@ main{padding:18px 12px 32px}
 <div id="memberInbox" class="panel" style="display:none;max-width:650px;margin:14px auto;text-align:left"><h3>Inbox</h3><div id="inboxMessages" class="sub">No messages yet.</div></div>
 </header>
 <main>
-<h2>Player Rankings</h2>
+<h2>Player Rankings</h2>\n<button id="startTutorial" type="button">▶ Start Website Tutorial</button>
 <div class="tabs">
 <button class="tab active" id="bedrock" onclick="setPlatform('Bedrock')">BEDROCK</button>
 <button class="tab" id="java" onclick="setPlatform('Java')">JAVA</button>
@@ -175,7 +185,7 @@ main{padding:18px 12px 32px}
 <div class="sub">Highest to lowest: HT → MT → LT → ST. Within each group, 1 is highest and 5 is lowest.</div>
 </div>
 </main>
-<footer>POWERED BY ACROMINT</footer>
+<footer>POWERED BY ACROMINT</footer>\n<div id="tutorialSpotlight" aria-hidden="true"></div>\n<section id="tutorialCard" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle"><div id="tutorialStepCount"></div><div id="tutorialProgress"><div id="tutorialProgressBar"></div></div><h3 id="tutorialTitle">Welcome to ACRO TIERS!</h3><p id="tutorialDescription"></p><div class="tutorialActions"><button id="tutorialSkip" type="button">Exit</button><button id="tutorialBack" type="button">Back</button><button id="tutorialNext" type="button">Next</button></div></section>
 <script>
 let platform='Bedrock';
 const data={
@@ -547,5 +557,33 @@ render();
     }catch(err){authStatus.textContent="Account setup error: "+err.message;ownerPanel.style.display="none";}
   });
 </script>
-</body>
+<script>
+// Guided tour with spotlight, progress, and optional synthesized sound effects.
+(()=>{
+ const steps=[
+  {selector:'.tabs',title:'Choose your platform',text:'Tap BEDROCK or JAVA to switch between the two ranking lists.',action:()=>{}},
+  {selector:'#search',title:'Find a player',text:'Tap the search box and type a player name to filter the leaderboard.'},
+  {selector:'#mode',title:'Filter by game mode',text:'Choose Overall Rankings, Sword, Mace, Crystal, TNT Cart, or Elytra Spear.'},
+  {selector:'#players',title:'Read the leaderboard',text:'Each row shows a player, their tier, and ranking points. Higher points appear first.'},
+  {selector:'#terms',title:'Terms and privacy',text:'You can read how sign-in and account information are handled here.'},
+  {selector:'#googleSignIn',title:'Optional Google sign-in',text:'Sign-in unlocks member features. Read and accept the Terms & Privacy Notice first. You can still browse public rankings without signing in.'},
+  {selector:'.panel:last-of-type',title:'Understand the tiers',text:'The order is HT → MT → LT → ST. Within each group, tier 1 is highest and tier 5 is lowest.'}
+ ];
+ const card=document.getElementById('tutorialCard'),spot=document.getElementById('tutorialSpotlight');
+ const title=document.getElementById('tutorialTitle'),desc=document.getElementById('tutorialDescription');
+ const count=document.getElementById('tutorialStepCount'),bar=document.getElementById('tutorialProgressBar');
+ const back=document.getElementById('tutorialBack'),next=document.getElementById('tutorialNext');
+ let index=0, audio=null;
+ function tone(freq,duration=.09){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audio=audio||new C();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.055,audio.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration+.02)}catch(e){}}
+ function close(){card.style.display='none';spot.style.display='none';document.body.style.overflow=''}
+ function show(){const step=steps[index],target=document.querySelector(step.selector);if(!target){desc.textContent='This section is not available right now. You can continue the tour.';spot.style.display='none'}else{target.scrollIntoView({behavior:'smooth',block:'center'});const r=target.getBoundingClientRect();spot.style.display='block';spot.style.top=Math.max(6,r.top-7)+'px';spot.style.left=Math.max(6,r.left-7)+'px';spot.style.width=Math.min(innerWidth-12,r.width+14)+'px';spot.style.height=(r.height+14)+'px';}
+ title.textContent=step.title;desc.textContent=step.text;count.textContent='STEP '+(index+1)+' OF '+steps.length;bar.style.width=((index+1)/steps.length*100)+'%';back.disabled=index===0;next.textContent=index===steps.length-1?'Finish':'Next';card.style.display='block';document.body.style.overflow='hidden';tone(660,.07)}
+ function start(){index=0;show()}
+ document.getElementById('startTutorial').addEventListener('click',()=>{tone(520);start()});
+ next.addEventListener('click',()=>{tone(index===steps.length-1?880:740);if(index===steps.length-1){close();return}index++;show()});
+ back.addEventListener('click',()=>{if(index>0){index--;tone(500);show()}});
+ document.getElementById('tutorialSkip').addEventListener('click',()=>{tone(330);close()});
+ addEventListener('resize',()=>{if(card.style.display==='block')show()});
+})();
+</script>\n</body>
 </html>

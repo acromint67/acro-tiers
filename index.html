@@ -10,29 +10,29 @@
 :root{color-scheme:dark;scroll-behavior:smooth}
 body{min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;transition:border-color .18s ease,background .18s ease,transform .18s ease,box-shadow .18s ease}
-button:hover{border-color:#b98be9;background:#30203f}
+button:hover{border-color:#ffad42;background:#3a2414}
 button:active{transform:scale(.98)}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #c59aff;outline-offset:2px}
-::selection{background:#7542a8;color:#fff}
-body{margin:0;background:#0b0912;color:white;font-family:Arial,sans-serif}
-header{padding:25px 18px;background:#171020;border-bottom:1px solid #49305f}
-.logo{font-size:30px;font-weight:900;color:#c59aff;letter-spacing:2px}
-header p{color:#a99ab8;font-size:11px;letter-spacing:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #ffb347;outline-offset:2px}
+::selection{background:#a94f12;color:#fff}
+body{margin:0;background:#100d08;color:white;font-family:Arial,sans-serif}
+header{padding:25px 18px;background:#17120b;border-bottom:1px solid #65401f}
+.logo{font-size:30px;font-weight:900;color:#ffb347;letter-spacing:2px}
+header p{color:#b9a58c;font-size:11px;letter-spacing:2px}
 main{max-width:850px;margin:auto;padding:20px 15px}
 h2{font-size:23px}
 .tabs{display:flex;gap:10px;margin:20px 0}
-button,select,input{border:1px solid #49345f;background:#1a1425;color:white;padding:13px;border-radius:9px}
+button,select,input{border:1px solid #65401f;background:#1c150e;color:white;padding:13px;border-radius:9px}
 button{cursor:pointer;font-weight:bold}
 [hidden]{display:none!important}
-#messageToast{position:fixed;top:16px;right:16px;z-index:9999;width:min(340px,calc(100vw - 32px));background:#21152f;border:1px solid #a66be8;border-left:4px solid #c59aff;border-radius:12px;padding:13px 15px;box-shadow:0 10px 35px #0009;color:#fff;display:none}
-#messageToast strong{display:block;color:#e4caff;margin-bottom:5px}
-#messageToastText{font-size:13px;color:#e9e1f1;line-height:1.4;overflow-wrap:anywhere}
-#messageToastClose{float:right;background:transparent;border:0;padding:0 0 5px 10px;color:#cdb5e8;font-size:18px}
+#messageToast{position:fixed;top:16px;right:16px;z-index:9999;width:min(340px,calc(100vw - 32px));background:#21152f;border:1px solid #ff9b2f;border-left:4px solid #ffb347;border-radius:12px;padding:13px 15px;box-shadow:0 10px 35px #0009;color:#fff;display:none}
+#messageToast strong{display:block;color:#ffd36b;margin-bottom:5px}
+#messageToastText{font-size:13px;color:#fff0d1;line-height:1.4;overflow-wrap:anywhere}
+#messageToastClose{float:right;background:transparent;border:0;padding:0 0 5px 10px;color:#ffcf72;font-size:18px}
 @media(max-width:560px){#messageToast{top:10px;right:10px}}
 #accountProfile{display:none;align-items:center;gap:10px;margin-top:12px}
-#accountPhoto{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #bd94ff;background:#30253b}
-#accountName{font-weight:bold;color:#eadcff}
-#accountCaption{font-size:11px;color:#a99ab8;margin-top:3px}
+#accountPhoto{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #ffd04a;background:#49311c}
+#accountName{font-weight:bold;color:#ffe4ad}
+#accountCaption{font-size:11px;color:#b9a58c;margin-top:3px}
 #ownerPanel{display:none}
 .userCard{border-top:1px solid #382b46;padding:12px 0;display:grid;grid-template-columns:42px 1fr;gap:10px}
 .userCard img{width:42px;height:42px;border-radius:50%;object-fit:cover}
@@ -43,25 +43,25 @@ button{cursor:pointer;font-weight:bold}
 .adminRow select,.adminRow input{margin:0;min-width:0}
 @media(max-width:560px){.adminRow{grid-template-columns:1fr 1fr}.adminRow button{grid-column:span 2}}
 .tab{flex:1}
-.active{background:#8444d6}
+.active{background:#d96b16}
 input,select{width:100%;margin-bottom:12px}
-.panel{background:#171220;border:1px solid #352544;border-radius:13px;padding:16px;margin-top:14px}
-.player{display:flex;align-items:center;gap:12px;padding:15px 3px;border-bottom:1px solid #30253b}
-.rank{color:#bd94ff;font-weight:bold}
+.panel{background:#171220;border:1px solid #49311c;border-radius:13px;padding:16px;margin-top:14px}
+.player{display:flex;align-items:center;gap:12px;padding:15px 3px;border-bottom:1px solid #49311c}
+.rank{color:#ffd04a;font-weight:bold}
 .name{flex:1;font-weight:bold}
-.sub{font-size:12px;color:#a99ab8;margin-top:5px}
-.tier{background:#38234e;color:#dfc5ff;padding:8px;border-radius:7px;font-weight:bold;font-size:12px}
-.points{font-size:12px;color:#bd94ff;margin-top:5px;text-align:right}
-footer{text-align:center;color:#766b80;padding:30px;font-size:12px}
+.sub{font-size:12px;color:#b9a58c;margin-top:5px}
+.tier{background:#55300f;color:#ffe09a;padding:8px;border-radius:7px;font-weight:bold;font-size:12px}
+.points{font-size:12px;color:#ffd04a;margin-top:5px;text-align:right}
+footer{text-align:center;color:#98836b;padding:30px;font-size:12px}
 header{position:relative;box-shadow:0 8px 28px #0003}
-.logo{line-height:1.15;text-shadow:0 0 24px #a66be855}
+.logo{line-height:1.15;text-shadow:0 0 24px #ff9b2f55}
 main{padding-top:26px;padding-bottom:40px}
 .panel{box-shadow:0 8px 24px #0002;transition:border-color .2s ease,transform .2s ease}
 .tabs .tab{min-height:46px;letter-spacing:.5px}
-.tabs .tab.active{border-color:#b98be9;box-shadow:0 0 0 1px #b98be955 inset,0 5px 18px #8444d633}
+.tabs .tab.active{border-color:#ffad42;box-shadow:0 0 0 1px #ffad4255 inset,0 5px 18px #d96b1633}
 #players{min-height:70px}
 .player{border-radius:9px;padding:14px 10px;transition:background .18s ease,transform .18s ease}
-.player:hover{background:#21182c;transform:translateX(2px)}
+.player:hover{background:#2b1d12;transform:translateX(2px)}
 .player:last-child{border-bottom:0}
 .rank{min-width:26px}
 .tier{white-space:nowrap}
@@ -71,10 +71,10 @@ main{padding-top:26px;padding-bottom:40px}
 #messageToastClose{cursor:pointer}
 #messageToastClose:hover{color:#fff}
 .userCard{border-radius:9px;padding:14px 8px;transition:background .18s ease}
-.userCard:hover{background:#21182c}
+.userCard:hover{background:#2b1d12}
 .userActions button{min-height:38px}
-input::placeholder,textarea::placeholder{color:#83758f}
-a{color:#c59aff}
+input::placeholder,textarea::placeholder{color:#a28a70}
+a{color:#ffb347}
 @media(max-width:560px){
 header{padding:21px 15px}
 .logo{font-size:27px}
@@ -101,8 +101,8 @@ main{padding:18px 12px 32px}
 </div>
 <div class="sub" style="max-width:650px;margin-top:12px;line-height:1.6">
   <label style="display:flex;align-items:flex-start;gap:9px;color:#e6d9f4;font-size:13px">
-    <input id="termsConsent" type="checkbox" style="width:auto;margin:2px 0 0;accent-color:#a66be8">
-    <span>I have read and agree to the <a href="#terms" style="color:#c59aff">Terms &amp; Privacy Notice</a>.</span>
+    <input id="termsConsent" type="checkbox" style="width:auto;margin:2px 0 0;accent-color:#ff9b2f">
+    <span>I have read and agree to the <a href="#terms" style="color:#ffb347">Terms &amp; Privacy Notice</a>.</span>
   </label>
   <div id="termsReminder" class="sub" aria-live="polite" style="margin-top:6px">You must tick this box before signing in.</div>
 </div>
@@ -150,7 +150,7 @@ main{padding:18px 12px 32px}
 <div id="userList"></div>
 <h3>Send a message</h3>
 <select id="messageRecipient"><option value="">Choose a member…</option></select>
-<textarea id="messageBody" maxlength="1000" placeholder="Write an in-site message…" style="width:100%;min-height:85px;background:#1a1425;color:white;border:1px solid #49345f;border-radius:9px;padding:12px"></textarea>
+<textarea id="messageBody" maxlength="1000" placeholder="Write an in-site message…" style="width:100%;min-height:85px;background:#1c150e;color:white;border:1px solid #65401f;border-radius:9px;padding:12px"></textarea>
 <button type="button" id="sendMessage">Send message</button>
 <div id="messageStatus" class="sub" aria-live="polite"></div>
 </div>

@@ -120,6 +120,25 @@ players.map((p,i)=>`
 }
 render();
 </script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAuth, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDYukgBhdPfsSy9coS3SRZgSEQdlrbwxoU",
+    authDomain: "acro-tiers.firebaseapp.com",
+    projectId: "acro-tiers",
+    storageBucket: "acro-tiers.firebasestorage.app",
+    messagingSenderId: "826465388336",
+    appId: "1:826465388336:web:7e090541e722b40d536af5"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const googleProvider = new GoogleAuthProvider();
+  const db = getFirestore(app);
+</script>
 </body>
 </html>
 

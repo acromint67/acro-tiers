@@ -47,6 +47,13 @@ footer{text-align:center;color:#766b80;padding:30px;font-size:12px}
   <button id="googleSignOut" type="button" hidden>Sign out</button>
   <span id="authStatus" class="sub" aria-live="polite">Not signed in</span>
 </div>
+<div class="sub" style="max-width:650px;margin-top:12px;line-height:1.6">
+  <label style="display:flex;align-items:flex-start;gap:9px;color:#e6d9f4;font-size:13px">
+    <input id="termsConsent" type="checkbox" style="width:auto;margin:2px 0 0;accent-color:#a66be8">
+    <span>I have read and agree to the <a href="#terms" style="color:#c59aff">Terms &amp; Privacy Notice</a>.</span>
+  </label>
+  <div id="termsReminder" class="sub" aria-live="polite" style="margin-top:6px">You must tick this box before signing in.</div>
+</div>
 <div id="accountProfile"><img id="accountPhoto" alt="Google profile picture"><div><div id="accountName"></div><div id="accountCaption">Google account</div></div></div>
 </header>
 <main>
@@ -82,6 +89,18 @@ footer{text-align:center;color:#766b80;padding:30px;font-size:12px}
 </form>
 <div id="adminPlayers" class="sub">Loading player records…</div>
 <div id="adminStatus" class="sub" aria-live="polite"></div>
+</div>
+<div class="panel" id="terms">
+<h3>Terms &amp; Privacy Notice</h3>
+<p class="sub">Last updated: 28 November 2026</p>
+<p><strong>1. Using ACRO TIERS</strong><br>ACRO TIERS displays Minecraft player rankings and tier information. Please use the site respectfully and do not submit false, abusive, or misleading player information.</p>
+<p><strong>2. Google sign-in and account information</strong><br>If you choose to sign in with Google, Google shares basic profile information with this site, such as your name, email address, profile picture, and a Google account identifier. We use this information to sign you in and show your profile on ACRO TIERS. This does <strong>not</strong> give ACRO TIERS access to your Gmail, Google Drive, contacts, passwords, or your entire Google account. We do not ask for your Google password.</p>
+<p><strong>3. Public rankings</strong><br>Player names, platforms, game modes, and tiers displayed on the leaderboard may be visible to anyone who visits the site. Do not include private or sensitive information in player names.</p>
+<p><strong>4. Ranking management</strong><br>Only the site owner is permitted to add, edit, or remove ranking records. Signing in does not give ordinary users permission to change tiers.</p>
+<p><strong>5. Data and security</strong><br>Sign-in is handled by Google Firebase Authentication. Ranking records are stored using Firebase Firestore. We take reasonable steps to restrict ranking changes to the site owner, but no online service can guarantee absolute security.</p>
+<p><strong>6. Your choice</strong><br>Signing in is optional for viewing public rankings. You can sign out at any time. If you do not agree to these terms, do not sign in.</p>
+<p><strong>7. Changes and contact</strong><br>These terms may be updated as the site changes. Continued use after an update means you accept the revised terms. For questions or data requests, contact the ACRO TIERS site owner through the channel where you received this site.</p>
+<div class="sub">ACRO TIERS is an independent community project and is not affiliated with or endorsed by Mojang, Microsoft, or Google.</div>
 </div>
 <div class="panel">
 <h3>Tier System</h3>
@@ -186,7 +205,16 @@ render();
   const accountPhoto = document.getElementById("accountPhoto");
   const accountName = document.getElementById("accountName");
 
+  const termsConsent = document.getElementById("termsConsent");
+  const termsReminder = document.getElementById("termsReminder");
+
   signInButton.addEventListener("click", async () => {
+    if (!termsConsent.checked) {
+      termsReminder.textContent = "Please read and accept the Terms & Privacy Notice before signing in.";
+      termsConsent.focus();
+      return;
+    }
+    termsReminder.textContent = "Terms accepted for this sign-in.";
     authStatus.textContent = "Opening Google sign-in...";
     try {
       await signInWithPopup(auth, googleProvider);

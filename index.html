@@ -415,6 +415,18 @@ render();
     catch(err){messageStatus.textContent="Could not send: "+err.message;}
   });
 
+
+  // Resolve the Google redirect and expose any redirect-specific error.
+  // The auth-state observer below updates the signed-in UI when Firebase restores the session.
+  getRedirectResult(auth).then((result) => {
+    if (result && result.user) {
+      authStatus.textContent = "Google sign-in successful. Loading your ACRO TIERS profile…";
+    }
+  }).catch((error) => {
+    console.error("Google redirect sign-in failed:", error);
+    authStatus.textContent = "Google sign-in failed: " + (error.code || error.message);
+  });
+
   onAuthStateChanged(auth, async (user) => {
     currentUser=user;
     isOwner=!!user && user.uid===ownerUid;

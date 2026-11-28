@@ -325,7 +325,8 @@ render();
   function renderUsers(){
     userList.innerHTML = memberCache.map(u => {
       const isSelf = currentUser && u.uid === currentUser.uid;
-      const isStaff = ["owner","admin","mod"].includes(u.role);
+      const displayedRole = u.uid === ownerUid ? "owner" : (u.role || "member");
+      const isStaff = ["owner","admin","mod"].includes(displayedRole);
       const canBanThis = !isSelf && (currentRole==="owner" || (currentRole==="admin" && !["owner","admin"].includes(u.role)) || (currentRole==="mod" && !isStaff));
       const roleControl = currentRole==="owner" && !isSelf
         ? '<select data-role><option value="member">Member</option><option value="mod">Moderator</option><option value="admin">Admin</option></select><button data-user-action="role">Save role</button>' : '';
@@ -334,7 +335,7 @@ render();
       const unbanControl = canManageBans() && u.banned ? '<button data-user-action="unban">Unban</button>' : '';
       return '<div class="userCard" data-uid="'+escapeHtml(u.uid)+'">'+
         (u.photoURL ? '<img src="'+escapeHtml(u.photoURL)+'" alt="">' : '<div></div>')+
-        '<div><strong>'+escapeHtml(u.displayName||"Google user")+'</strong><div class="sub">'+escapeHtml(u.email||"No email")+'</div><div class="sub">Role: '+escapeHtml(u.role||"member")+' · '+(u.banned?'BANNED':'Active')+'</div><div class="sub">Last sign-in: '+(u.lastSignInAt?.toDate ? u.lastSignInAt.toDate().toLocaleString() : "Not recorded")+'</div></div>'+
+        '<div><strong>'+escapeHtml(u.displayName||"Google user")+'</strong><div class="sub">'+escapeHtml(u.email||"No email")+'</div><div class="sub">Role: '+escapeHtml(displayedRole)+' · '+(u.banned?'BANNED':'Active')+'</div><div class="sub">Last sign-in: '+(u.lastSignInAt?.toDate ? u.lastSignInAt.toDate().toLocaleString() : "Not recorded")+'</div></div>'+
         '<div class="userActions">'+roleControl+banControl+unbanControl+'<button data-user-action="message">Message</button></div></div>';
     }).join("") || '<p class="sub">No member profiles yet. Members appear after they sign in.</p>';
     messageRecipient.innerHTML = '<option value="">Choose a member…</option>'+memberCache.map(u=>'<option value="'+escapeHtml(u.uid)+'">'+escapeHtml(u.displayName||u.email||u.uid)+'</option>').join("");

@@ -16,6 +16,9 @@ h2{font-size:23px}
 .tabs{display:flex;gap:10px;margin:20px 0}
 button,select,input{border:1px solid #49345f;background:#1a1425;color:white;padding:13px;border-radius:9px}
 button{cursor:pointer;font-weight:bold}
+[hidden]{display:none!important}
+#uidBox{display:none;margin-top:10px;padding:10px;background:#21172e;border:1px solid #49345f;border-radius:9px;overflow-wrap:anywhere}
+#uidValue{color:#d7baff;font-size:12px;user-select:all}
 .tab{flex:1}
 .active{background:#8444d6}
 input,select{width:100%;margin-bottom:12px}
@@ -38,6 +41,7 @@ footer{text-align:center;color:#766b80;padding:30px;font-size:12px}
   <button id="googleSignOut" type="button" hidden>Sign out</button>
   <span id="authStatus" class="sub" aria-live="polite">Not signed in</span>
 </div>
+<div id="uidBox"><div class="sub">Your User UID (copy this for setup):</div><div id="uidValue"></div><button id="copyUid" type="button" style="margin-top:8px">Copy UID</button></div>
 </header>
 <main>
 <h2>Player Rankings</h2>
@@ -147,6 +151,16 @@ render();
   const signInButton = document.getElementById("googleSignIn");
   const signOutButton = document.getElementById("googleSignOut");
   const authStatus = document.getElementById("authStatus");
+  const uidBox = document.getElementById("uidBox");
+  const uidValue = document.getElementById("uidValue");
+  document.getElementById("copyUid").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(uidValue.textContent);
+      document.getElementById("copyUid").textContent = "Copied!";
+    } catch (error) {
+      document.getElementById("copyUid").textContent = "Select and copy the UID above";
+    }
+  });
 
   signInButton.addEventListener("click", async () => {
     authStatus.textContent = "Opening Google sign-in...";
@@ -174,10 +188,14 @@ render();
       authStatus.textContent = "Signed in as " + (user.displayName || user.email || "Google user");
       signInButton.hidden = true;
       signOutButton.hidden = false;
+      uidValue.textContent = user.uid;
+      uidBox.style.display = "block";
     } else {
       authStatus.textContent = "Not signed in";
       signInButton.hidden = false;
       signOutButton.hidden = true;
+      uidBox.style.display = "none";
+      uidValue.textContent = "";
     }
   });
 </script>

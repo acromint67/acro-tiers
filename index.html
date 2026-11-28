@@ -393,7 +393,7 @@ render();
       const profileSnap=await getDoc(profileRef);
       if(!profileSnap.exists()){
         await setDoc(profileRef,{uid:user.uid,displayName:user.displayName||"Google user",email:user.email||"",photoURL:user.photoURL||"",lastSignInAt:serverTimestamp(),role:"member",banned:false});
-        currentRole="member";
+        currentRole=isOwner?"owner":"member";
       }else{
         await setDoc(profileRef,{uid:user.uid,displayName:user.displayName||"Google user",email:user.email||"",photoURL:user.photoURL||"",lastSignInAt:serverTimestamp()},{merge:true});
         currentRole=isOwner?"owner":(profileSnap.data().role||"member");

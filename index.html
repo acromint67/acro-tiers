@@ -1,1 +1,126 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACRO TIERS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0912;color:white;font-family:Arial,sans-serif}
+header{padding:25px 18px;background:#171020;border-bottom:1px solid #49305f}
+.logo{font-size:30px;font-weight:900;color:#c59aff;letter-spacing:2px}
+header p{color:#a99ab8;font-size:11px;letter-spacing:2px}
+main{max-width:850px;margin:auto;padding:20px 15px}
+h2{font-size:23px}
+.tabs{display:flex;gap:10px;margin:20px 0}
+button,select,input{border:1px solid #49345f;background:#1a1425;color:white;padding:13px;border-radius:9px}
+button{cursor:pointer;font-weight:bold}
+.tab{flex:1}
+.active{background:#8444d6}
+input,select{width:100%;margin-bottom:12px}
+.panel{background:#171220;border:1px solid #352544;border-radius:13px;padding:16px;margin-top:14px}
+.player{display:flex;align-items:center;gap:12px;padding:15px 3px;border-bottom:1px solid #30253b}
+.rank{color:#bd94ff;font-weight:bold}
+.name{flex:1;font-weight:bold}
+.sub{font-size:12px;color:#a99ab8;margin-top:5px}
+.tier{background:#38234e;color:#dfc5ff;padding:8px;border-radius:7px;font-weight:bold;font-size:12px}
+.points{font-size:12px;color:#bd94ff;margin-top:5px;text-align:right}
+footer{text-align:center;color:#766b80;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ACRO TIERS</div>
+<p>MINECRAFT COMPETITIVE RANKINGS</p>
+</header>
+<main>
+<h2>Player Rankings</h2>
+<div class="tabs">
+<button class="tab active" id="bedrock" onclick="setPlatform('Bedrock')">BEDROCK</button>
+<button class="tab" id="java" onclick="setPlatform('Java')">JAVA</button>
+</div>
+<input id="search" placeholder="Search players..." oninput="render()">
+<select id="mode" onchange="render()">
+<option value="Overall">Overall Rankings</option>
+<option>Sword</option>
+<option>Mace</option>
+<option>Crystal</option>
+<option>TNT Cart</option>
+<option>Elytra Spear</option>
+</select>
+<div class="panel">
+<h3 id="heading">BEDROCK LEADERBOARD</h3>
+<div id="players"></div>
+</div>
+<div class="panel">
+<h3>Tier System</h3>
+<p>HT1 · HT2 · HT3 · HT4 · HT5</p>
+<p>LT1 · LT2 · LT3 · LT4 · LT5</p>
+<div class="sub">HT1 is highest. LT5 is lowest.</div>
+</div>
+</main>
+<footer>ACRO TIERS · JAVA & BEDROCK</footer>
+<script>
+let platform='Bedrock';
+const data={
+Bedrock:[
+{name:'Acromint',mode:'Mace',tier:'MT2'},
+{name:'Acromint',mode:'TNT Cart',tier:'MT5'},
+{name:'Acromint',mode:'Elytra Spear',tier:'HT5'},
+{name:'PlayerTwo',mode:'Sword',tier:'LT1'}
+],
+Java:[
+{name:'ExamplePlayer',mode:'Sword',tier:'HT3'},
+{name:'PlayerThree',mode:'Crystal',tier:'HT5'}
+]};
+const values={
+HT1:100,HT2:90,HT3:80,HT4:70,HT5:60,
+LT1:50,LT2:40,LT3:30,LT4:20,LT5:10,
+MT1:100,MT2:90,MT3:80,MT4:70,MT5:60
+};
+function setPlatform(p){
+platform=p;
+document.getElementById('bedrock').classList.toggle('active',p==='Bedrock');
+document.getElementById('java').classList.toggle('active',p==='Java');
+document.getElementById('heading').textContent=p.toUpperCase()+' LEADERBOARD';
+render();
+}
+function render(){
+let q=document.getElementById('search').value.toLowerCase();
+let mode=document.getElementById('mode').value;
+let list=data[platform].filter(p=>p.name.toLowerCase().includes(q));
+if(mode!=='Overall')list=list.filter(p=>p.mode===mode);
+let players=[];
+if(mode==='Overall'){
+let grouped={};
+list.forEach(p=>{
+if(!grouped[p.name])grouped[p.name]={name:p.name,points:0,tiers:[]};
+grouped[p.name].points+=values[p.tier]||0;
+grouped[p.name].tiers.push(p.tier+' '+p.mode);
+});
+players=Object.values(grouped);
+}else{
+players=list.map(p=>({name:p.name,points:values[p.tier]||0,tiers:[p.tier]}));
+}
+players.sort((a,b)=>b.points-a.points);
+document.getElementById('players').innerHTML=players.length?
+players.map((p,i)=>`
+<div class="player">
+<div class="rank">#${i+1}</div>
+<div class="name">${p.name}
+<div class="sub">${p.tiers.join(' · ')}</div>
+</div>
+<div style="text-align:right">
+<div class="tier">${p.tiers[0].split(' ')[0]}</div>
+<div class="points">${p.points} points</div>
+</div>
+</div>`).join(''):
+'<p class="sub">No players found.</p>';
+}
+render();
+</script>
+</body>
+</html>
+
+HTML

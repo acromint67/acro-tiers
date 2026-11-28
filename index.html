@@ -190,7 +190,7 @@ render();
 </script>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
   import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, updateDoc, getDoc, setDoc, serverTimestamp, query, where } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -272,9 +272,22 @@ render();
     termsReminder.textContent = "Terms accepted for this sign-in.";
     authStatus.textContent = "Opening Google sign-in...";
     try {
-      await signInWithRedirect(auth, googleProvider);
+      authStatus.textContent = "Opening Google sign-in…";
+      // Popup flow returns the credential directly and avoids some mobile redirect
+      // persistence problems. Fall back to redirect if the browser blocks the popup.
+      await signInWithPopup(auth, googleProvider);
     } catch (error) {
-      authStatus.textContent = "Sign-in error: " + error.message;
+      console.error("Google popup sign-in failed:", error);
+      if (error.code === "auth/popup-blocked" || error.code === "auth/operation-not-supported-in-this-environment") {
+        try {
+          authStatus.textContent = "Continuing with Google redirect…";
+          await signInWithRedirect(auth, googleProvider);
+        } catch (redirectError) {
+          authStatus.textContent = "Sign-in error: " + (redirectError.code || redirectError.message);
+        }
+      } else {
+        authStatus.textContent = "Sign-in error: " + (error.code || error.message);
+      }
     }
   });
 

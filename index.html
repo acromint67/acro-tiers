@@ -17,6 +17,11 @@ h2{font-size:23px}
 button,select,input{border:1px solid #49345f;background:#1a1425;color:white;padding:13px;border-radius:9px}
 button{cursor:pointer;font-weight:bold}
 [hidden]{display:none!important}
+#messageToast{position:fixed;top:16px;right:16px;z-index:9999;width:min(340px,calc(100vw - 32px));background:#21152f;border:1px solid #a66be8;border-left:4px solid #c59aff;border-radius:12px;padding:13px 15px;box-shadow:0 10px 35px #0009;color:#fff;display:none}
+#messageToast strong{display:block;color:#e4caff;margin-bottom:5px}
+#messageToastText{font-size:13px;color:#e9e1f1;line-height:1.4;overflow-wrap:anywhere}
+#messageToastClose{float:right;background:transparent;border:0;padding:0 0 5px 10px;color:#cdb5e8;font-size:18px}
+@media(max-width:560px){#messageToast{top:10px;right:10px}}
 #accountProfile{display:none;align-items:center;gap:10px;margin-top:12px}
 #accountPhoto{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #bd94ff;background:#30253b}
 #accountName{font-weight:bold;color:#eadcff}
@@ -60,6 +65,7 @@ footer{text-align:center;color:#766b80;padding:30px;font-size:12px}
   <div id="termsReminder" class="sub" aria-live="polite" style="margin-top:6px">You must tick this box before signing in.</div>
 </div>
 <div id="accountProfile"><img id="accountPhoto" alt="Google profile picture"><div><div id="accountName"></div><div id="accountCaption">Google account</div></div></div>
+<div id="messageToast" role="status" aria-live="polite"><button id="messageToastClose" type="button" aria-label="Dismiss notification">×</button><strong id="messageToastTitle">New message</strong><div id="messageToastText"></div></div>
 <div id="memberInbox" class="panel" style="display:none;max-width:650px;margin:14px auto;text-align:left"><h3>Inbox</h3><div id="inboxMessages" class="sub">No messages yet.</div></div>
 </header>
 <main>
@@ -246,6 +252,21 @@ render();
       osc.onended=()=>ctx.close();
     }catch(e){/* sound is optional if the browser blocks audio */}
   }
+  let messageToastTimer=null;
+  function showMessageToast(message){
+    const toast=document.getElementById("messageToast");
+    document.getElementById("messageToastTitle").textContent="New message from "+(message.fromName||"ACRO TIERS staff");
+    const preview=String(message.body||"");
+    document.getElementById("messageToastText").textContent=preview.length>130?preview.slice(0,127)+"…":preview;
+    toast.style.display="block";
+    if(messageToastTimer) clearTimeout(messageToastTimer);
+    messageToastTimer=setTimeout(()=>{toast.style.display="none";},7000);
+  }
+  document.getElementById("messageToastClose").addEventListener("click",()=>{
+    document.getElementById("messageToast").style.display="none";
+    if(messageToastTimer) clearTimeout(messageToastTimer);
+  });
+
   function startInbox(uid){
     if(stopInboxListener){stopInboxListener();stopInboxListener=null;}
     inboxFirstSnapshot=true;
@@ -253,7 +274,7 @@ render();
     const inboxQuery=query(collection(db,"messages"),where("toUid","==",uid));
     stopInboxListener=onSnapshot(inboxQuery,snap=>{
       const added=snap.docChanges().filter(change=>change.type==="added");
-      if(!inboxFirstSnapshot && added.length) playMessageDing();
+      if(!inboxFirstSnapshot && added.length){playMessageDing();const newest=added[added.length-1].doc.data();showMessageToast(newest);}
       inboxFirstSnapshot=false;
       const messages=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
       inboxMessages.innerHTML=messages.length?messages.map(m=>'<div class="panel" style="margin:8px 0;padding:12px"><strong>Message from '+escapeHtml(m.fromName||"ACRO TIERS staff")+'</strong><div style="margin-top:7px;color:#eee;white-space:pre-wrap">'+escapeHtml(m.body||"")+'</div><div class="sub">'+(m.createdAt?.toDate?m.createdAt.toDate().toLocaleString():"Just now")+'</div></div>').join(""):'No messages yet.';

@@ -7,6 +7,13 @@
 <title>ACRO TIERS</title>
 <style>
 *{box-sizing:border-box}
+:root{color-scheme:dark;scroll-behavior:smooth}
+body{min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;transition:border-color .18s ease,background .18s ease,transform .18s ease,box-shadow .18s ease}
+button:hover{border-color:#b98be9;background:#30203f}
+button:active{transform:scale(.98)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #c59aff;outline-offset:2px}
+::selection{background:#7542a8;color:#fff}
 body{margin:0;background:#0b0912;color:white;font-family:Arial,sans-serif}
 header{padding:25px 18px;background:#171020;border-bottom:1px solid #49305f}
 .logo{font-size:30px;font-weight:900;color:#c59aff;letter-spacing:2px}
@@ -46,6 +53,41 @@ input,select{width:100%;margin-bottom:12px}
 .tier{background:#38234e;color:#dfc5ff;padding:8px;border-radius:7px;font-weight:bold;font-size:12px}
 .points{font-size:12px;color:#bd94ff;margin-top:5px;text-align:right}
 footer{text-align:center;color:#766b80;padding:30px;font-size:12px}
+header{position:relative;box-shadow:0 8px 28px #0003}
+.logo{line-height:1.15;text-shadow:0 0 24px #a66be855}
+main{padding-top:26px;padding-bottom:40px}
+.panel{box-shadow:0 8px 24px #0002;transition:border-color .2s ease,transform .2s ease}
+.tabs .tab{min-height:46px;letter-spacing:.5px}
+.tabs .tab.active{border-color:#b98be9;box-shadow:0 0 0 1px #b98be955 inset,0 5px 18px #8444d633}
+#players{min-height:70px}
+.player{border-radius:9px;padding:14px 10px;transition:background .18s ease,transform .18s ease}
+.player:hover{background:#21182c;transform:translateX(2px)}
+.player:last-child{border-bottom:0}
+.rank{min-width:26px}
+.tier{white-space:nowrap}
+.sub{line-height:1.45}
+#messageToast{animation:toastIn .22s ease-out}
+@keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+#messageToastClose{cursor:pointer}
+#messageToastClose:hover{color:#fff}
+.userCard{border-radius:9px;padding:14px 8px;transition:background .18s ease}
+.userCard:hover{background:#21182c}
+.userActions button{min-height:38px}
+input::placeholder,textarea::placeholder{color:#83758f}
+a{color:#c59aff}
+@media(max-width:560px){
+header{padding:21px 15px}
+.logo{font-size:27px}
+main{padding:18px 12px 32px}
+.panel{padding:13px}
+.player{gap:9px;padding:13px 7px}
+.tier{padding:7px;font-size:11px}
+.userActions{gap:6px}
+.userActions button,.userActions select{flex:1}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>

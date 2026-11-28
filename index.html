@@ -76,7 +76,7 @@ footer{text-align:center;color:#766b80;padding:30px;font-size:12px}
 <div class="adminRow">
 <select id="newPlayerPlatform"><option>Bedrock</option><option>Java</option></select>
 <select id="newPlayerMode"><option>Sword</option><option>Mace</option><option>Crystal</option><option>TNT Cart</option><option>Elytra Spear</option></select>
-<select id="newPlayerTier"><option>HT1</option><option>HT2</option><option>HT3</option><option>HT4</option><option>HT5</option><option>LT1</option><option>LT2</option><option>LT3</option><option>LT4</option><option>LT5</option><option>MT1</option><option>MT2</option><option>MT3</option><option>MT4</option><option>MT5</option></select>
+<select id="newPlayerTier"><option>HT1</option><option>HT2</option><option>HT3</option><option>HT4</option><option>HT5</option><option>MT1</option><option>MT2</option><option>MT3</option><option>MT4</option><option>MT5</option><option>LT1</option><option>LT2</option><option>LT3</option><option>LT4</option><option>LT5</option><option>ST1</option><option>ST2</option><option>ST3</option><option>ST4</option><option>ST5</option></select>
 <button type="submit">Add player</button>
 </div>
 </form>
@@ -86,8 +86,10 @@ footer{text-align:center;color:#766b80;padding:30px;font-size:12px}
 <div class="panel">
 <h3>Tier System</h3>
 <p>HT1 · HT2 · HT3 · HT4 · HT5</p>
+<p>MT1 · MT2 · MT3 · MT4 · MT5</p>
 <p>LT1 · LT2 · LT3 · LT4 · LT5</p>
-<div class="sub">HT1 is highest. LT5 is lowest.</div>
+<p>ST1 · ST2 · ST3 · ST4 · ST5</p>
+<div class="sub">Highest to lowest: HT → MT → LT → ST. Within each group, 1 is highest and 5 is lowest.</div>
 </div>
 </main>
 <footer>ACRO TIERS · JAVA & BEDROCK</footer>
@@ -105,9 +107,10 @@ Java:[
 {name:'PlayerThree',mode:'Crystal',tier:'HT5'}
 ]};
 const values={
-HT1:100,HT2:90,HT3:80,HT4:70,HT5:60,
-LT1:50,LT2:40,LT3:30,LT4:20,LT5:10,
-MT1:100,MT2:90,MT3:80,MT4:70,MT5:60
+HT1:200,HT2:190,HT3:180,HT4:170,HT5:160,
+MT1:150,MT2:140,MT3:130,MT4:120,MT5:110,
+LT1:100,LT2:90,LT3:80,LT4:70,LT5:60,
+ST1:50,ST2:40,ST3:30,ST4:20,ST5:10
 };
 function setPlatform(p){
 platform=p;
@@ -250,7 +253,7 @@ render();
         <input data-field="name" aria-label="Player name" value="${escapeHtml(p.name || "")}">
         <select data-field="platform"><option ${p.platform==="Bedrock"?"selected":""}>Bedrock</option><option ${p.platform==="Java"?"selected":""}>Java</option></select>
         <select data-field="mode">${["Sword","Mace","Crystal","TNT Cart","Elytra Spear"].map(m=>`<option ${p.mode===m?"selected":""}>${m}</option>`).join("")}</select>
-        <select data-field="tier">${["HT1","HT2","HT3","HT4","HT5","LT1","LT2","LT3","LT4","LT5","MT1","MT2","MT3","MT4","MT5"].map(t=>`<option ${p.tier===t?"selected":""}>${t}</option>`).join("")}</select>
+        <select data-field="tier">${["HT1","HT2","HT3","HT4","HT5","MT1","MT2","MT3","MT4","MT5","LT1","LT2","LT3","LT4","LT5","ST1","ST2","ST3","ST4","ST5"].map(t=>`<option ${p.tier===t?"selected":""}>${t}</option>`).join("")}</select>
         <button type="button" data-id="${escapeHtml(p.id)}" data-action="save">Save</button>
         <button type="button" data-id="${escapeHtml(p.id)}" data-action="delete">Delete</button>
       </div>`).join("") : "No player records yet. Add your first player above.";

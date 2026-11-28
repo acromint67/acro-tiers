@@ -587,7 +587,7 @@ render();
  addEventListener('resize',()=>{if(card.style.display==='block')show()});
 })();
 </script>\n<script>
-/* Quiet UI click sound for every enabled button; starts only after a user gesture. */
+/* Quiet UI click sound for every enabled button, including platform tabs. */
 (()=>{
  let clickAudio=null;
  function buttonClickSound(){
@@ -595,28 +595,30 @@ render();
    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
    if(!AudioContextClass)return;
    clickAudio=clickAudio||new AudioContextClass();
-   if(clickAudio.state==="suspended")clickAudio.resume();
-   const oscillator=clickAudio.createOscillator();
-   const gain=clickAudio.createGain();
-   oscillator.type="sine";
-   oscillator.frequency.setValueAtTime(560,clickAudio.currentTime);
-   oscillator.frequency.exponentialRampToValueAtTime(420,clickAudio.currentTime+0.045);
-   gain.gain.setValueAtTime(0.0001,clickAudio.currentTime);
-   gain.gain.exponentialRampToValueAtTime(0.028,clickAudio.currentTime+0.006);
-   gain.gain.exponentialRampToValueAtTime(0.0001,clickAudio.currentTime+0.055);
-   oscillator.connect(gain);gain.connect(clickAudio.destination);
-   oscillator.start();oscillator.stop(clickAudio.currentTime+0.06);
+   const ctx=clickAudio;
+   const play=()=>{
+    const oscillator=ctx.createOscillator();
+    const gain=ctx.createGain();
+    oscillator.type="sine";
+    oscillator.frequency.setValueAtTime(560,ctx.currentTime);
+    oscillator.frequency.exponentialRampToValueAtTime(420,ctx.currentTime+0.045);
+    gain.gain.setValueAtTime(0.0001,ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.035,ctx.currentTime+0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.09);
+    oscillator.connect(gain);gain.connect(ctx.destination);
+    oscillator.start();oscillator.stop(ctx.currentTime+0.095);
+   };
+   if(ctx.state==="suspended")ctx.resume().then(play).catch(()=>{});
+   else play();
   }catch(error){/* Sound is optional; never block the button action. */}
  }
  document.addEventListener("click",event=>{
   const button=event.target.closest("button");
   if(!button||button.disabled)return;
-  // The guided-tour controls already play their own distinct tones.
-  if(button.id==="startTutorial"||button.id==="tutorialNext"||button.id==="tutorialBack"||button.id==="tutorialSkip")return;
+  if(["startTutorial","tutorialNext","tutorialBack","tutorialSkip"].includes(button.id))return;
   buttonClickSound();
  },true);
-})();
-</script>
+})();</script>
 
 </body>
 </html>

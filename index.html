@@ -60,6 +60,7 @@ footer{text-align:center;color:#766b80;padding:30px;font-size:12px}
   <div id="termsReminder" class="sub" aria-live="polite" style="margin-top:6px">You must tick this box before signing in.</div>
 </div>
 <div id="accountProfile"><img id="accountPhoto" alt="Google profile picture"><div><div id="accountName"></div><div id="accountCaption">Google account</div></div></div>
+<div id="memberInbox" class="panel" style="display:none;max-width:650px;margin:14px auto;text-align:left"><h3>Inbox</h3><div id="inboxMessages" class="sub">No messages yet.</div></div>
 </header>
 <main>
 <h2>Player Rankings</h2>
@@ -190,7 +191,7 @@ render();
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
   import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-  import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, updateDoc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+  import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, updateDoc, getDoc, setDoc, serverTimestamp, query, where } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyDYukgBhdPfsSy9coS3SRZgSEQdlrbwxoU",
@@ -211,6 +212,8 @@ render();
   let currentRole = "member";
   let memberCache = [];
   let stopUsersListener = null;
+  let stopInboxListener = null;
+  let inboxFirstSnapshot = true;
   const ownerPanel = document.getElementById("ownerPanel");
   const adminPlayers = document.getElementById("adminPlayers");
   const adminStatus = document.getElementById("adminStatus");
@@ -223,6 +226,39 @@ render();
   const accountProfile = document.getElementById("accountProfile");
   const accountPhoto = document.getElementById("accountPhoto");
   const accountName = document.getElementById("accountName");
+  const memberInbox = document.getElementById("memberInbox");
+  const inboxMessages = document.getElementById("inboxMessages");
+  function playMessageDing(){
+    try{
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if(!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(880,ctx.currentTime);
+      osc.frequency.setValueAtTime(1175,ctx.currentTime+0.09);
+      gain.gain.setValueAtTime(0.0001,ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.12,ctx.currentTime+0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.32);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime+0.34);
+      osc.onended=()=>ctx.close();
+    }catch(e){/* sound is optional if the browser blocks audio */}
+  }
+  function startInbox(uid){
+    if(stopInboxListener){stopInboxListener();stopInboxListener=null;}
+    inboxFirstSnapshot=true;
+    memberInbox.style.display="block";
+    const inboxQuery=query(collection(db,"messages"),where("toUid","==",uid));
+    stopInboxListener=onSnapshot(inboxQuery,snap=>{
+      const added=snap.docChanges().filter(change=>change.type==="added");
+      if(!inboxFirstSnapshot && added.length) playMessageDing();
+      inboxFirstSnapshot=false;
+      const messages=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+      inboxMessages.innerHTML=messages.length?messages.map(m=>'<div class="panel" style="margin:8px 0;padding:12px"><strong>Message from '+escapeHtml(m.fromName||"ACRO TIERS staff")+'</strong><div style="margin-top:7px;color:#eee;white-space:pre-wrap">'+escapeHtml(m.body||"")+'</div><div class="sub">'+(m.createdAt?.toDate?m.createdAt.toDate().toLocaleString():"Just now")+'</div></div>').join(""):'No messages yet.';
+    },err=>{inboxMessages.textContent="Could not load inbox: "+err.message;});
+  }
 
   const termsConsent = document.getElementById("termsConsent");
   const termsReminder = document.getElementById("termsReminder");
@@ -384,7 +420,8 @@ render();
     isOwner=!!user && user.uid===ownerUid;
     if(stopUsersListener){stopUsersListener();stopUsersListener=null;}
     if(!user){
-      currentRole="member"; ownerPanel.style.display="none";
+      currentRole="member"; ownerPanel.style.display="none"; memberInbox.style.display="none";
+      if(stopInboxListener){stopInboxListener();stopInboxListener=null;}
       authStatus.textContent="Not signed in"; accountProfile.style.display="none";
       accountPhoto.removeAttribute("src"); signInButton.hidden=false; signOutButton.hidden=true;
       return;
@@ -409,6 +446,7 @@ render();
       }
       const staff=canManageUsers();
       ownerPanel.style.display=staff?"block":"none";
+      startInbox(user.uid);
       const roleLabel=isOwner?"Owner":currentRole==="admin"?"Admin":currentRole==="mod"?"Moderator":"Member";
       authStatus.textContent="Signed in · "+roleLabel;
       accountName.textContent="Signed in as "+(user.displayName||"Google user");

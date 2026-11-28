@@ -33,6 +33,11 @@ footer{text-align:center;color:#766b80;padding:30px;font-size:12px}
 <header>
 <div class="logo">ACRO TIERS</div>
 <p>MINECRAFT COMPETITIVE RANKINGS</p>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+  <button id="googleSignIn" type="button">Sign in with Google</button>
+  <button id="googleSignOut" type="button" hidden>Sign out</button>
+  <span id="authStatus" class="sub" aria-live="polite">Not signed in</span>
+</div>
 </header>
 <main>
 <h2>Player Rankings</h2>
@@ -122,7 +127,7 @@ render();
 </script>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAuth, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
   import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -138,6 +143,43 @@ render();
   const auth = getAuth(app);
   const googleProvider = new GoogleAuthProvider();
   const db = getFirestore(app);
+
+  const signInButton = document.getElementById("googleSignIn");
+  const signOutButton = document.getElementById("googleSignOut");
+  const authStatus = document.getElementById("authStatus");
+
+  signInButton.addEventListener("click", async () => {
+    authStatus.textContent = "Opening Google sign-in...";
+    try {
+      await signInWithRedirect(auth, googleProvider);
+    } catch (error) {
+      authStatus.textContent = "Sign-in error: " + error.message;
+    }
+  });
+
+  signOutButton.addEventListener("click", async () => {
+    try {
+      await signOut(auth);
+    } catch (error) {
+      authStatus.textContent = "Sign-out error: " + error.message;
+    }
+  });
+
+  getRedirectResult(auth).catch((error) => {
+    authStatus.textContent = "Sign-in error: " + error.message;
+  });
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      authStatus.textContent = "Signed in as " + (user.displayName || user.email || "Google user");
+      signInButton.hidden = true;
+      signOutButton.hidden = false;
+    } else {
+      authStatus.textContent = "Not signed in";
+      signInButton.hidden = false;
+      signOutButton.hidden = true;
+    }
+  });
 </script>
 </body>
 </html>

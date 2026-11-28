@@ -19,6 +19,10 @@ button{cursor:pointer;font-weight:bold}
 [hidden]{display:none!important}
 #uidBox{display:none;margin-top:10px;padding:10px;background:#21172e;border:1px solid #49345f;border-radius:9px;overflow-wrap:anywhere}
 #uidValue{color:#d7baff;font-size:12px;user-select:all}
+#accountProfile{display:none;align-items:center;gap:10px;margin-top:12px}
+#accountPhoto{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #bd94ff;background:#30253b}
+#accountName{font-weight:bold;color:#eadcff}
+#accountCaption{font-size:11px;color:#a99ab8;margin-top:3px}
 .tab{flex:1}
 .active{background:#8444d6}
 input,select{width:100%;margin-bottom:12px}
@@ -41,6 +45,7 @@ footer{text-align:center;color:#766b80;padding:30px;font-size:12px}
   <button id="googleSignOut" type="button" hidden>Sign out</button>
   <span id="authStatus" class="sub" aria-live="polite">Not signed in</span>
 </div>
+<div id="accountProfile"><img id="accountPhoto" alt="Google profile picture"><div><div id="accountName"></div><div id="accountCaption">Google account</div></div></div>
 <div id="uidBox"><div class="sub">Your User UID (copy this for setup):</div><div id="uidValue"></div><button id="copyUid" type="button" style="margin-top:8px">Copy UID</button></div>
 </header>
 <main>
@@ -153,6 +158,9 @@ render();
   const authStatus = document.getElementById("authStatus");
   const uidBox = document.getElementById("uidBox");
   const uidValue = document.getElementById("uidValue");
+  const accountProfile = document.getElementById("accountProfile");
+  const accountPhoto = document.getElementById("accountPhoto");
+  const accountName = document.getElementById("accountName");
   document.getElementById("copyUid").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(uidValue.textContent);
@@ -181,13 +189,24 @@ render();
 
   onAuthStateChanged(auth, (user) => {
     if (user) {
-      authStatus.textContent = "Signed in as " + (user.displayName || user.email || "Google user");
+      const displayName = user.displayName || "Google user";
+      authStatus.textContent = "Signed in";
+      accountName.textContent = "Signed in as " + displayName;
+      accountProfile.style.display = "flex";
+      if (user.photoURL) {
+        accountPhoto.src = user.photoURL;
+        accountPhoto.hidden = false;
+      } else {
+        accountPhoto.hidden = true;
+      }
       signInButton.hidden = true;
       signOutButton.hidden = false;
       uidValue.textContent = user.uid;
       uidBox.style.display = "block";
     } else {
       authStatus.textContent = "Not signed in";
+      accountProfile.style.display = "none";
+      accountPhoto.removeAttribute("src");
       signInButton.hidden = false;
       signOutButton.hidden = true;
       uidBox.style.display = "none";

@@ -470,7 +470,7 @@ render();
     if (!isOwner) return;
     const player = {
       name: document.getElementById("newPlayerName").value.trim(),
-      platform: document.getElementById("newPlayerPlatform").value,
+      platform: "Java",
       mode: document.getElementById("newPlayerMode").value,
       tier: document.getElementById("newPlayerTier").value
     };
@@ -505,7 +505,7 @@ render();
   });
 
   onSnapshot(playersCollection, (snapshot) => {
-    const records = snapshot.docs.map(item => ({id:item.id,...item.data()}));
+    const records = snapshot.docs.map(item => ({id:item.id,...item.data()})).filter(p => p.platform === "Java");
     if (records.length) {
       window.acroFirestorePlayers = records;
       window.dispatchEvent(new CustomEvent("acro-players-updated"));

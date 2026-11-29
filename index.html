@@ -236,14 +236,7 @@ main{padding:18px 12px 32px}
 <div class="panel" id="ownerPanel">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Owner Dashboard</h3><button type="button" id="ownerDashboardToggle" aria-expanded="false" aria-controls="ownerDashboardContent">＋ Open Dashboard</button></div><div id="ownerDashboardContent" hidden>
 <p class="sub">Only your account can manage rankings.</p>
-<form id="addPlayerForm">
-<input id="newPlayerName" placeholder="Player name" maxlength="40" required>
-<div class="adminRow">
-<select id="newPlayerMode"><option>Sword</option><option>Mace</option><option>Crystal</option><option>TNT Cart</option><option>Elytra Spear</option></select>
-<select id="newPlayerTier"><option>HT1</option><option>HT2</option><option>HT3</option><option>HT4</option><option>HT5</option><option>MT1</option><option>MT2</option><option>MT3</option><option>MT4</option><option>MT5</option><option>LT1</option><option>LT2</option><option>LT3</option><option>LT4</option><option>LT5</option><option>ST1</option><option>ST2</option><option>ST3</option><option>ST4</option><option>ST5</option></select>
-<button type="submit">Add player</button>
-</div>
-</form>
+<p class="sub">To add or rank a player, send the player name, PvP mode and tier to Acromint. Existing player records can still be managed below.</p>
 <div id="adminPlayers" class="sub">Loading player records…</div>
 <div id="adminStatus" class="sub" aria-live="polite"></div>
 <hr style="border-color:#382b46;margin:22px 0">
@@ -463,23 +456,6 @@ render();
     } catch (error) {
       authStatus.textContent = "Sign-out error: " + error.message;
     }
-  });
-
-  document.getElementById("addPlayerForm").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (!isOwner) return;
-    const player = {
-      name: document.getElementById("newPlayerName").value.trim(),
-      platform: "Java",
-      mode: document.getElementById("newPlayerMode").value,
-      tier: document.getElementById("newPlayerTier").value
-    };
-    if (!player.name) return;
-    try {
-      await addDoc(playersCollection, player);
-      event.target.reset();
-      adminStatus.textContent = "Player added.";
-    } catch (error) { adminStatus.textContent = "Could not add player: " + error.message; }
   });
 
   adminPlayers.addEventListener("click", async (event) => {

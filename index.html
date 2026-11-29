@@ -151,6 +151,18 @@ main{padding:18px 12px 32px}
 .hubCompareLine span:first-child{text-align:right}.hubCompareLine span:last-child{text-align:left}
 @media(max-width:560px){.hubHero{padding:18px 14px;align-items:flex-start;flex-direction:column}.hubView{padding:15px 13px}.hubNav{padding:9px}.hubTab{font-size:11px;padding:9px 4px}.hubSearch{flex-direction:column}.hubSearch button{width:100%}.hubVersus{grid-template-columns:1fr 28px 1fr;gap:5px}.hubMetric{padding:10px 7px}.hubMetric strong{font-size:21px}.hubModeGrid{grid-template-columns:1fr 1fr}}
 
+
+/* Compact, collapsible terms and privacy section */
+.termsPanel{padding:0;overflow:hidden}
+.termsSummary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;cursor:pointer;color:#ffe0ad}
+.termsSummary::-webkit-details-marker{display:none}
+.termsSummary span:first-child{display:flex;flex-direction:column;gap:2px}
+.termsSummary small{font-size:11px;color:#b9a58c;font-weight:normal}
+.termsChevron{font-size:20px;color:#ffb347;transition:transform .18s ease}
+.termsPanel[open] .termsChevron{transform:rotate(45deg)}
+.termsContent{padding:0 17px 16px;border-top:1px solid #49311c}
+.termsContent p{line-height:1.6}
+
 </style>
 </head>
 <body>
@@ -249,8 +261,9 @@ main{padding:18px 12px 32px}
 <button type="button" id="sendMessage">Send message</button>
 <div id="messageStatus" class="sub" aria-live="polite"></div>
 </div></div>
-<div class="panel" id="terms">
-<h3>Terms &amp; Privacy Notice</h3>
+<details class="panel termsPanel" id="terms">
+<summary class="termsSummary"><span><strong>Terms &amp; Privacy Notice</strong><small>Read the site rules and privacy information</small></span><span class="termsChevron" aria-hidden="true">＋</span></summary>
+<div class="termsContent">
 <p class="sub">Last updated: 28 November 2026</p>
 <p><strong>1. Using ACRO TIERS</strong><br>ACRO TIERS displays Minecraft player rankings and tier information. Please use the site respectfully and do not submit false, abusive, or misleading player information.</p>
 <p><strong>2. Google sign-in and account information</strong><br>If you choose to sign in with Google, Google shares basic profile information with this site, such as your name, email address, profile picture, account identifier, and last sign-in time. Authorized site staff can view these details for account moderation, roles, bans, and in-site messages. We use this information to sign you in and show your profile on ACRO TIERS. This does <strong>not</strong> give ACRO TIERS access to your Gmail, Google Drive, contacts, passwords, or your entire Google account. We do not ask for your Google password.</p>
@@ -261,6 +274,7 @@ main{padding:18px 12px 32px}
 <p><strong>7. Changes and contact</strong><br>These terms may be updated as the site changes. Continued use after an update means you accept the revised terms. For questions or data requests, contact the ACRO TIERS site owner through the channel where you received this site.</p>
 <div class="sub">ACRO TIERS is an independent community project and is not affiliated with or endorsed by Mojang, Microsoft, or Google.</div>
 </div>
+</details>
 <div class="panel" id="tierSystem">
 <h3>Tier System</h3>
 <p>HT1 · HT2 · HT3 · HT4 · HT5</p>

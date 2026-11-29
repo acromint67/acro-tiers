@@ -289,7 +289,7 @@ function setPlatform(){ platform='Java'; render(); }
 function render(){
 let q=document.getElementById('search').value.toLowerCase();
 let mode=document.getElementById('mode').value;
-let list=data[platform].filter(p=>p.name.toLowerCase().includes(q));
+let list=data[platform].filter(p=>!((p.name||"").toLowerCase().replace(/[^a-z0-9]/g,"").includes("rhw")) && p.name.toLowerCase().includes(q));
 if(mode!=='Overall')list=list.filter(p=>p.mode===mode);
 let players=[];
 if(mode==='Overall'){
@@ -479,7 +479,7 @@ render();
 
   onSnapshot(playersCollection, (snapshot) => {
     const records = snapshot.docs.map(item => ({id:item.id,...item.data()})).filter(p => p.platform === "Java");
-    const rankedRecords = records.filter(p => !["rhwgaming","rhw"].includes((p.name || "").toLowerCase().replace(/[^a-z0-9]/g, "")));
+    const rankedRecords = records.filter(p => !((p.name || "").toLowerCase().replace(/[^a-z0-9]/g, "").includes("rhw")));
     window.acroFirestorePlayers = rankedRecords;
     window.dispatchEvent(new CustomEvent("acro-players-updated"));
     adminPlayers.innerHTML = records.length ? records.map(p => `
@@ -495,7 +495,7 @@ render();
 
   // Competitive Hub: single searchable profile, dedicated compare view and compact stats.
   const tierScore={HT1:20,HT2:19,HT3:18,HT4:17,HT5:16,MT1:15,MT2:14,MT3:13,MT4:12,MT5:11,LT1:10,LT2:9,LT3:8,LT4:7,LT5:6,ST1:5,ST2:4,ST3:3,ST4:2,ST5:1};
-  function hubRecords(){return (window.acroFirestorePlayers||[]).filter(p=>p.platform===platform);}
+  function hubRecords(){return (window.acroFirestorePlayers||[]).filter(p=>p.platform===platform && !((p.name||"").toLowerCase().replace(/[^a-z0-9]/g,"").includes("rhw")));}
   function hubNames(){return [...new Set(hubRecords().map(p=>p.name).filter(Boolean))].sort((a,b)=>a.localeCompare(b));}
   function refreshHub(){
     const records=hubRecords(),names=hubNames(),list=document.getElementById("hubPlayerNames");

@@ -203,7 +203,21 @@ main{padding:18px 12px 32px}
    <div><div style="font-size:10px;letter-spacing:1.5px;color:#ffb347;font-weight:800">READY TO COMPETE?</div><h3 style="margin:4px 0;color:#ffe0ad">Get ranked on ACRO TIERS</h3><p class="sub" style="margin:0">Want your name on the leaderboard? Request a PvP tier test.</p></div>
    <button type="button" id="requestTestButton" style="background:linear-gradient(120deg,#b94f0e,#f49a32);border:1px solid #ffbd62;color:#1a1007;padding:11px 15px">Request a test ↗</button>
   </div>
-  <p class="sub" style="margin-bottom:0">When requesting, include your Minecraft username and the mode you want tested: Sword, Mace, Crystal, TNT Cart or Elytra Spear. A tier is only added after it has been reviewed by ACRO TIERS staff.</p>
+  <p class="sub" style="margin-bottom:0">Website test requests usually take <strong>1–3 days</strong> to review. Discord requests may take <strong>1–2 days</strong>. A tier is only added after ACRO TIERS staff review.</p>
+  <div class="panel" style="margin-top:14px;border-color:#a75a1c">
+   <h3 style="margin:0 0 8px;color:#ffe0ad">Submit a test request on this website</h3>
+   <p class="sub">Sign in with Google, enter your Minecraft username and choose a mode. You can include an optional message for the testers.</p>
+   <div id="testRequestSignInNote" class="sub">Sign in with Google below to submit a website request.</div>
+   <form id="testRequestForm" style="display:grid;gap:10px">
+    <input id="testRequestUsername" maxlength="32" required placeholder="Minecraft username" style="width:100%;background:#1c150e;color:white;border:1px solid #65401f;border-radius:9px;padding:12px">
+    <select id="testRequestMode" required style="width:100%;background:#1c150e;color:white;border:1px solid #65401f;border-radius:9px;padding:12px">
+     <option value="">Choose PvP mode…</option><option>Sword</option><option>Mace</option><option>Crystal</option><option>TNT Cart</option><option>Elytra Spear</option>
+    </select>
+    <textarea id="testRequestMessage" maxlength="500" placeholder="Optional message (max 500 characters)" style="width:100%;min-height:80px;background:#1c150e;color:white;border:1px solid #65401f;border-radius:9px;padding:12px"></textarea>
+    <button id="submitTestRequest" type="submit">Submit test request</button>
+    <div id="testRequestStatus" class="sub" aria-live="polite"></div>
+   </form>
+  </div>
   <div id="requestTestPrompt" class="panel" hidden style="margin-top:14px;border-color:#a75a1c;background:#17120b">
    <h3 style="margin:0 0 6px;color:#ffe0ad">Support ACROMINT STUDIOS</h3>
    <p class="sub">Subscribing to ACROMINT STUDIOS really helps the channel grow! It supports the videos, helps more Minecraft players discover our content, and helps us build the ACRO TIERS community. If you enjoy what we make, your support means a lot. Subscribing is completely optional and does not affect your test or ranking eligibility.</p>
@@ -262,6 +276,9 @@ main{padding:18px 12px 32px}
 <div class="panel" id="ownerPanel">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Owner Dashboard</h3><button type="button" id="ownerDashboardToggle" aria-expanded="false" aria-controls="ownerDashboardContent">＋ Open Dashboard</button></div><div id="ownerDashboardContent" hidden>
 <p class="sub">Only your account can manage rankings.</p>
+<h3>Website Test Requests</h3>
+<p class="sub">New requests from signed-in members will appear here when Firestore rules are configured.</p>
+<div id="ownerTestRequests" class="sub" aria-live="polite">Waiting for request inbox connection…</div>
 <p class="sub">To add or rank a player, send the player name, PvP mode and tier to Acromint. Existing player records can still be managed below.</p>
 <div id="adminPlayers" class="sub">Loading player records…</div>
 <div id="adminStatus" class="sub" aria-live="polite"></div>
@@ -282,6 +299,7 @@ main{padding:18px 12px 32px}
 <p class="sub">Last updated: 28 November 2026</p>
 <p><strong>1. Using ACRO TIERS</strong><br>ACRO TIERS displays Minecraft player rankings and tier information. Please use the site respectfully and do not submit false, abusive, or misleading player information.</p>
 <p><strong>2. Google sign-in and account information</strong><br>If you choose to sign in with Google, Google shares basic profile information with this site, such as your name, email address, profile picture, account identifier, and last sign-in time. Authorized site staff can view these details for account moderation, roles, bans, and in-site messages. We use this information to sign you in and show your profile on ACRO TIERS. This does <strong>not</strong> give ACRO TIERS access to your Gmail, Google Drive, contacts, passwords, or your entire Google account. We do not ask for your Google password.</p>
+<p><strong>Website test requests</strong><br>Signed-in members may submit their Minecraft username, selected PvP mode, and optional message for tier-test review. These submissions are visible to authorized ACRO TIERS staff and are used to process ranking requests.</p>
 <p><strong>3. Public rankings</strong><br>Player names, platforms, game modes, and tiers displayed on the leaderboard may be visible to anyone who visits the site. Do not include private or sensitive information in player names.</p>
 <p><strong>4. Ranking and account management</strong><br>The owner, admins, and moderators have different permissions to manage rankings and member accounts. Staff may view basic Google profile details, assign permitted roles, issue permitted temporary bans, and send in-site messages. Only the owner can change staff roles or issue permanent bans. Bans restrict access to member features on this website; they do not disable a Google account.</p>
 <p><strong>5. Data and security</strong><br>Sign-in is handled by Google Firebase Authentication. Ranking records are stored using Firebase Firestore. We take reasonable steps to restrict ranking changes to the site owner, but no online service can guarantee absolute security.</p>
@@ -646,8 +664,44 @@ render();
     authStatus.textContent = "Google sign-in failed: " + (error.code || error.message);
   });
 
+  const testRequestForm=document.getElementById("testRequestForm");
+  const testRequestStatus=document.getElementById("testRequestStatus");
+  const testRequestSignInNote=document.getElementById("testRequestSignInNote");
+  const submitTestRequest=document.getElementById("submitTestRequest");
+  const ownerTestRequests=document.getElementById("ownerTestRequests");
+  let stopTestRequestsListener=null;
+  testRequestForm.addEventListener("submit",async(e)=>{
+    e.preventDefault();
+    if(!currentUser){testRequestStatus.textContent="Please sign in with Google before submitting.";return;}
+    const username=document.getElementById("testRequestUsername").value.trim();
+    const mode=document.getElementById("testRequestMode").value;
+    const message=document.getElementById("testRequestMessage").value.trim();
+    if(!username||!mode){testRequestStatus.textContent="Enter your Minecraft username and choose a mode.";return;}
+    submitTestRequest.disabled=true;
+    testRequestStatus.textContent="Submitting your request…";
+    try{
+      await addDoc(collection(db,"testRequests"),{uid:currentUser.uid,displayName:currentUser.displayName||"Google user",email:currentUser.email||"",minecraftUsername:username,mode,message,status:"pending",createdAt:serverTimestamp()});
+      testRequestForm.reset();
+      testRequestStatus.textContent="Request submitted! Website requests usually take 1–3 days to review.";
+    }catch(err){
+      console.error("Test request submission failed",err);
+      testRequestStatus.textContent=err.code==="permission-denied"?"Firebase permissions are not configured for test requests yet. Please try again after the owner updates Firestore Rules.":"Could not submit: "+(err.message||"Please try again.");
+    }finally{submitTestRequest.disabled=false;}
+  });
+  function startOwnerTestRequests(){
+    if(stopTestRequestsListener){stopTestRequestsListener();stopTestRequestsListener=null;}
+    if(!isOwner)return;
+    ownerTestRequests.textContent="Loading website test requests…";
+    stopTestRequestsListener=onSnapshot(query(collection(db,"testRequests"),where("status","==","pending")),snap=>{
+      const requests=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+      ownerTestRequests.innerHTML=requests.length?requests.map(q=>'<div class="panel" style="margin:8px 0;padding:12px"><strong>'+escapeHtml(q.minecraftUsername||"Unknown player")+'</strong><div class="sub">'+escapeHtml(q.mode||"")+' · '+escapeHtml(q.displayName||"")+' · '+escapeHtml(q.email||"")+'</div><div style="white-space:pre-wrap;margin:8px 0">'+escapeHtml(q.message||"No message")+'</div><div class="sub">'+(q.createdAt?.toDate?q.createdAt.toDate().toLocaleString():"Just submitted")+'</div></div>').join(""):"No pending website test requests.";
+    },err=>{ownerTestRequests.textContent="Request inbox unavailable: "+err.message+" (check Firestore Rules).";});
+  }
   onAuthStateChanged(auth, async (user) => {
     currentUser=user;
+    testRequestSignInNote.textContent=user?"Signed in as "+(user.displayName||"Google user")+". You can submit a test request.":"Sign in with Google below to submit a website request.";
+    testRequestForm.querySelectorAll("input,select,textarea,button").forEach(el=>el.disabled=!user);
+    if(!user&&stopTestRequestsListener){stopTestRequestsListener();stopTestRequestsListener=null;}
     // Hide the acceptance prompt immediately for anyone already signed in.
     termsConsentArea.hidden=!!user;
     isOwner=!!user && user.uid===ownerUid;
@@ -679,6 +733,7 @@ render();
         await updateDoc(profileRef,{banned:false});
       }
       const staff=canManageUsers();
+      if(isOwner) startOwnerTestRequests();
       ownerPanel.style.display=staff?"block":"none";
       startInbox(user.uid);
       const roleLabel=isOwner?"Owner":currentRole==="admin"?"Admin":currentRole==="mod"?"Moderator":"Member";

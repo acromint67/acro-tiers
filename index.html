@@ -379,7 +379,7 @@ const modes=[
 ];
 const players=Object.values(grouped).map(p=>({...p,points:p.records.reduce((sum,r)=>sum+(values[r.tier]||0),0)})).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));
 document.getElementById('players').innerHTML=players.length?players.map((p,i)=>{
-const modeCards=modes.map(m=>{const record=p.records.find(r=>r.mode===m.name);const tier=record&&values[record.tier]?"<span class='playerModeValue'>"+record.tier+"</span>":"<span class='playerModeValue unranked'>N/A</span>";return "<div class='playerModeTier'><img class='playerModeIcon' src='"+m.image+"' alt='' loading='lazy' onerror=\"this.style.visibility='hidden'\"><span class='playerModeLabel'>"+m.name+"</span>"+tier+"</div>";}).join("");
+const modeCards=modes.map(m=>{const record=p.records.find(r=>r.mode===m.name);const tier=record&&values[record.tier]?"<span class='playerModeValue'>"+record.tier+"</span>":"<span class='playerModeValue unranked'>N/A</span>";return "<div class='playerModeTier'><img class='playerModeIcon' src='"+m.image+"' alt='' loading='lazy' onerror=\"this.outerHTML='<span class=\\'playerModeIcon playerModeFallback\\'>"+({Sword:"⚔",Mace:"✦",Crystal:"◇","TNT Cart":"TNT","Elytra Spear":"➶","Nether Pot":"P",Axe:"⚒"}[m.name]||"◆")+"</span>'\"><span class='playerModeLabel'>"+m.name+"</span>"+tier+"</div>";}).join("");
 const avatar="https://mc-heads.net/avatar/"+encodeURIComponent(p.name)+"/96";
 return "<article class='playerProfileCard'><div class='playerProfileHead'><img src='"+avatar+"' alt='' loading='lazy' onerror=\"this.hidden=true;this.nextElementSibling.hidden=false\"><div class='playerAvatarFallback' hidden>"+escapeLeaderboardHtml(p.name.charAt(0).toUpperCase())+"</div><div class='playerProfileName'><span class='playerRankBadge playerRank"+(i<10?i+1:0)+"'>#"+(i+1)+" / 1000</span> "+escapeLeaderboardHtml(p.name)+(p.demo?" <span style='font-size:9px;color:#ffb347;border:1px solid #a75a1c;border-radius:20px;padding:2px 6px'>DEMO</span>":"")+"</div><div class='playerProfilePoints'>"+p.points+"<br><span class='sub'>POINTS</span></div></div><div class='playerProfileModes'>"+modeCards+"</div></article>";
 }).join(""):"<p class='sub'>No players found.</p>";
@@ -496,9 +496,14 @@ render();
     authStatus.textContent = "Opening Google sign-in...";
     try {
       authStatus.textContent = "Opening Google sign-in…";
-      // Popup flow returns the credential directly and avoids some mobile redirect
-      // persistence problems. Fall back to redirect if the browser blocks the popup.
-      await signInWithPopup(auth, googleProvider);
+      // Mobile browsers work more reliably with a full-page redirect than a popup.
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (isMobile) {
+        authStatus.textContent = "Redirecting to Google sign-in…";
+        await signInWithRedirect(auth, googleProvider);
+      } else {
+        await signInWithPopup(auth, googleProvider);
+      }
     } catch (error) {
       console.error("Google popup sign-in failed:", error);
       if (error.code === "auth/popup-blocked" || error.code === "auth/operation-not-supported-in-this-environment") {

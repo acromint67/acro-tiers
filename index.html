@@ -201,9 +201,15 @@ main{padding:18px 12px 32px}
 <section class="panel" id="getRanked" style="border-color:#a75a1c;background:linear-gradient(135deg,#2b1b0e,#17120b)">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
    <div><div style="font-size:10px;letter-spacing:1.5px;color:#ffb347;font-weight:800">READY TO COMPETE?</div><h3 style="margin:4px 0;color:#ffe0ad">Get ranked on ACRO TIERS</h3><p class="sub" style="margin:0">Want your name on the leaderboard? Request a PvP tier test.</p></div>
-   <a href="https://www.youtube.com/@AcromintStudios" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:linear-gradient(120deg,#b94f0e,#f49a32);border:1px solid #ffbd62;color:#1a1007;padding:11px 15px;border-radius:9px;text-decoration:none;font-weight:bold">Request a test ↗</a>
+   <button type="button" id="requestTestButton" style="background:linear-gradient(120deg,#b94f0e,#f49a32);border:1px solid #ffbd62;color:#1a1007;padding:11px 15px">Request a test ↗</button>
   </div>
   <p class="sub" style="margin-bottom:0">When requesting, include your Minecraft username and the mode you want tested: Sword, Mace, Crystal, TNT Cart or Elytra Spear. A tier is only added after it has been reviewed by ACRO TIERS staff.</p>
+  <div id="requestTestPrompt" class="panel" hidden style="margin-top:14px;border-color:#a75a1c;background:#17120b">
+   <h3 style="margin:0 0 6px;color:#ffe0ad">Support ACROMINT STUDIOS</h3>
+   <p class="sub">If you enjoy the content, subscribe to ACROMINT STUDIOS! Then check the channel description for the ACRO TIERS Discord invite and submit your test request there. Subscribing is optional and does not affect ranking eligibility.</p>
+   <a href="https://www.youtube.com/@AcromintStudios" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:linear-gradient(120deg,#b94f0e,#f49a32);border:1px solid #ffbd62;color:#1a1007;padding:11px 15px;border-radius:9px;text-decoration:none;font-weight:bold">Visit YouTube Channel ↗</a>
+   <button type="button" id="closeRequestTestPrompt" style="margin-left:6px">Close</button>
+  </div>
  </section>
 <div class="tabs"><button class="tab active" id="java">PVP RANKINGS</button></div>
 <input id="search" placeholder="Search players..." oninput="render()">
@@ -684,6 +690,18 @@ render();
       }
     }catch(err){authStatus.textContent="Account setup error: "+err.message;ownerPanel.style.display="none";}
   });
+</script>
+<script>
+(()=> {
+ const trigger=document.getElementById("requestTestButton");
+ const prompt=document.getElementById("requestTestPrompt");
+ const close=document.getElementById("closeRequestTestPrompt");
+ if(trigger&&prompt) trigger.addEventListener("click",()=>{
+  prompt.hidden=!prompt.hidden;
+  if(!prompt.hidden) prompt.scrollIntoView({behavior:"smooth",block:"nearest"});
+ });
+ if(close&&prompt) close.addEventListener("click",()=>{prompt.hidden=true;trigger?.focus();});
+})();
 </script>
 <script>
 // Guided tour with spotlight, progress, and optional synthesized sound effects.

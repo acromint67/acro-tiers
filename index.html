@@ -162,6 +162,15 @@ main{padding:18px 12px 32px}
 @media(max-width:560px){.hubHero{padding:18px 14px;align-items:flex-start;flex-direction:column}.hubView{padding:15px 13px}.hubNav{padding:9px}.hubTab{font-size:11px;padding:9px 4px}.hubSearch{flex-direction:column}.hubSearch button{width:100%}.hubVersus{grid-template-columns:1fr 28px 1fr;gap:5px}.hubMetric{padding:10px 7px}.hubMetric strong{font-size:21px}.hubModeGrid{grid-template-columns:1fr 1fr}}
 
 
+/* Keep test-request form controls inside their panel on mobile and desktop */
+#testRequestForm{width:100%;min-width:0;max-width:100%}
+#testRequestForm input,
+#testRequestForm select,
+#testRequestForm textarea,
+#testRequestForm button{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+#testRequestForm textarea{display:block;resize:vertical}
+#testRequestForm button{justify-self:stretch}
+
 /* Compact, collapsible terms and privacy section */
 .termsPanel{padding:0;overflow:hidden}
 .termsSummary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;cursor:pointer;color:#ffe0ad}

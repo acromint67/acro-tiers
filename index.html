@@ -162,6 +162,12 @@ main{padding:18px 12px 32px}
 @media(max-width:560px){.hubHero{padding:18px 14px;align-items:flex-start;flex-direction:column}.hubView{padding:15px 13px}.hubNav{padding:9px}.hubTab{font-size:11px;padding:9px 4px}.hubSearch{flex-direction:column}.hubSearch button{width:100%}.hubVersus{grid-template-columns:1fr 28px 1fr;gap:5px}.hubMetric{padding:10px 7px}.hubMetric strong{font-size:21px}.hubModeGrid{grid-template-columns:1fr 1fr}}
 
 
+/* Circular gamemode markers inspired by compact tier-list mode icons */
+.modeLegend{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 12px}
+.modeLegendItem{display:flex;align-items:center;gap:6px;padding:5px 9px 5px 5px;border:1px solid #49311c;border-radius:999px;background:#1c150e;color:#e9d6bb;font-size:11px;font-weight:700}
+.modeIcon{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#57300f,#24170d);border:1px solid #a75a1c;font-size:14px}
+@media(max-width:560px){.modeLegend{gap:6px}.modeLegendItem{font-size:10px;padding-right:7px}.modeIcon{width:25px;height:25px;flex-basis:25px}}
+
 /* Keep test-request form controls inside their panel on mobile and desktop */
 #testRequestForm{width:100%;min-width:0;max-width:100%}
 #testRequestForm input,
@@ -239,6 +245,13 @@ main{padding:18px 12px 32px}
  </section>
 <div class="tabs"><button class="tab active" id="java">PVP RANKINGS</button></div>
 <input id="search" placeholder="Search players..." oninput="render()">
+<div class="modeLegend" aria-label="PvP gamemode icons">
+ <div class="modeLegendItem"><span class="modeIcon">⚔️</span><span>Sword</span></div>
+ <div class="modeLegendItem"><span class="modeIcon">🔨</span><span>Mace</span></div>
+ <div class="modeLegendItem"><span class="modeIcon">💎</span><span>Crystal</span></div>
+ <div class="modeLegendItem"><span class="modeIcon">🛒</span><span>TNT Cart</span></div>
+ <div class="modeLegendItem"><span class="modeIcon">🪽</span><span>Elytra Spear</span></div>
+</div>
 <select id="mode" onchange="render()">
 <option value="Overall">Overall Rankings</option>
 <option>Sword</option>
@@ -342,7 +355,8 @@ function setPlatform(){ platform='Java'; render(); }
 function render(){
 let q=document.getElementById('search').value.toLowerCase();
 let mode=document.getElementById('mode').value;
-let list=data[platform].filter(p=>!((p.name||"").toLowerCase().replace(/[^a-z0-9]/g,"").includes("rhw")) && p.name.toLowerCase().includes(q));
+const demoPlayer={name:"Sir Bonksalot",mode:"Sword",tier:"LT3",demo:true};
+let list=[...data[platform],demoPlayer].filter(p=>!((p.name||"").toLowerCase().replace(/[^a-z0-9]/g,"").includes("rhw")) && (p.name||"").toLowerCase().includes(q));
 if(mode!=='Overall')list=list.filter(p=>p.mode===mode);
 let players=[];
 if(mode==='Overall'){
@@ -361,7 +375,7 @@ document.getElementById('players').innerHTML=players.length?
 players.map((p,i)=>`
 <div class="player">
 <div class="rank">#${i+1}</div>
-<div class="name">${p.name}
+<div class="name">${p.name}${p.demo?' <span style="font-size:9px;color:#ffb347;border:1px solid #a75a1c;border-radius:20px;padding:2px 6px;vertical-align:middle">DEMO</span>':''}
 <div class="sub">${p.tiers.join(' · ')}</div>
 </div>
 <div style="text-align:right">

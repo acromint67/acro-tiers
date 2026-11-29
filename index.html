@@ -479,10 +479,9 @@ render();
 
   onSnapshot(playersCollection, (snapshot) => {
     const records = snapshot.docs.map(item => ({id:item.id,...item.data()})).filter(p => p.platform === "Java");
-    if (records.length) {
-      window.acroFirestorePlayers = records;
-      window.dispatchEvent(new CustomEvent("acro-players-updated"));
-    }
+    const rankedRecords = records.filter(p => (p.name || "").trim().toLowerCase() !== "rhwgaming");
+    window.acroFirestorePlayers = rankedRecords;
+    window.dispatchEvent(new CustomEvent("acro-players-updated"));
     adminPlayers.innerHTML = records.length ? records.map(p => `
       <div class="adminRow" data-id="${escapeHtml(p.id)}">
         <input data-field="name" aria-label="Player name" value="${escapeHtml(p.name || "")}">

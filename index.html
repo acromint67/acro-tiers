@@ -5,16 +5,16 @@
     <meta name="google-site-verification" content="j-pFgd0i3S0oxB6KysiFxilyok2N8vbanvPOE3wKHdA" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ACRO TIERS is a Minecraft PvP ranking hub. Explore player tiers, compare competitors, and follow Sword, Mace, Crystal, TNT Cart and Elytra Spear rankings.">
+<meta name="description" content="ACRO TIERS is a Minecraft Bedrock PvP ranking hub using the Blurry Java PvP mod. Explore player tiers, compare competitors, and follow Sword, Mace, Crystal, TNT Cart and Elytra Spear rankings.">
 <meta name="theme-color" content="#100d08">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ACRO TIERS — Minecraft PvP Rankings">
-<meta property="og:description" content="Explore Minecraft PvP tiers, player profiles and head-to-head comparisons on ACRO TIERS.">
+<meta property="og:title" content="ACRO TIERS — Bedrock PvP Rankings">
+<meta property="og:description" content="Explore Minecraft Bedrock PvP tiers using the Blurry Java PvP mod, with player profiles and head-to-head comparisons.">
 <meta property="og:url" content="https://acromint67.github.io/acro-tiers/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="ACRO TIERS — Minecraft PvP Rankings">
-<meta name="twitter:description" content="Explore Minecraft PvP tiers, player profiles and head-to-head comparisons.">
-<title>ACRO TIERS — Minecraft PvP Rankings</title>
+<meta name="twitter:title" content="ACRO TIERS — Bedrock PvP Rankings">
+<meta name="twitter:description" content="Explore Minecraft Bedrock PvP tiers using the Blurry Java PvP mod.">
+<title>ACRO TIERS — Bedrock PvP Rankings</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;scroll-behavior:smooth}
@@ -208,7 +208,7 @@ main{padding:18px 12px 32px}
 <body>
 <header>
 <div class="logo">ACRO TIERS</div>
-<p>MINECRAFT COMPETITIVE RANKINGS</p>
+<p>MINECRAFT BEDROCK • BLURRY JAVA MOD</p>
 <div id="signInArea" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid #ffad42;border-radius:12px;background:#21170e;max-width:650px;margin:12px auto;box-shadow:0 5px 18px #0005">
   <button id="googleSignIn" type="button">Sign in with Google</button>
   <button id="googleSignOut" type="button" hidden>Sign out</button>
@@ -285,12 +285,12 @@ main{padding:18px 12px 32px}
   <div id="compareResult" class="hubEmpty" aria-live="polite"><span class="hubEmptyIcon">⚔</span><strong>Ready for a matchup?</strong><span>Choose two different players to compare their records.</span></div>
  </section>
  <section class="hubView" id="hubStatsView" data-hub-view="stats" hidden>
-  <div class="hubSectionHead"><div><h4>Competitive overview</h4><p class="sub">A snapshot of the selected platform.</p></div><span class="hubStep">03 / OVERVIEW</span></div>
+  <div class="hubSectionHead"><div><h4>Competitive overview</h4><p class="sub">A snapshot of Minecraft Bedrock PvP rankings using the Blurry Java mod.</p></div><span class="hubStep">03 / OVERVIEW</span></div>
   <div class="hubMetricGrid"><div class="hubMetric"><span>RANKED PLAYERS</span><strong id="hubPlayerCount">—</strong></div><div class="hubMetric"><span>RANKED RECORDS</span><strong id="hubRecordCount">—</strong></div><div class="hubMetric"><span>MODES</span><strong id="hubModeCount">—</strong></div></div>
   <div class="hubMiniTitle">Top competitors</div><div id="hubTopPreview" class="hubTopPreview"></div>
  </section>
 </div>
-<div class="panel" id="globalTopPanel"><h3>🏆 Global Top 10</h3><p class="sub">Top players across the selected platform, based on current recorded tiers.</p><div id="globalTop" class="sub">Loading rankings…</div></div>
+<div class="panel" id="globalTopPanel"><h3>🏆 Global Top 10</h3><p class="sub">Top Minecraft Bedrock PvP players using the Blurry Java mod, based on recorded tiers.</p><div id="globalTop" class="sub">Loading rankings…</div></div>
 <div class="panel" id="achievementPanel"><h3>🎖️ Achievements</h3><p class="sub">Milestones calculated from current ranking records.</p><div id="achievementList" class="sub">Achievements will appear when player records load.</div></div>
 <div class="panel" id="progressPanel"><h3>📈 Tier Progression</h3><p class="sub">Current tier standing by game mode. Historical promotions require saved test records.</p><div id="progressList" class="sub">Progress data will appear when rankings load.</div></div>
 <div class="panel" id="historyPanel"><h3>🗂️ Match & Test History</h3><p class="sub">A timeline of previous tests, results and tier changes will appear here once history recording is enabled in the database.</p><div id="historyList" class="sub">No historical test records are connected yet. Existing player records show current tiers only.</div></div>
@@ -323,7 +323,7 @@ main{padding:18px 12px 32px}
 <p><strong>1. Using ACRO TIERS</strong><br>ACRO TIERS displays Minecraft player rankings and tier information. Please use the site respectfully and do not submit false, abusive, or misleading player information.</p>
 <p><strong>2. Google sign-in and account information</strong><br>If you choose to sign in with Google, Google shares basic profile information with this site, such as your name, email address, profile picture, account identifier, and last sign-in time. Authorized site staff can view these details for account moderation, roles, bans, and in-site messages. We use this information to sign you in and show your profile on ACRO TIERS. This does <strong>not</strong> give ACRO TIERS access to your Gmail, Google Drive, contacts, passwords, or your entire Google account. We do not ask for your Google password.</p>
 <p><strong>Website test requests</strong><br>Signed-in members may submit their Minecraft username, selected PvP mode, and optional message for tier-test review. These submissions are visible to authorized ACRO TIERS staff and are used to process ranking requests.</p>
-<p><strong>3. Public rankings</strong><br>Player names, platforms, game modes, and tiers displayed on the leaderboard may be visible to anyone who visits the site. Do not include private or sensitive information in player names.</p>
+<p><strong>3. Public rankings</strong><br>Player names, game modes, and tiers displayed on the Minecraft Bedrock leaderboard may be visible to anyone who visits the site. Do not include private or sensitive information in player names.</p>
 <p><strong>4. Ranking and account management</strong><br>The owner, admins, and moderators have different permissions to manage rankings and member accounts. Staff may view basic Google profile details, assign permitted roles, issue permitted temporary bans, and send in-site messages. Only the owner can change staff roles or issue permanent bans. Bans restrict access to member features on this website; they do not disable a Google account.</p>
 <p><strong>5. Data and security</strong><br>Sign-in is handled by Google Firebase Authentication. Ranking records are stored using Firebase Firestore. We take reasonable steps to restrict ranking changes to the site owner, but no online service can guarantee absolute security.</p>
 <p><strong>6. Your choice</strong><br>Signing in is optional for viewing public rankings. You can sign out at any time. If you do not agree to these terms, do not sign in.</p>
@@ -575,16 +575,16 @@ render();
     const name=document.getElementById("profileSearch").value.trim(),out=document.getElementById("profileResult");
     if(!name){out.innerHTML='<span class="hubEmptyIcon">◎</span><strong>Search for a player</strong><span>Type a ranked player name above.</span>';return;}
     const rows=hubRecords().filter(p=>p.name.toLowerCase()===name.toLowerCase());
-    if(!rows.length){out.innerHTML='<span class="hubEmptyIcon">?</span><strong>Player not found</strong><span>Check the spelling or switch platform.</span>';return;}
+    if(!rows.length){out.innerHTML='<span class="hubEmptyIcon">?</span><strong>Player not found</strong><span>Check the spelling and try again.</span>';return;}
     const total=rows.reduce((n,p)=>n+(values[p.tier]||0),0),shownName=rows[0].name;
-    out.innerHTML='<div class="hubProfileCard"><div class="hubProfileTop"><div class="hubAvatar">'+escapeHtml(shownName.charAt(0).toUpperCase())+'</div><div><h4>'+escapeHtml(shownName)+'</h4><div class="sub">'+platform+' competitor · '+rows.length+' ranked modes</div></div><div class="hubProfileScore">'+total+'<small>TOTAL POINTS</small></div></div><div class="hubModeGrid">'+rows.map(p=>'<div class="hubModeCard"><span>'+escapeHtml(p.mode)+'</span><strong class="tier">'+escapeHtml(p.tier)+'</strong></div>').join("")+'</div></div>';
+    out.innerHTML='<div class="hubProfileCard"><div class="hubProfileTop"><div class="hubAvatar">'+escapeHtml(shownName.charAt(0).toUpperCase())+'</div><div><h4>'+escapeHtml(shownName)+'</h4><div class="sub">'+'Bedrock · Blurry Java Mod competitor · '+rows.length+' ranked modes</div></div><div class="hubProfileScore">'+total+'<small>TOTAL POINTS</small></div></div><div class="hubModeGrid">'+rows.map(p=>'<div class="hubModeCard"><span>'+escapeHtml(p.mode)+'</span><strong class="tier">'+escapeHtml(p.tier)+'</strong></div>').join("")+'</div></div>';
   });
   document.getElementById("comparePlayers").addEventListener("click",()=>{
     const a=document.getElementById("compareA").value.trim(),b=document.getElementById("compareB").value.trim(),out=document.getElementById("compareResult");
     if(!a||!b||a.toLowerCase()===b.toLowerCase()){out.innerHTML='<span class="hubEmptyIcon">⚔</span><strong>Choose two different players</strong><span>Enter both names to run a comparison.</span>';return;}
     const rows=hubRecords(),stats=n=>{const r=rows.filter(p=>p.name.toLowerCase()===n.toLowerCase());return {name:r[0]?.name||n,rows:r,points:r.reduce((v,p)=>v+(values[p.tier]||0),0)};};
     const A=stats(a),B=stats(b);
-    if(!A.rows.length||!B.rows.length){out.innerHTML='<div class="hubEmpty"><strong>Could not find both players</strong><span>Check their names and the selected platform.</span></div>';return;}
+    if(!A.rows.length||!B.rows.length){out.innerHTML='<div class="hubEmpty"><strong>Could not find both players</strong><span>Check both Minecraft usernames and try again.</span></div>';return;}
     const winner=A.points===B.points?"Tied":A.points>B.points?A.name:B.name;
     const modes=[...new Set([...A.rows,...B.rows].map(p=>p.mode))];
     out.innerHTML='<div class="hubCompareResult"><div class="hubCompareBanner"><div class="sub">CURRENT POINT LEADER</div><strong>'+(winner==="Tied"?"Evenly matched":escapeHtml(winner))+'</strong><div class="sub">'+A.points+' pts vs '+B.points+' pts</div></div>'+modes.map(m=>{const x=A.rows.find(p=>p.mode===m),y=B.rows.find(p=>p.mode===m);return '<div class="hubCompareLine"><span>'+ (x?'<b>'+escapeHtml(x.tier)+'</b>':'—')+'</span><strong>'+escapeHtml(m)+'</strong><span>'+(y?'<b>'+escapeHtml(y.tier)+'</b>':'—')+'</span></div>';}).join("")+'</div>';
@@ -776,7 +776,7 @@ render();
 // Guided tour with spotlight, progress, and optional synthesized sound effects.
 (()=>{
  const steps=[
-  {selector:'.tabs',title:'Choose your platform',text:'This site displays PvP rankings.',action:()=>{}},
+  {selector:'.tabs',title:'Minecraft Bedrock PvP',text:'ACRO TIERS ranks Minecraft Bedrock players using the Blurry Java PvP mod. You do not need Minecraft Java Edition.',action:()=>{}},
   {selector:'#search',title:'Find a player',text:'Tap the search box and type a player name to filter the leaderboard.'},
   {selector:'#mode',title:'Filter by game mode',text:'Choose Overall Rankings, Sword, Mace, Crystal, TNT Cart, or Elytra Spear.'},
   {selector:'#players',title:'Read the leaderboard',text:'Each row shows a player, their tier, and ranking points. Higher points appear first.'},
@@ -831,7 +831,7 @@ document.getElementById('inboxToggle').addEventListener('click',()=>{const panel
 })();
 </script>
 <script>
-/* Quiet UI click sound for every enabled button, including platform tabs. */
+/* Quiet UI click sound for every enabled button, across the website. */
 (()=>{
  let clickAudio=null;
  function buttonClickSound(){

@@ -558,7 +558,7 @@ render();
 
   // Competitive Hub: single searchable profile, dedicated compare view and compact stats.
   const tierScore={HT1:20,HT2:19,HT3:18,HT4:17,HT5:16,MT1:15,MT2:14,MT3:13,MT4:12,MT5:11,LT1:10,LT2:9,LT3:8,LT4:7,LT5:6,ST1:5,ST2:4,ST3:3,ST4:2,ST5:1};
-  function hubRecords(){return (window.acroFirestorePlayers||[]).filter(p=>p.platform===platform && !((p.name||"").toLowerCase().replace(/[^a-z0-9]/g,"").includes("rhw")));}
+  function hubRecords(){return [...(data[platform]||[]),...(window.acroFirestorePlayers||[])].filter(p=>p.platform===platform && !((p.name||"").toLowerCase().replace(/[^a-z0-9]/g,"").includes("rhw")));}
   function hubNames(){return [...new Set(hubRecords().map(p=>p.name).filter(Boolean))].sort((a,b)=>a.localeCompare(b));}
   function refreshHub(){
     const records=hubRecords(),names=hubNames(),list=document.getElementById("hubPlayerNames");
@@ -600,7 +600,6 @@ render();
   refreshHub();
   window.addEventListener("acro-players-updated", () => {
     const records = window.acroFirestorePlayers || [];
-    data.Java = records.filter(p=>p.platform==="Java");
     render();
     refreshHub();
   });

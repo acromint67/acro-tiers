@@ -187,7 +187,7 @@ main{padding:18px 12px 32px}
 </header>
 <main>
 <h2>Player Rankings</h2>
-<button id="startTutorial" type="button">▶ Start Website Tutorial</button>
+<button id="startTutorial" type="button">▶ Start Tutorial</button>
 <div class="tabs"><button class="tab active" id="java">PVP RANKINGS</button></div>
 <input id="search" placeholder="Search players..." oninput="render()">
 <select id="mode" onchange="render()">
@@ -479,7 +479,7 @@ render();
 
   onSnapshot(playersCollection, (snapshot) => {
     const records = snapshot.docs.map(item => ({id:item.id,...item.data()})).filter(p => p.platform === "Java");
-    const rankedRecords = records.filter(p => (p.name || "").trim().toLowerCase() !== "rhwgaming");
+    const rankedRecords = records.filter(p => !["rhwgaming","rhw"].includes((p.name || "").toLowerCase().replace(/[^a-z0-9]/g, "")));
     window.acroFirestorePlayers = rankedRecords;
     window.dispatchEvent(new CustomEvent("acro-players-updated"));
     adminPlayers.innerHTML = records.length ? records.map(p => `

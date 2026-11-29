@@ -161,7 +161,7 @@ main{padding:18px 12px 32px}
 <div class="panel" id="announcementPanel"><h3>📢 ACRO TIERS Announcements</h3><p class="sub">Official ranking updates, tournament news and site notices.</p><div id="announcementList" class="sub">No announcements have been published yet.</div></div>
 <div class="panel" id="tournamentPanel"><h3>⚔️ Tournament Brackets</h3><p class="sub">Competition brackets, matchups and winners.</p><div id="tournamentList" class="sub">No tournaments have been published yet.</div></div>
 <div class="panel" id="ownerPanel">
-<h3>Owner Dashboard</h3>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Owner Dashboard</h3><button type="button" id="ownerDashboardToggle" aria-expanded="false" aria-controls="ownerDashboardContent">＋ Open Dashboard</button></div><div id="ownerDashboardContent" hidden>
 <p class="sub">Only your account can manage rankings.</p>
 <form id="addPlayerForm">
 <input id="newPlayerName" placeholder="Player name" maxlength="40" required>
@@ -184,7 +184,7 @@ main{padding:18px 12px 32px}
 <textarea id="messageBody" maxlength="1000" placeholder="Write an in-site message…" style="width:100%;min-height:85px;background:#1c150e;color:white;border:1px solid #65401f;border-radius:9px;padding:12px"></textarea>
 <button type="button" id="sendMessage">Send message</button>
 <div id="messageStatus" class="sub" aria-live="polite"></div>
-</div>
+</div></div>
 <div class="panel" id="terms">
 <h3>Terms &amp; Privacy Notice</h3>
 <p class="sub">Last updated: 28 November 2026</p>
@@ -296,6 +296,14 @@ render();
   let stopInboxListener = null;
   let inboxFirstSnapshot = true;
   const ownerPanel = document.getElementById("ownerPanel");
+  const ownerDashboardToggle=document.getElementById("ownerDashboardToggle");
+  const ownerDashboardContent=document.getElementById("ownerDashboardContent");
+  ownerDashboardToggle.addEventListener("click",()=>{
+    const open=ownerDashboardContent.hidden;
+    ownerDashboardContent.hidden=!open;
+    ownerDashboardToggle.textContent=open?"－ Close Dashboard":"＋ Open Dashboard";
+    ownerDashboardToggle.setAttribute("aria-expanded",String(open));
+  });
   const adminPlayers = document.getElementById("adminPlayers");
   const adminStatus = document.getElementById("adminStatus");
   const playersCollection = collection(db, "players");

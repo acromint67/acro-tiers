@@ -602,6 +602,14 @@ render();
  }
  function start(){index=0;show()}
  document.getElementById('startTutorial').addEventListener('click',()=>{tone(520);start()});
+ // Automatically show the tour once per browser on the visitor's first visit.
+ try{
+  const firstVisitKey='acroTiersTutorialSeen';
+  if(!localStorage.getItem(firstVisitKey)){
+   localStorage.setItem(firstVisitKey,'1');
+   setTimeout(()=>{if(card.style.display!=='block')start();},900);
+  }
+ }catch(e){}
  next.addEventListener('click',()=>{tone(index===steps.length-1?880:740);if(index===steps.length-1){close();return}index++;show()});
  back.addEventListener('click',()=>{if(index>0){index--;tone(500);show()}});
  document.getElementById('tutorialSkip').addEventListener('click',()=>{tone(330);close()});

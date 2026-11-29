@@ -623,6 +623,8 @@ render();
 
   onAuthStateChanged(auth, async (user) => {
     currentUser=user;
+    // Hide the acceptance prompt immediately for anyone already signed in.
+    termsConsentArea.hidden=!!user;
     isOwner=!!user && user.uid===ownerUid;
     if(stopUsersListener){stopUsersListener();stopUsersListener=null;}
     if(!user){

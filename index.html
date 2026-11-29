@@ -163,20 +163,21 @@ main{padding:18px 12px 32px}
 
 
 /* Circular gamemode markers inspired by compact tier-list mode icons */
-.playerGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
-.playerProfileCard{min-width:0;padding:14px;border:1px solid #65401f;border-radius:13px;background:linear-gradient(145deg,#24180f,#15100b)}
-.playerProfileHead{display:flex;align-items:center;gap:11px;padding-bottom:11px;border-bottom:1px solid #49311c}
-.playerProfileHead img,.playerAvatarFallback{width:48px;height:48px;flex:0 0 48px;border-radius:50%;object-fit:cover;border:2px solid #a75a1c;background:#38210f}
+.playerGrid{display:grid;gap:12px}
+.playerProfileCard{min-width:0;padding:12px;border:1px solid #65401f;border-radius:13px;background:linear-gradient(145deg,#24180f,#15100b);overflow:hidden}
+.playerProfileHead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #49311c}
+.playerProfileHead img,.playerAvatarFallback{width:48px;height:48px;flex:0 0 48px;border-radius:7px;object-fit:cover;border:2px solid #a75a1c;background:#38210f}
 .playerAvatarFallback{display:grid;place-items:center;color:#ffd18a;font-size:20px;font-weight:900}
 .playerProfileName{font-weight:900;color:#ffe0ad;overflow-wrap:anywhere}
-.playerProfilePoints{margin-left:auto;text-align:right;color:#ffd04a;font-size:12px;white-space:nowrap}
-.playerProfileModes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:11px}
-.playerModeTier{display:flex;align-items:center;gap:7px;min-width:0;padding:7px;border:1px solid #49311c;border-radius:9px;background:#1c150e}
-.playerModeIcon{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border-radius:50%;background:#38210f;border:1px solid #a75a1c;font-size:14px}
-.playerModeLabel{min-width:0;flex:1;font-size:10px;color:#cdb99d;line-height:1.2}
-.playerModeValue{font-size:11px;font-weight:900;color:#ffd18a}
+.playerProfilePoints{text-align:right;color:#ffd04a;font-size:12px;white-space:nowrap}
+.playerProfileModes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding-top:12px}
+.playerModeTier{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;min-width:0;padding:7px 3px;border-radius:9px;background:#1c150e;text-align:center}
+.playerModeIcon{width:42px;height:42px;object-fit:contain;display:block;filter:drop-shadow(0 2px 3px #0008)}
+.playerModeLabel{font-size:10px;color:#cdb99d;line-height:1.15;min-height:23px;overflow-wrap:anywhere}
+.playerModeValue{font-size:12px;font-weight:900;color:#ffd18a}
 .playerModeValue.unranked{color:#9b8b78}
-@media(max-width:560px){.playerGrid{grid-template-columns:1fr}.playerProfileCard{padding:12px}.playerProfileModes{gap:6px}.playerModeTier{padding:6px;gap:5px}}
+.tierLegend{display:flex;flex-wrap:wrap;justify-content:space-around;gap:8px;margin:12px 4px 0;padding:10px;border:1px solid #49311c;border-radius:10px;background:#1c150e;font-size:11px;color:#cdb99d}
+@media(max-width:560px){.playerProfileCard{padding:10px}.playerProfileModes{gap:2px}.playerModeIcon{width:34px;height:34px}.playerModeLabel{font-size:9px}.playerModeValue{font-size:11px}.playerProfileHead img,.playerAvatarFallback{width:42px;height:42px}}
 .modeLegend{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 12px}
 .modeLegendItem{display:flex;align-items:center;gap:6px;padding:5px 9px 5px 5px;border:1px solid #49311c;border-radius:999px;background:#1c150e;color:#e9d6bb;font-size:11px;font-weight:700}
 .modeIcon{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#57300f,#24170d);border:1px solid #a75a1c;font-size:14px}
@@ -354,36 +355,23 @@ ST1:50,ST2:40,ST3:30,ST4:20,ST5:10
 function setPlatform(){ platform='Java'; render(); }
 function render(){
 const q=document.getElementById('search').value.trim().toLowerCase();
-const records=[...data[platform],...(window.acroFirestorePlayers||[])]
- .filter(p=>p.platform===platform || p.demo===true)
- .filter(p=>!((p.name||"").toLowerCase().replace(/[^a-z0-9]/g,"").includes("rhw")))
- .filter(p=>(p.name||"").toLowerCase().includes(q));
+const records=[...data[platform],...(window.acroFirestorePlayers||[])].filter(p=>p.platform===platform||p.demo===true).filter(p=>!((p.name||"").toLowerCase().replace(/[^a-z0-9]/g,"").includes("rhw"))).filter(p=>(p.name||"").toLowerCase().includes(q));
 const grouped={};
-records.forEach(p=>{
- const name=p.name||"Unknown player";
- if(!grouped[name])grouped[name]={name,records:[],demo:false};
- grouped[name].records.push(p); if(p.demo)grouped[name].demo=true;
-});
+records.forEach(p=>{const name=p.name||"Unknown player";if(!grouped[name])grouped[name]={name,records:[],demo:false};grouped[name].records.push(p);if(p.demo)grouped[name].demo=true;});
 const modes=[
- {name:"Sword",icon:"⚔️"},
- {name:"Mace",icon:"🔨"},
- {name:"Crystal",icon:"💎"},
- {name:"TNT Cart",icon:"🛒"},
- {name:"Elytra Spear",icon:"🪽"}
+{name:"Sword",image:"https://mctiers.com/assets/sword-9023278f.svg"},
+{name:"Mace",image:"https://mctiers.com/assets/mace.svg"},
+{name:"Crystal",image:"https://mctiers.com/assets/vanilla-38455c89.svg"},
+{name:"TNT Cart",image:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/tnt_minecart.png"},
+{name:"Elytra Spear",image:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/trident.png"}
 ];
-const players=Object.values(grouped).map(p=>{
- const points=p.records.reduce((sum,r)=>sum+(values[r.tier]||0),0);
- return {...p,points};
-}).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));
+const players=Object.values(grouped).map(p=>({...p,points:p.records.reduce((sum,r)=>sum+(values[r.tier]||0),0)})).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));
 document.getElementById('players').innerHTML=players.length?players.map((p,i)=>{
- const modeCards=modes.map(m=>{
-  const record=p.records.find(r=>r.mode===m.name);
-  const tier=record&&values[record.tier]?"<span class='playerModeValue'>"+record.tier+"</span>":"<span class='playerModeValue unranked'>N/A</span>";
-  return "<div class='playerModeTier'><span class='playerModeIcon'>"+m.icon+"</span><span class='playerModeLabel'>"+m.name+"</span>"+tier+"</div>";
- }).join("");
- const avatar="https://mc-heads.net/avatar/"+encodeURIComponent(p.name)+"/96";
- return "<article class='playerProfileCard'><div class='playerProfileHead'><img src='"+avatar+"' alt='' loading='lazy' onerror=\"this.hidden=true;this.nextElementSibling.hidden=false\"><div class='playerAvatarFallback' hidden>"+escapeHtml(p.name.charAt(0).toUpperCase())+"</div><div class='playerProfileName'>#"+(i+1)+" · "+escapeHtml(p.name)+(p.demo?" <span style='font-size:9px;color:#ffb347;border:1px solid #a75a1c;border-radius:20px;padding:2px 6px'>DEMO</span>":"")+"</div><div class='playerProfilePoints'>"+p.points+"<br><span class='sub'>POINTS</span></div></div><div class='playerProfileModes'>"+modeCards+"</div></article>";
+const modeCards=modes.map(m=>{const record=p.records.find(r=>r.mode===m.name);const tier=record&&values[record.tier]?"<span class='playerModeValue'>"+record.tier+"</span>":"<span class='playerModeValue unranked'>N/A</span>";return "<div class='playerModeTier'><img class='playerModeIcon' src='"+m.image+"' alt='' loading='lazy' onerror=\"this.style.visibility='hidden'\"><span class='playerModeLabel'>"+m.name+"</span>"+tier+"</div>";}).join("");
+const avatar="https://mc-heads.net/avatar/"+encodeURIComponent(p.name)+"/96";
+return "<article class='playerProfileCard'><div class='playerProfileHead'><img src='"+avatar+"' alt='' loading='lazy' onerror=\"this.hidden=true;this.nextElementSibling.hidden=false\"><div class='playerAvatarFallback' hidden>"+escapeHtml(p.name.charAt(0).toUpperCase())+"</div><div class='playerProfileName'>#"+(i+1)+" · "+escapeHtml(p.name)+(p.demo?" <span style='font-size:9px;color:#ffb347;border:1px solid #a75a1c;border-radius:20px;padding:2px 6px'>DEMO</span>":"")+"</div><div class='playerProfilePoints'>"+p.points+"<br><span class='sub'>POINTS</span></div></div><div class='playerProfileModes'>"+modeCards+"</div></article>";
 }).join(""):"<p class='sub'>No players found.</p>";
+document.getElementById('players').innerHTML += "<div class='tierLegend'><span><b style='color:#ff9a32'>HT</b> High Tier</span><span><b style='color:#ff5252'>MT</b> Mid Tier</span><span><b style='color:#c477ff'>LT</b> Low Tier</span><span><b style='color:#aaa'>N/A</b> Not Tested</span></div>";
 }
 render();
 </script>

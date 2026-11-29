@@ -369,12 +369,12 @@ const records=[...data[platform],...(window.acroFirestorePlayers||[])].filter(p=
 const grouped={};
 records.forEach(p=>{const name=p.name||"Unknown player";if(!grouped[name])grouped[name]={name,records:[],demo:false};grouped[name].records.push(p);if(p.demo)grouped[name].demo=true;});
 const modes=[
-{name:"Sword",image:"https://mctiers.com/assets/sword-9023278f.svg"},
-{name:"Mace",image:"https://mctiers.com/assets/mace.svg"},
-{name:"Crystal",image:"https://mctiers.com/assets/vanilla-38455c89.svg"},
+{name:"Sword",image:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/diamond_sword.png"},
+{name:"Mace",image:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/mace.png"},
+{name:"Crystal",image:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/end_crystal.png"},
 {name:"TNT Cart",image:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/tnt_minecart.png"},
 {name:"Elytra Spear",image:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/trident.png"},
-{name:"Nether Pot",image:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/potion.png"},
+{name:"Nether Pot",image:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/splash_potion.png"},
 {name:"Axe",image:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/diamond_axe.png"}
 ];
 const players=Object.values(grouped).map(p=>({...p,points:p.records.reduce((sum,r)=>sum+(values[r.tier]||0),0)})).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));

@@ -98,6 +98,59 @@ main{padding:18px 12px 32px}
 .tutorialActions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.tutorialActions button{padding:9px 13px}.tutorialActions #tutorialNext{background:#d96b16;border-color:#ffb347;color:white}
 #tutorialStepCount{font-size:11px;color:#b9a58c}
 @media(max-width:560px){#tutorialCard{top:12px;bottom:auto;padding:14px}}
+
+/* Competitive hub redesign */
+#acroFeatures{overflow:hidden;padding:0;border-color:#65401f;background:radial-gradient(ellipse at 90% 0%,#63320f55,transparent 48%),linear-gradient(145deg,#21170f,#15100b 72%)}
+.hubHero{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 20px 18px;border-bottom:1px solid #49311c}
+.hubHero h3{font-size:24px;margin:3px 0 2px;color:#ffe0ad;letter-spacing:-.5px}
+.hubHero p{margin:0}
+.hubEyebrow,.hubStep{font-size:10px;letter-spacing:1.7px;color:#ffb347;font-weight:800}
+.hubLive{white-space:nowrap;border:1px solid #66502b;background:#332312;border-radius:30px;padding:7px 10px;font-size:9px;letter-spacing:1px;color:#ffdc9d}
+.hubLive span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8edc87;margin-right:6px;box-shadow:0 0 9px #8edc87}
+.hubNav{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid #49311c;background:#17110b}
+.hubTab{flex:1;background:transparent;border-color:transparent;color:#b9a58c;padding:10px 8px;font-size:12px}
+.hubTab.active{background:#38210f;border-color:#a75a1c;color:#ffd18a;box-shadow:inset 0 -2px #ffad42}
+.hubView{padding:18px 20px 20px;animation:hubFade .2s ease}
+.hubView[hidden]{display:none!important}
+@keyframes hubFade{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.hubSectionHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.hubSectionHead h4{font-size:16px;margin:0;color:#fff0d6}
+.hubSectionHead p{margin:2px 0 0}
+.hubSearch{display:flex;gap:8px;align-items:stretch}
+.hubSearch input{margin:0;min-width:0;flex:1}
+.hubSearch button,.hubPrimary{background:linear-gradient(120deg,#b94f0e,#f49a32);border:1px solid #ffbd62;color:#1a1007;padding:11px 15px}
+.hubSearch button span{font-size:16px;margin-left:5px}
+.hubEmpty{margin-top:14px;min-height:126px;border:1px dashed #76502b;border-radius:12px;background:#100d08aa;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:5px;color:#b9a58c;font-size:12px}
+.hubEmpty strong{color:#ffe0ad;font-size:14px}
+.hubEmptyIcon{font-size:25px;color:#ffb347;margin-bottom:3px}
+.hubVersus{display:grid;grid-template-columns:1fr 40px 1fr;gap:10px;align-items:end}
+.hubVersus label{font-size:9px;letter-spacing:1.2px;color:#ffbd62;font-weight:bold}
+.hubVersus input{margin:6px 0 0;letter-spacing:normal}
+.hubVs{text-align:center;color:#ffb347;font-weight:900;font-size:13px;padding-bottom:21px}
+.hubPrimary{width:100%;margin-top:8px}
+.hubMetricGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.hubMetric{padding:13px 10px;border:1px solid #5a3a20;border-radius:11px;background:#20170f;min-width:0}
+.hubMetric span{display:block;color:#b9a58c;font-size:9px;letter-spacing:1px}
+.hubMetric strong{display:block;color:#ffd18a;font-size:25px;margin-top:3px}
+.hubMiniTitle{font-size:12px;font-weight:bold;color:#ffe0ad;margin:19px 0 6px}
+.hubTopPreview .player{padding:9px 6px}
+.hubProfileCard{margin-top:14px;border:1px solid #65401f;border-radius:13px;background:linear-gradient(145deg,#26190e,#15100b);overflow:hidden}
+.hubProfileTop{padding:16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #49311c}
+.hubAvatar{width:46px;height:46px;border-radius:14px;background:#59300f;display:grid;place-items:center;color:#ffd18a;font-size:21px;font-weight:900}
+.hubProfileTop h4{margin:0;color:#ffe0ad;font-size:18px}
+.hubProfileTop .sub{margin:2px 0 0}
+.hubProfileScore{margin-left:auto;text-align:right;color:#ffd18a;font-weight:900;font-size:18px}
+.hubProfileScore small{display:block;font-size:9px;color:#b9a58c;font-weight:normal;letter-spacing:1px}
+.hubModeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:13px}
+.hubModeCard{padding:11px;border:1px solid #49311c;border-radius:9px;background:#1c150e;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hubModeCard span{font-size:12px;color:#d8c4a8}
+.hubCompareResult{margin-top:14px;border:1px solid #65401f;border-radius:12px;overflow:hidden}
+.hubCompareBanner{padding:14px;text-align:center;background:#2b1b0e;color:#ffe0ad}
+.hubCompareBanner strong{font-size:18px}
+.hubCompareLine{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;padding:11px;border-top:1px solid #49311c;text-align:center;font-size:12px}
+.hubCompareLine span:first-child{text-align:right}.hubCompareLine span:last-child{text-align:left}
+@media(max-width:560px){.hubHero{padding:18px 14px;align-items:flex-start;flex-direction:column}.hubView{padding:15px 13px}.hubNav{padding:9px}.hubTab{font-size:11px;padding:9px 4px}.hubSearch{flex-direction:column}.hubSearch button{width:100%}.hubVersus{grid-template-columns:1fr 28px 1fr;gap:5px}.hubMetric{padding:10px 7px}.hubMetric strong{font-size:21px}.hubModeGrid{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
@@ -142,17 +195,28 @@ main{padding:18px 12px 32px}
 </div>
 
 <div class="panel" id="acroFeatures">
- <h3>ACRO TIERS Competitive Hub</h3>
- <p class="sub">Explore player stats, compare competitors and track ranking milestones.</p>
- <div class="adminRow">
-  <select id="profilePick" aria-label="Choose player for profile"><option value="">Choose a player profile…</option></select>
-  <button type="button" id="openProfile">View Profile</button>
-  <select id="compareA" aria-label="First player"><option value="">Player one…</option></select>
-  <select id="compareB" aria-label="Second player"><option value="">Player two…</option></select>
+ <div class="hubHero"><div><div class="hubEyebrow">ACRO TIERS • COMPETITIVE NETWORK</div><h3>Competitive Hub</h3><p class="sub">Player intelligence, rankings and head-to-head stats — all in one place.</p></div><div class="hubLive"><span></span> LIVE RANKINGS</div></div>
+ <div class="hubNav" role="tablist" aria-label="Competitive hub sections">
+  <button class="hubTab active" type="button" data-hub-tab="profile" role="tab" aria-selected="true">Player profile</button>
+  <button class="hubTab" type="button" data-hub-tab="compare" role="tab" aria-selected="false">Compare</button>
+  <button class="hubTab" type="button" data-hub-tab="stats" role="tab" aria-selected="false">Stats & awards</button>
  </div>
- <button type="button" id="comparePlayers">Compare Players</button>
- <div id="profileResult" class="sub" aria-live="polite">Choose a player to view their profile.</div>
- <div id="compareResult" class="sub" aria-live="polite"></div>
+ <section class="hubView active" id="hubProfileView" data-hub-view="profile">
+  <div class="hubSectionHead"><div><h4>Player search</h4><p class="sub">Search a name to open their competitive profile.</p></div><span class="hubStep">01 / PROFILE</span></div>
+  <div class="hubSearch"><input id="profileSearch" list="hubPlayerNames" placeholder="Search any ranked player…" autocomplete="off" aria-label="Search player profile"><datalist id="hubPlayerNames"></datalist><button type="button" id="openProfile">Open profile <span>↗</span></button></div>
+  <div id="profileResult" class="hubEmpty" aria-live="polite"><span class="hubEmptyIcon">◎</span><strong>Select a competitor</strong><span>Player stats and mode rankings will appear here.</span></div>
+ </section>
+ <section class="hubView" id="hubCompareView" data-hub-view="compare" hidden>
+  <div class="hubSectionHead"><div><h4>Head-to-head</h4><p class="sub">Compare two players across every ranked mode.</p></div><span class="hubStep">02 / VERSUS</span></div>
+  <div class="hubVersus"><label>PLAYER ONE<input id="compareA" list="hubPlayerNames" placeholder="Enter player name" autocomplete="off"></label><div class="hubVs">VS</div><label>PLAYER TWO<input id="compareB" list="hubPlayerNames" placeholder="Enter player name" autocomplete="off"></label></div>
+  <button type="button" id="comparePlayers" class="hubPrimary">Run comparison</button>
+  <div id="compareResult" class="hubEmpty" aria-live="polite"><span class="hubEmptyIcon">⚔</span><strong>Ready for a matchup?</strong><span>Choose two different players to compare their records.</span></div>
+ </section>
+ <section class="hubView" id="hubStatsView" data-hub-view="stats" hidden>
+  <div class="hubSectionHead"><div><h4>Competitive overview</h4><p class="sub">A snapshot of the selected platform.</p></div><span class="hubStep">03 / OVERVIEW</span></div>
+  <div class="hubMetricGrid"><div class="hubMetric"><span>RANKED PLAYERS</span><strong id="hubPlayerCount">—</strong></div><div class="hubMetric"><span>RANKED RECORDS</span><strong id="hubRecordCount">—</strong></div><div class="hubMetric"><span>MODES</span><strong id="hubModeCount">—</strong></div></div>
+  <div class="hubMiniTitle">Top competitors</div><div id="hubTopPreview" class="hubTopPreview"></div>
+ </section>
 </div>
 <div class="panel" id="globalTopPanel"><h3>🏆 Global Top 10</h3><p class="sub">Top players across the selected platform, based on current recorded tiers.</p><div id="globalTop" class="sub">Loading rankings…</div></div>
 <div class="panel" id="achievementPanel"><h3>🎖️ Achievements</h3><p class="sub">Milestones calculated from current ranking records.</p><div id="achievementList" class="sub">Achievements will appear when player records load.</div></div>
@@ -460,38 +524,46 @@ render();
   }, (error) => { adminStatus.textContent = "Database error: " + error.message; });
 
 
-  // Competitive Hub: profile cards, platform top ten, comparisons and derived milestones.
+  // Competitive Hub: single searchable profile, dedicated compare view and compact stats.
   const tierScore={HT1:20,HT2:19,HT3:18,HT4:17,HT5:16,MT1:15,MT2:14,MT3:13,MT4:12,MT5:11,LT1:10,LT2:9,LT3:8,LT4:7,LT5:6,ST1:5,ST2:4,ST3:3,ST4:2,ST5:1};
   function hubRecords(){return (window.acroFirestorePlayers||[]).filter(p=>p.platform===platform);}
+  function hubNames(){return [...new Set(hubRecords().map(p=>p.name).filter(Boolean))].sort((a,b)=>a.localeCompare(b));}
   function refreshHub(){
-   const records=hubRecords(),names=[...new Set(records.map(p=>p.name).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
-   const options='<option value="">Choose a player…</option>'+names.map(n=>'<option value="'+escapeHtml(n)+'">'+escapeHtml(n)+'</option>').join("");
-   ['profilePick','compareA','compareB'].forEach(id=>{const el=document.getElementById(id),old=el.value;el.innerHTML=options;if(names.includes(old))el.value=old;});
-   const grouped={};records.forEach(p=>{const key=p.name;if(!grouped[key])grouped[key]={name:key,points:0,records:[]};grouped[key].points+=values[p.tier]||0;grouped[key].records.push(p);});
-   const ranked=Object.values(grouped).sort((a,b)=>b.points-a.points);
-   document.getElementById('globalTop').innerHTML=ranked.slice(0,10).map((p,i)=>'<div class="player"><span class="rank">#'+(i+1)+'</span><strong class="name">'+escapeHtml(p.name)+'</strong><span class="points">'+p.points+' pts</span></div>').join('')||'No ranked players yet.';
-   const achievements=[];
-   ranked.forEach(p=>{
-    if(p.records.some(x=>tierScore[x.tier]>=16))achievements.push({name:p.name,badge:'🏅 High Tier',desc:'Reached HT in at least one mode'});
-    if(p.records.length>=3)achievements.push({name:p.name,badge:'🎯 All-Rounder',desc:'Ranked in three or more modes'});
-    if(ranked.indexOf(p)<10)achievements.push({name:p.name,badge:'🏆 Top 10',desc:'Among the top ten on this platform'});
-   });
-   document.getElementById('achievementList').innerHTML=achievements.map(a=>'<div class="player"><strong class="name">'+escapeHtml(a.name)+'</strong><span>'+a.badge+'</span><span class="sub">'+a.desc+'</span></div>').join('')||'No achievements earned yet.';
-   document.getElementById('progressList').innerHTML=records.map(p=>'<div class="player"><strong class="name">'+escapeHtml(p.name)+'</strong><span>'+escapeHtml(p.mode)+'</span><span class="tier">'+escapeHtml(p.tier)+'</span></div>').join('')||'No progression records yet.';
+    const records=hubRecords(),names=hubNames(),list=document.getElementById("hubPlayerNames");
+    list.innerHTML=names.map(n=>'<option value="'+escapeHtml(n)+'"></option>').join("");
+    const grouped={};records.forEach(p=>{if(!grouped[p.name])grouped[p.name]={name:p.name,points:0,records:[]};grouped[p.name].points+=values[p.tier]||0;grouped[p.name].records.push(p);});
+    const ranked=Object.values(grouped).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));
+    document.getElementById("hubPlayerCount").textContent=ranked.length;
+    document.getElementById("hubRecordCount").textContent=records.length;
+    document.getElementById("hubModeCount").textContent=new Set(records.map(p=>p.mode)).size;
+    document.getElementById("hubTopPreview").innerHTML=ranked.slice(0,5).map((p,i)=>'<div class="player"><span class="rank">#'+(i+1)+'</span><strong class="name">'+escapeHtml(p.name)+'</strong><span class="points">'+p.points+' pts</span></div>').join("")||'<p class="sub">No ranked players yet.</p>';
+    const achievements=[];
+    ranked.forEach(p=>{if(p.records.some(x=>tierScore[x.tier]>=16))achievements.push({name:p.name,badge:"High Tier",desc:"Reached HT in at least one mode"});if(p.records.length>=3)achievements.push({name:p.name,badge:"All-Rounder",desc:"Ranked in three or more modes"});if(ranked.indexOf(p)<10)achievements.push({name:p.name,badge:"Top 10",desc:"Among the top ten on this platform"});});
+    document.getElementById("globalTop").innerHTML=ranked.slice(0,10).map((p,i)=>'<div class="player"><span class="rank">#'+(i+1)+'</span><strong class="name">'+escapeHtml(p.name)+'</strong><span class="points">'+p.points+' pts</span></div>').join("")||"No ranked players yet.";
+    document.getElementById("achievementList").innerHTML=achievements.map(a=>'<div class="player"><strong class="name">'+escapeHtml(a.name)+'</strong><span class="tier">'+a.badge+'</span><span class="sub">'+a.desc+'</span></div>').join("")||"No achievements earned yet.";
+    document.getElementById("progressList").innerHTML=records.map(p=>'<div class="player"><strong class="name">'+escapeHtml(p.name)+'</strong><span>'+escapeHtml(p.mode)+'</span><span class="tier">'+escapeHtml(p.tier)+'</span></div>').join("")||"No progression records yet.";
   }
-  document.getElementById('openProfile').addEventListener('click',()=>{
-   const name=document.getElementById('profilePick').value,out=document.getElementById('profileResult');
-   if(!name){out.textContent='Choose a player first.';return;}
-   const rows=hubRecords().filter(p=>p.name===name),total=rows.reduce((n,p)=>n+(values[p.tier]||0),0);
-   out.innerHTML='<div class="panel"><h3>'+escapeHtml(name)+'</h3><p><strong>'+platform+'</strong> · '+rows.length+' ranked mode(s) · '+total+' total points</p>'+rows.map(p=>'<div class="player"><span class="name">'+escapeHtml(p.mode)+'</span><span class="tier">'+escapeHtml(p.tier)+'</span></div>').join('')+'</div>';
+  document.querySelectorAll("[data-hub-tab]").forEach(tab=>tab.addEventListener("click",()=>{
+    document.querySelectorAll("[data-hub-tab]").forEach(t=>{const active=t===tab;t.classList.toggle("active",active);t.setAttribute("aria-selected",String(active));});
+    document.querySelectorAll("[data-hub-view]").forEach(view=>{const active=view.dataset.hubView===tab.dataset.hubTab;view.hidden=!active;view.classList.toggle("active",active);});
+  }));
+  document.getElementById("openProfile").addEventListener("click",()=>{
+    const name=document.getElementById("profileSearch").value.trim(),out=document.getElementById("profileResult");
+    if(!name){out.innerHTML='<span class="hubEmptyIcon">◎</span><strong>Search for a player</strong><span>Type a ranked player name above.</span>';return;}
+    const rows=hubRecords().filter(p=>p.name.toLowerCase()===name.toLowerCase());
+    if(!rows.length){out.innerHTML='<span class="hubEmptyIcon">?</span><strong>Player not found</strong><span>Check the spelling or switch platform.</span>';return;}
+    const total=rows.reduce((n,p)=>n+(values[p.tier]||0),0),shownName=rows[0].name;
+    out.innerHTML='<div class="hubProfileCard"><div class="hubProfileTop"><div class="hubAvatar">'+escapeHtml(shownName.charAt(0).toUpperCase())+'</div><div><h4>'+escapeHtml(shownName)+'</h4><div class="sub">'+platform+' competitor · '+rows.length+' ranked modes</div></div><div class="hubProfileScore">'+total+'<small>TOTAL POINTS</small></div></div><div class="hubModeGrid">'+rows.map(p=>'<div class="hubModeCard"><span>'+escapeHtml(p.mode)+'</span><strong class="tier">'+escapeHtml(p.tier)+'</strong></div>').join("")+'</div></div>';
   });
-  document.getElementById('comparePlayers').addEventListener('click',()=>{
-   const a=document.getElementById('compareA').value,b=document.getElementById('compareB').value,out=document.getElementById('compareResult');
-   if(!a||!b||a===b){out.textContent='Choose two different players to compare.';return;}
-   const rows=hubRecords(),stats=n=>{const r=rows.filter(p=>p.name===n);return {rows:r,points:r.reduce((v,p)=>v+(values[p.tier]||0),0)};};
-   const A=stats(a),B=stats(b),winner=A.points===B.points?'Tie':A.points>B.points?a:b;
-   const modes=[...new Set([...A.rows,...B.rows].map(p=>p.mode))];
-   out.innerHTML='<div class="panel"><h3>'+escapeHtml(a)+' vs '+escapeHtml(b)+'</h3><p>'+A.points+' points vs '+B.points+' points</p><strong>'+ (winner==='Tie'?'Currently tied':escapeHtml(winner)+' leads')+'</strong>'+modes.map(m=>{const x=A.rows.find(p=>p.mode===m),y=B.rows.find(p=>p.mode===m);return '<div class="player"><span class="name">'+escapeHtml(m)+'</span><span>'+(x?escapeHtml(x.tier):'—')+' vs '+(y?escapeHtml(y.tier):'—')+'</span></div>';}).join('')+'</div>';
+  document.getElementById("comparePlayers").addEventListener("click",()=>{
+    const a=document.getElementById("compareA").value.trim(),b=document.getElementById("compareB").value.trim(),out=document.getElementById("compareResult");
+    if(!a||!b||a.toLowerCase()===b.toLowerCase()){out.innerHTML='<span class="hubEmptyIcon">⚔</span><strong>Choose two different players</strong><span>Enter both names to run a comparison.</span>';return;}
+    const rows=hubRecords(),stats=n=>{const r=rows.filter(p=>p.name.toLowerCase()===n.toLowerCase());return {name:r[0]?.name||n,rows:r,points:r.reduce((v,p)=>v+(values[p.tier]||0),0)};};
+    const A=stats(a),B=stats(b);
+    if(!A.rows.length||!B.rows.length){out.innerHTML='<div class="hubEmpty"><strong>Could not find both players</strong><span>Check their names and the selected platform.</span></div>';return;}
+    const winner=A.points===B.points?"Tied":A.points>B.points?A.name:B.name;
+    const modes=[...new Set([...A.rows,...B.rows].map(p=>p.mode))];
+    out.innerHTML='<div class="hubCompareResult"><div class="hubCompareBanner"><div class="sub">CURRENT POINT LEADER</div><strong>'+(winner==="Tied"?"Evenly matched":escapeHtml(winner))+'</strong><div class="sub">'+A.points+' pts vs '+B.points+' pts</div></div>'+modes.map(m=>{const x=A.rows.find(p=>p.mode===m),y=B.rows.find(p=>p.mode===m);return '<div class="hubCompareLine"><span>'+ (x?'<b>'+escapeHtml(x.tier)+'</b>':'—')+'</span><strong>'+escapeHtml(m)+'</strong><span>'+(y?'<b>'+escapeHtml(y.tier)+'</b>':'—')+'</span></div>';}).join("")+'</div>';
   });
   refreshHub();
   window.addEventListener("acro-players-updated", () => {

@@ -168,6 +168,9 @@ main{padding:18px 12px 32px}
 .playerProfileHead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #49311c}
 .playerProfileHead img,.playerAvatarFallback{width:48px;height:48px;flex:0 0 48px;border-radius:7px;object-fit:cover;border:2px solid #a75a1c;background:#38210f}
 .playerAvatarFallback{display:grid;place-items:center;color:#ffd18a;font-size:20px;font-weight:900}
+.playerRankBadge{display:inline-block;margin-right:6px;padding:4px 7px;border-radius:6px;font-size:10px;font-weight:950;letter-spacing:.2px;white-space:nowrap;border:1px solid currentColor;background:#1118}
+.playerRank1{color:#ffd700;background:linear-gradient(135deg,#5b4300,#211900)}.playerRank2{color:#e6edf5;background:linear-gradient(135deg,#485563,#1d242c)}.playerRank3{color:#d99a62;background:linear-gradient(135deg,#57351e,#24170e)}
+.playerRank4{color:#ff5b5b}.playerRank5{color:#ff8a42}.playerRank6{color:#e8d34a}.playerRank7{color:#69d38b}.playerRank8{color:#53c7d9}.playerRank9{color:#6395ff}.playerRank10{color:#bd83ff}
 .playerProfileName{font-weight:900;color:#ffe0ad;overflow-wrap:anywhere}
 .playerProfilePoints{text-align:right;color:#ffd04a;font-size:12px;white-space:nowrap}
 .playerProfileModes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding-top:12px}
@@ -290,7 +293,7 @@ main{padding:18px 12px 32px}
   <div class="hubMiniTitle">Top competitors</div><div id="hubTopPreview" class="hubTopPreview"></div>
  </section>
 </div>
-<div class="panel" id="globalTopPanel"><h3>🏆 Global Top 10</h3><p class="sub">Top Minecraft Bedrock PvP players using the Blurry Java mod, based on recorded tiers.</p><div id="globalTop" class="sub">Loading rankings…</div></div>
+
 <div class="panel" id="achievementPanel"><h3>🎖️ Achievements</h3><p class="sub">Milestones calculated from current ranking records.</p><div id="achievementList" class="sub">Achievements will appear when player records load.</div></div>
 <div class="panel" id="progressPanel"><h3>📈 Tier Progression</h3><p class="sub">Current tier standing by game mode. Historical promotions require saved test records.</p><div id="progressList" class="sub">Progress data will appear when rankings load.</div></div>
 <div class="panel" id="historyPanel"><h3>🗂️ Match & Test History</h3><p class="sub">A timeline of previous tests, results and tier changes will appear here once history recording is enabled in the database.</p><div id="historyList" class="sub">No historical test records are connected yet. Existing player records show current tiers only.</div></div>
@@ -378,7 +381,7 @@ const players=Object.values(grouped).map(p=>({...p,points:p.records.reduce((sum,
 document.getElementById('players').innerHTML=players.length?players.map((p,i)=>{
 const modeCards=modes.map(m=>{const record=p.records.find(r=>r.mode===m.name);const tier=record&&values[record.tier]?"<span class='playerModeValue'>"+record.tier+"</span>":"<span class='playerModeValue unranked'>N/A</span>";return "<div class='playerModeTier'><img class='playerModeIcon' src='"+m.image+"' alt='' loading='lazy' onerror=\"this.style.visibility='hidden'\"><span class='playerModeLabel'>"+m.name+"</span>"+tier+"</div>";}).join("");
 const avatar="https://mc-heads.net/avatar/"+encodeURIComponent(p.name)+"/96";
-return "<article class='playerProfileCard'><div class='playerProfileHead'><img src='"+avatar+"' alt='' loading='lazy' onerror=\"this.hidden=true;this.nextElementSibling.hidden=false\"><div class='playerAvatarFallback' hidden>"+escapeHtml(p.name.charAt(0).toUpperCase())+"</div><div class='playerProfileName'>#"+(i+1)+" · "+escapeLeaderboardHtml(p.name)+(p.demo?" <span style='font-size:9px;color:#ffb347;border:1px solid #a75a1c;border-radius:20px;padding:2px 6px'>DEMO</span>":"")+"</div><div class='playerProfilePoints'>"+p.points+"<br><span class='sub'>POINTS</span></div></div><div class='playerProfileModes'>"+modeCards+"</div></article>";
+return "<article class='playerProfileCard'><div class='playerProfileHead'><img src='"+avatar+"' alt='' loading='lazy' onerror=\"this.hidden=true;this.nextElementSibling.hidden=false\"><div class='playerAvatarFallback' hidden>"+escapeLeaderboardHtml(p.name.charAt(0).toUpperCase())+"</div><div class='playerProfileName'><span class='playerRankBadge playerRank"+(i<10?i+1:0)+"'>#"+(i+1)+" / 1000</span> "+escapeLeaderboardHtml(p.name)+(p.demo?" <span style='font-size:9px;color:#ffb347;border:1px solid #a75a1c;border-radius:20px;padding:2px 6px'>DEMO</span>":"")+"</div><div class='playerProfilePoints'>"+p.points+"<br><span class='sub'>POINTS</span></div></div><div class='playerProfileModes'>"+modeCards+"</div></article>";
 }).join(""):"<p class='sub'>No players found.</p>";
 document.getElementById('players').innerHTML += "<div class='tierLegend'><span><b style='color:#ff9a32'>HT</b> High Tier</span><span><b style='color:#ff5252'>MT</b> Mid Tier</span><span><b style='color:#c477ff'>LT</b> Low Tier</span><span><b style='color:#aaa'>N/A</b> Not Tested</span></div>";
 }

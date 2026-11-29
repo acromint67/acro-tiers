@@ -163,6 +163,20 @@ main{padding:18px 12px 32px}
 
 
 /* Circular gamemode markers inspired by compact tier-list mode icons */
+.playerGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.playerProfileCard{min-width:0;padding:14px;border:1px solid #65401f;border-radius:13px;background:linear-gradient(145deg,#24180f,#15100b)}
+.playerProfileHead{display:flex;align-items:center;gap:11px;padding-bottom:11px;border-bottom:1px solid #49311c}
+.playerProfileHead img,.playerAvatarFallback{width:48px;height:48px;flex:0 0 48px;border-radius:50%;object-fit:cover;border:2px solid #a75a1c;background:#38210f}
+.playerAvatarFallback{display:grid;place-items:center;color:#ffd18a;font-size:20px;font-weight:900}
+.playerProfileName{font-weight:900;color:#ffe0ad;overflow-wrap:anywhere}
+.playerProfilePoints{margin-left:auto;text-align:right;color:#ffd04a;font-size:12px;white-space:nowrap}
+.playerProfileModes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:11px}
+.playerModeTier{display:flex;align-items:center;gap:7px;min-width:0;padding:7px;border:1px solid #49311c;border-radius:9px;background:#1c150e}
+.playerModeIcon{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border-radius:50%;background:#38210f;border:1px solid #a75a1c;font-size:14px}
+.playerModeLabel{min-width:0;flex:1;font-size:10px;color:#cdb99d;line-height:1.2}
+.playerModeValue{font-size:11px;font-weight:900;color:#ffd18a}
+.playerModeValue.unranked{color:#9b8b78}
+@media(max-width:560px){.playerGrid{grid-template-columns:1fr}.playerProfileCard{padding:12px}.playerProfileModes{gap:6px}.playerModeTier{padding:6px;gap:5px}}
 .modeLegend{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 12px}
 .modeLegendItem{display:flex;align-items:center;gap:6px;padding:5px 9px 5px 5px;border:1px solid #49311c;border-radius:999px;background:#1c150e;color:#e9d6bb;font-size:11px;font-weight:700}
 .modeIcon{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#57300f,#24170d);border:1px solid #a75a1c;font-size:14px}
@@ -245,24 +259,10 @@ main{padding:18px 12px 32px}
  </section>
 <div class="tabs"><button class="tab active" id="java">PVP RANKINGS</button></div>
 <input id="search" placeholder="Search players..." oninput="render()">
-<div class="modeLegend" aria-label="PvP gamemode icons">
- <div class="modeLegendItem"><span class="modeIcon">⚔️</span><span>Sword</span></div>
- <div class="modeLegendItem"><span class="modeIcon">🔨</span><span>Mace</span></div>
- <div class="modeLegendItem"><span class="modeIcon">💎</span><span>Crystal</span></div>
- <div class="modeLegendItem"><span class="modeIcon">🛒</span><span>TNT Cart</span></div>
- <div class="modeLegendItem"><span class="modeIcon">🪽</span><span>Elytra Spear</span></div>
-</div>
-<select id="mode" onchange="render()">
-<option value="Overall">Overall Rankings</option>
-<option>Sword</option>
-<option>Mace</option>
-<option>Crystal</option>
-<option>TNT Cart</option>
-<option>Elytra Spear</option>
-</select>
 <div class="panel">
 <h3 id="heading">PVP LEADERBOARD</h3>
-<div id="players"></div>
+<p class="sub">Every player's profile and tier across all PvP modes. Un-tested modes show N/A.</p>
+<div id="players" class="playerGrid"></div>
 </div>
 
 <div class="panel" id="acroFeatures">
@@ -353,37 +353,37 @@ ST1:50,ST2:40,ST3:30,ST4:20,ST5:10
 };
 function setPlatform(){ platform='Java'; render(); }
 function render(){
-let q=document.getElementById('search').value.toLowerCase();
-let mode=document.getElementById('mode').value;
-const demoPlayer={name:"Sir Bonksalot",mode:"Sword",tier:"LT3",demo:true};
-let list=[...data[platform],demoPlayer].filter(p=>!((p.name||"").toLowerCase().replace(/[^a-z0-9]/g,"").includes("rhw")) && (p.name||"").toLowerCase().includes(q));
-if(mode!=='Overall')list=list.filter(p=>p.mode===mode);
-let players=[];
-if(mode==='Overall'){
-let grouped={};
-list.forEach(p=>{
-if(!grouped[p.name])grouped[p.name]={name:p.name,points:0,tiers:[]};
-grouped[p.name].points+=values[p.tier]||0;
-grouped[p.name].tiers.push(p.tier+' '+p.mode);
+const q=document.getElementById('search').value.trim().toLowerCase();
+const records=[...data[platform],...(window.acroFirestorePlayers||[])]
+ .filter(p=>p.platform===platform || p.demo===true)
+ .filter(p=>!((p.name||"").toLowerCase().replace(/[^a-z0-9]/g,"").includes("rhw")))
+ .filter(p=>(p.name||"").toLowerCase().includes(q));
+const grouped={};
+records.forEach(p=>{
+ const name=p.name||"Unknown player";
+ if(!grouped[name])grouped[name]={name,records:[],demo:false};
+ grouped[name].records.push(p); if(p.demo)grouped[name].demo=true;
 });
-players=Object.values(grouped);
-}else{
-players=list.map(p=>({name:p.name,points:values[p.tier]||0,tiers:[p.tier]}));
-}
-players.sort((a,b)=>b.points-a.points);
-document.getElementById('players').innerHTML=players.length?
-players.map((p,i)=>`
-<div class="player">
-<div class="rank">#${i+1}</div>
-<div class="name">${p.name}${p.demo?' <span style="font-size:9px;color:#ffb347;border:1px solid #a75a1c;border-radius:20px;padding:2px 6px;vertical-align:middle">DEMO</span>':''}
-<div class="sub">${p.tiers.join(' · ')}</div>
-</div>
-<div style="text-align:right">
-<div class="tier">${p.tiers[0].split(' ')[0]}</div>
-<div class="points">${p.points} points</div>
-</div>
-</div>`).join(''):
-'<p class="sub">No players found.</p>';
+const modes=[
+ {name:"Sword",icon:"⚔️"},
+ {name:"Mace",icon:"🔨"},
+ {name:"Crystal",icon:"💎"},
+ {name:"TNT Cart",icon:"🛒"},
+ {name:"Elytra Spear",icon:"🪽"}
+];
+const players=Object.values(grouped).map(p=>{
+ const points=p.records.reduce((sum,r)=>sum+(values[r.tier]||0),0);
+ return {...p,points};
+}).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));
+document.getElementById('players').innerHTML=players.length?players.map((p,i)=>{
+ const modeCards=modes.map(m=>{
+  const record=p.records.find(r=>r.mode===m.name);
+  const tier=record&&values[record.tier]?"<span class='playerModeValue'>"+record.tier+"</span>":"<span class='playerModeValue unranked'>N/A</span>";
+  return "<div class='playerModeTier'><span class='playerModeIcon'>"+m.icon+"</span><span class='playerModeLabel'>"+m.name+"</span>"+tier+"</div>";
+ }).join("");
+ const avatar="https://mc-heads.net/avatar/"+encodeURIComponent(p.name)+"/96";
+ return "<article class='playerProfileCard'><div class='playerProfileHead'><img src='"+avatar+"' alt='' loading='lazy' onerror=\"this.hidden=true;this.nextElementSibling.hidden=false\"><div class='playerAvatarFallback' hidden>"+escapeHtml(p.name.charAt(0).toUpperCase())+"</div><div class='playerProfileName'>#"+(i+1)+" · "+escapeHtml(p.name)+(p.demo?" <span style='font-size:9px;color:#ffb347;border:1px solid #a75a1c;border-radius:20px;padding:2px 6px'>DEMO</span>":"")+"</div><div class='playerProfilePoints'>"+p.points+"<br><span class='sub'>POINTS</span></div></div><div class='playerProfileModes'>"+modeCards+"</div></article>";
+}).join(""):"<p class='sub'>No players found.</p>";
 }
 render();
 </script>

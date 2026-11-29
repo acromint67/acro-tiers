@@ -140,6 +140,26 @@ main{padding:18px 12px 32px}
 <h3 id="heading">BEDROCK LEADERBOARD</h3>
 <div id="players"></div>
 </div>
+
+<div class="panel" id="acroFeatures">
+ <h3>ACRO TIERS Competitive Hub</h3>
+ <p class="sub">Explore player stats, compare competitors and track ranking milestones.</p>
+ <div class="adminRow">
+  <select id="profilePick" aria-label="Choose player for profile"><option value="">Choose a player profile…</option></select>
+  <button type="button" id="openProfile">View Profile</button>
+  <select id="compareA" aria-label="First player"><option value="">Player one…</option></select>
+  <select id="compareB" aria-label="Second player"><option value="">Player two…</option></select>
+ </div>
+ <button type="button" id="comparePlayers">Compare Players</button>
+ <div id="profileResult" class="sub" aria-live="polite">Choose a player to view their profile.</div>
+ <div id="compareResult" class="sub" aria-live="polite"></div>
+</div>
+<div class="panel" id="globalTopPanel"><h3>🏆 Global Top 10</h3><p class="sub">Top players across the selected platform, based on current recorded tiers.</p><div id="globalTop" class="sub">Loading rankings…</div></div>
+<div class="panel" id="achievementPanel"><h3>🎖️ Achievements</h3><p class="sub">Milestones calculated from current ranking records.</p><div id="achievementList" class="sub">Achievements will appear when player records load.</div></div>
+<div class="panel" id="progressPanel"><h3>📈 Tier Progression</h3><p class="sub">Current tier standing by game mode. Historical promotions require saved test records.</p><div id="progressList" class="sub">Progress data will appear when rankings load.</div></div>
+<div class="panel" id="historyPanel"><h3>🗂️ Match & Test History</h3><p class="sub">A timeline of previous tests, results and tier changes will appear here once history recording is enabled in the database.</p><div id="historyList" class="sub">No historical test records are connected yet. Existing player records show current tiers only.</div></div>
+<div class="panel" id="announcementPanel"><h3>📢 ACRO TIERS Announcements</h3><p class="sub">Official ranking updates, tournament news and site notices.</p><div id="announcementList" class="sub">No announcements have been published yet.</div></div>
+<div class="panel" id="tournamentPanel"><h3>⚔️ Tournament Brackets</h3><p class="sub">Competition brackets, matchups and winners.</p><div id="tournamentList" class="sub">No tournaments have been published yet.</div></div>
 <div class="panel" id="ownerPanel">
 <h3>Owner Dashboard</h3>
 <p class="sub">Only your account can manage rankings.</p>
@@ -431,11 +451,47 @@ render();
       </div>`).join("") : "No player records yet. Add your first player above.";
   }, (error) => { adminStatus.textContent = "Database error: " + error.message; });
 
+
+  // Competitive Hub: profile cards, platform top ten, comparisons and derived milestones.
+  const tierScore={HT1:20,HT2:19,HT3:18,HT4:17,HT5:16,MT1:15,MT2:14,MT3:13,MT4:12,MT5:11,LT1:10,LT2:9,LT3:8,LT4:7,LT5:6,ST1:5,ST2:4,ST3:3,ST4:2,ST5:1};
+  function hubRecords(){return (window.acroFirestorePlayers||[]).filter(p=>p.platform===platform);}
+  function refreshHub(){
+   const records=hubRecords(),names=[...new Set(records.map(p=>p.name).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+   const options='<option value="">Choose a player…</option>'+names.map(n=>'<option value="'+escapeHtml(n)+'">'+escapeHtml(n)+'</option>').join("");
+   ['profilePick','compareA','compareB'].forEach(id=>{const el=document.getElementById(id),old=el.value;el.innerHTML=options;if(names.includes(old))el.value=old;});
+   const grouped={};records.forEach(p=>{const key=p.name;if(!grouped[key])grouped[key]={name:key,points:0,records:[]};grouped[key].points+=values[p.tier]||0;grouped[key].records.push(p);});
+   const ranked=Object.values(grouped).sort((a,b)=>b.points-a.points);
+   document.getElementById('globalTop').innerHTML=ranked.slice(0,10).map((p,i)=>'<div class="player"><span class="rank">#'+(i+1)+'</span><strong class="name">'+escapeHtml(p.name)+'</strong><span class="points">'+p.points+' pts</span></div>').join('')||'No ranked players yet.';
+   const achievements=[];
+   ranked.forEach(p=>{
+    if(p.records.some(x=>tierScore[x.tier]>=16))achievements.push({name:p.name,badge:'🏅 High Tier',desc:'Reached HT in at least one mode'});
+    if(p.records.length>=3)achievements.push({name:p.name,badge:'🎯 All-Rounder',desc:'Ranked in three or more modes'});
+    if(ranked.indexOf(p)<10)achievements.push({name:p.name,badge:'🏆 Top 10',desc:'Among the top ten on this platform'});
+   });
+   document.getElementById('achievementList').innerHTML=achievements.map(a=>'<div class="player"><strong class="name">'+escapeHtml(a.name)+'</strong><span>'+a.badge+'</span><span class="sub">'+a.desc+'</span></div>').join('')||'No achievements earned yet.';
+   document.getElementById('progressList').innerHTML=records.map(p=>'<div class="player"><strong class="name">'+escapeHtml(p.name)+'</strong><span>'+escapeHtml(p.mode)+'</span><span class="tier">'+escapeHtml(p.tier)+'</span></div>').join('')||'No progression records yet.';
+  }
+  document.getElementById('openProfile').addEventListener('click',()=>{
+   const name=document.getElementById('profilePick').value,out=document.getElementById('profileResult');
+   if(!name){out.textContent='Choose a player first.';return;}
+   const rows=hubRecords().filter(p=>p.name===name),total=rows.reduce((n,p)=>n+(values[p.tier]||0),0);
+   out.innerHTML='<div class="panel"><h3>'+escapeHtml(name)+'</h3><p><strong>'+platform+'</strong> · '+rows.length+' ranked mode(s) · '+total+' total points</p>'+rows.map(p=>'<div class="player"><span class="name">'+escapeHtml(p.mode)+'</span><span class="tier">'+escapeHtml(p.tier)+'</span></div>').join('')+'</div>';
+  });
+  document.getElementById('comparePlayers').addEventListener('click',()=>{
+   const a=document.getElementById('compareA').value,b=document.getElementById('compareB').value,out=document.getElementById('compareResult');
+   if(!a||!b||a===b){out.textContent='Choose two different players to compare.';return;}
+   const rows=hubRecords(),stats=n=>{const r=rows.filter(p=>p.name===n);return {rows:r,points:r.reduce((v,p)=>v+(values[p.tier]||0),0)};};
+   const A=stats(a),B=stats(b),winner=A.points===B.points?'Tie':A.points>B.points?a:b;
+   const modes=[...new Set([...A.rows,...B.rows].map(p=>p.mode))];
+   out.innerHTML='<div class="panel"><h3>'+escapeHtml(a)+' vs '+escapeHtml(b)+'</h3><p>'+A.points+' points vs '+B.points+' points</p><strong>'+ (winner==='Tie'?'Currently tied':escapeHtml(winner)+' leads')+'</strong>'+modes.map(m=>{const x=A.rows.find(p=>p.mode===m),y=B.rows.find(p=>p.mode===m);return '<div class="player"><span class="name">'+escapeHtml(m)+'</span><span>'+(x?escapeHtml(x.tier):'—')+' vs '+(y?escapeHtml(y.tier):'—')+'</span></div>';}).join('')+'</div>';
+  });
+  refreshHub();
   window.addEventListener("acro-players-updated", () => {
     const records = window.acroFirestorePlayers || [];
     data.Bedrock = records.filter(p=>p.platform==="Bedrock");
     data.Java = records.filter(p=>p.platform==="Java");
     render();
+    refreshHub();
   });
 
 

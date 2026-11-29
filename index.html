@@ -5,7 +5,7 @@
     <meta name="google-site-verification" content="j-pFgd0i3S0oxB6KysiFxilyok2N8vbanvPOE3wKHdA" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ACRO TIERS is a Minecraft Bedrock PvP ranking hub using the Blurry Java PvP mod. Explore player tiers, compare competitors, and follow Sword, Mace, Crystal, TNT Cart and Elytra Spear rankings.">
+<meta name="description" content="ACRO TIERS is a Minecraft Bedrock PvP ranking hub using the Blurry Java PvP mod. Explore player tiers, compare competitors, and follow Sword, Mace, Crystal, TNT Cart, Elytra Spear, Nether Pot and Axe rankings.">
 <meta name="theme-color" content="#100d08">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ACRO TIERS — Bedrock PvP Rankings">
@@ -170,7 +170,7 @@ main{padding:18px 12px 32px}
 .playerAvatarFallback{display:grid;place-items:center;color:#ffd18a;font-size:20px;font-weight:900}
 .playerProfileName{font-weight:900;color:#ffe0ad;overflow-wrap:anywhere}
 .playerProfilePoints{text-align:right;color:#ffd04a;font-size:12px;white-space:nowrap}
-.playerProfileModes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding-top:12px}
+.playerProfileModes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding-top:12px}
 .playerModeTier{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;min-width:0;padding:7px 3px;border-radius:9px;background:#1c150e;text-align:center}
 .playerModeIcon{width:42px;height:42px;object-fit:contain;display:block;filter:drop-shadow(0 2px 3px #0008)}
 .playerModeLabel{font-size:10px;color:#cdb99d;line-height:1.15;min-height:23px;overflow-wrap:anywhere}
@@ -241,7 +241,7 @@ main{padding:18px 12px 32px}
    <form id="testRequestForm" style="display:grid;gap:10px">
     <input id="testRequestUsername" maxlength="32" required placeholder="Minecraft username" style="width:100%;background:#1c150e;color:white;border:1px solid #65401f;border-radius:9px;padding:12px">
     <select id="testRequestMode" required style="width:100%;background:#1c150e;color:white;border:1px solid #65401f;border-radius:9px;padding:12px">
-     <option value="">Choose PvP mode…</option><option>Sword</option><option>Mace</option><option>Crystal</option><option>TNT Cart</option><option>Elytra Spear</option>
+     <option value="">Choose PvP mode…</option><option>Sword</option><option>Mace</option><option>Crystal</option><option>TNT Cart</option><option>Elytra Spear</option><option>Nether Pot</option><option>Axe</option>
     </select>
     <textarea id="testRequestMessage" maxlength="500" placeholder="Optional message (max 500 characters)" style="width:100%;min-height:80px;background:#1c150e;color:white;border:1px solid #65401f;border-radius:9px;padding:12px"></textarea>
     <button id="submitTestRequest" type="submit">Submit test request</button>
@@ -363,7 +363,9 @@ const modes=[
 {name:"Mace",image:"https://mctiers.com/assets/mace.svg"},
 {name:"Crystal",image:"https://mctiers.com/assets/vanilla-38455c89.svg"},
 {name:"TNT Cart",image:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/tnt_minecart.png"},
-{name:"Elytra Spear",image:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/trident.png"}
+{name:"Elytra Spear",image:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/trident.png"},
+{name:"Nether Pot",image:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/potion.png"},
+{name:"Axe",image:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/diamond_axe.png"}
 ];
 const players=Object.values(grouped).map(p=>({...p,points:p.records.reduce((sum,r)=>sum+(values[r.tier]||0),0)})).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));
 document.getElementById('players').innerHTML=players.length?players.map((p,i)=>{
@@ -540,7 +542,7 @@ render();
     adminPlayers.innerHTML = records.length ? records.map(p => `
       <div class="adminRow" data-id="${escapeHtml(p.id)}">
         <input data-field="name" aria-label="Player name" value="${escapeHtml(p.name || "")}">
-        <select data-field="mode">${["Sword","Mace","Crystal","TNT Cart","Elytra Spear"].map(m=>`<option ${p.mode===m?"selected":""}>${m}</option>`).join("")}</select>
+        <select data-field="mode">${["Sword","Mace","Crystal","TNT Cart","Elytra Spear","Nether Pot","Axe"].map(m=>`<option ${p.mode===m?"selected":""}>${m}</option>`).join("")}</select>
         <select data-field="tier">${["HT1","HT2","HT3","HT4","HT5","MT1","MT2","MT3","MT4","MT5","LT1","LT2","LT3","LT4","LT5","ST1","ST2","ST3","ST4","ST5"].map(t=>`<option ${p.tier===t?"selected":""}>${t}</option>`).join("")}</select>
         <button type="button" data-id="${escapeHtml(p.id)}" data-action="save">Save</button>
         <button type="button" data-id="${escapeHtml(p.id)}" data-action="delete">Delete</button>
@@ -778,7 +780,7 @@ render();
  const steps=[
   {selector:'.tabs',title:'Minecraft Bedrock PvP',text:'ACRO TIERS ranks Minecraft Bedrock players using the Blurry Java PvP mod. You do not need Minecraft Java Edition.',action:()=>{}},
   {selector:'#search',title:'Find a player',text:'Tap the search box and type a player name to filter the leaderboard.'},
-  {selector:'#mode',title:'Filter by game mode',text:'Choose Overall Rankings, Sword, Mace, Crystal, TNT Cart, or Elytra Spear.'},
+  {selector:'#mode',title:'Filter by game mode',text:'Choose Overall Rankings, Sword, Mace, Crystal, TNT Cart, Elytra Spear, Nether Pot, or Axe.'},
   {selector:'#players',title:'Read the leaderboard',text:'Each row shows a player, their tier, and ranking points. Higher points appear first.'},
   {selector:'#terms',title:'Terms and privacy',text:'You can read how sign-in and account information are handled here.'},
   {selector:'#signInArea',title:'Sign in with Google',text:'This box contains the Sign in with Google button. Tap it to unlock member features. You can browse public rankings without signing in. Read and accept the Terms & Privacy Notice first.'},

@@ -188,10 +188,7 @@ main{padding:18px 12px 32px}
 <main>
 <h2>Player Rankings</h2>
 <button id="startTutorial" type="button">▶ Start Website Tutorial</button>
-<div class="tabs">
-<button class="tab active" id="bedrock" onclick="setPlatform('Bedrock')">BEDROCK</button>
-<button class="tab" id="java" onclick="setPlatform('Java')">JAVA</button>
-</div>
+<div class="tabs"><button class="tab active" id="java">JAVA RANKINGS</button></div>
 <input id="search" placeholder="Search players..." oninput="render()">
 <select id="mode" onchange="render()">
 <option value="Overall">Overall Rankings</option>
@@ -214,7 +211,7 @@ main{padding:18px 12px 32px}
   <button class="hubTab" type="button" data-hub-tab="stats" role="tab" aria-selected="false">Stats & awards</button>
  </div>
  <section class="hubView active" id="hubProfileView" data-hub-view="profile">
-  <div class="hubSectionHead"><div><h4>Player search</h4><p class="sub">Search a name to open their competitive profile.</p></div><span class="hubStep">01 / PROFILE</span></div>
+  <div class="hubSectionHead"><div><h4>Player search</h4><p class="sub">Search a Java player to open their competitive profile.</p></div><span class="hubStep">01 / PROFILE</span></div>
   <div class="hubSearch"><input id="profileSearch" list="hubPlayerNames" placeholder="Search any ranked player…" autocomplete="off" aria-label="Search player profile"><datalist id="hubPlayerNames"></datalist><button type="button" id="openProfile">Open profile <span>↗</span></button></div>
   <div id="profileResult" class="hubEmpty" aria-live="polite"><span class="hubEmptyIcon">◎</span><strong>Select a competitor</strong><span>Player stats and mode rankings will appear here.</span></div>
  </section>
@@ -242,7 +239,6 @@ main{padding:18px 12px 32px}
 <form id="addPlayerForm">
 <input id="newPlayerName" placeholder="Player name" maxlength="40" required>
 <div class="adminRow">
-<select id="newPlayerPlatform"><option>Bedrock</option><option>Java</option></select>
 <select id="newPlayerMode"><option>Sword</option><option>Mace</option><option>Crystal</option><option>TNT Cart</option><option>Elytra Spear</option></select>
 <select id="newPlayerTier"><option>HT1</option><option>HT2</option><option>HT3</option><option>HT4</option><option>HT5</option><option>MT1</option><option>MT2</option><option>MT3</option><option>MT4</option><option>MT5</option><option>LT1</option><option>LT2</option><option>LT3</option><option>LT4</option><option>LT5</option><option>ST1</option><option>ST2</option><option>ST3</option><option>ST4</option><option>ST5</option></select>
 <button type="submit">Add player</button>
@@ -288,14 +284,8 @@ main{padding:18px 12px 32px}
 <div id="tutorialSpotlight" aria-hidden="true"></div>
 <section id="tutorialCard" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle"><div id="tutorialStepCount"></div><div id="tutorialProgress"><div id="tutorialProgressBar"></div></div><h3 id="tutorialTitle">Welcome to ACRO TIERS!</h3><p id="tutorialDescription"></p><div class="tutorialActions"><button id="tutorialSkip" type="button">Exit</button><button id="tutorialBack" type="button">Back</button><button id="tutorialNext" type="button">Next</button></div></section>
 <script>
-let platform='Bedrock';
+let platform='Java';
 const data={
-Bedrock:[
-{name:'Acromint',mode:'Mace',tier:'MT2'},
-{name:'Acromint',mode:'TNT Cart',tier:'MT5'},
-{name:'Acromint',mode:'Elytra Spear',tier:'HT5'},
-{name:'PlayerTwo',mode:'Sword',tier:'LT1'}
-],
 Java:[
 {name:'ExamplePlayer',mode:'Sword',tier:'HT3'},
 {name:'PlayerThree',mode:'Crystal',tier:'HT5'}
@@ -306,13 +296,7 @@ MT1:150,MT2:140,MT3:130,MT4:120,MT5:110,
 LT1:100,LT2:90,LT3:80,LT4:70,LT5:60,
 ST1:50,ST2:40,ST3:30,ST4:20,ST5:10
 };
-function setPlatform(p){
-platform=p;
-document.getElementById('bedrock').classList.toggle('active',p==='Bedrock');
-document.getElementById('java').classList.toggle('active',p==='Java');
-document.getElementById('heading').textContent=p.toUpperCase()+' LEADERBOARD';
-render();
-}
+function setPlatform(){ platform='Java'; render(); }
 function render(){
 let q=document.getElementById('search').value.toLowerCase();
 let mode=document.getElementById('mode').value;
@@ -511,7 +495,7 @@ render();
         const row = button.closest(".adminRow");
         await updateDoc(doc(db, "players", id), {
           name: row.querySelector("[data-field=name]").value.trim(),
-          platform: row.querySelector("[data-field=platform]").value,
+          platform: "Java",
           mode: row.querySelector("[data-field=mode]").value,
           tier: row.querySelector("[data-field=tier]").value
         });
@@ -529,7 +513,6 @@ render();
     adminPlayers.innerHTML = records.length ? records.map(p => `
       <div class="adminRow" data-id="${escapeHtml(p.id)}">
         <input data-field="name" aria-label="Player name" value="${escapeHtml(p.name || "")}">
-        <select data-field="platform"><option ${p.platform==="Bedrock"?"selected":""}>Bedrock</option><option ${p.platform==="Java"?"selected":""}>Java</option></select>
         <select data-field="mode">${["Sword","Mace","Crystal","TNT Cart","Elytra Spear"].map(m=>`<option ${p.mode===m?"selected":""}>${m}</option>`).join("")}</select>
         <select data-field="tier">${["HT1","HT2","HT3","HT4","HT5","MT1","MT2","MT3","MT4","MT5","LT1","LT2","LT3","LT4","LT5","ST1","ST2","ST3","ST4","ST5"].map(t=>`<option ${p.tier===t?"selected":""}>${t}</option>`).join("")}</select>
         <button type="button" data-id="${escapeHtml(p.id)}" data-action="save">Save</button>
@@ -582,7 +565,6 @@ render();
   refreshHub();
   window.addEventListener("acro-players-updated", () => {
     const records = window.acroFirestorePlayers || [];
-    data.Bedrock = records.filter(p=>p.platform==="Bedrock");
     data.Java = records.filter(p=>p.platform==="Java");
     render();
     refreshHub();
@@ -714,7 +696,7 @@ render();
 // Guided tour with spotlight, progress, and optional synthesized sound effects.
 (()=>{
  const steps=[
-  {selector:'.tabs',title:'Choose your platform',text:'Tap BEDROCK or JAVA to switch between the two ranking lists.',action:()=>{}},
+  {selector:'.tabs',title:'Choose your platform',text:'This site currently displays Java rankings only.',action:()=>{}},
   {selector:'#search',title:'Find a player',text:'Tap the search box and type a player name to filter the leaderboard.'},
   {selector:'#mode',title:'Filter by game mode',text:'Choose Overall Rankings, Sword, Mace, Crystal, TNT Cart, or Elytra Spear.'},
   {selector:'#players',title:'Read the leaderboard',text:'Each row shows a player, their tier, and ranking points. Higher points appear first.'},

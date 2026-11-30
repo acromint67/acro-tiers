@@ -680,15 +680,18 @@ render();
   });
 
 
-  // Resolve the Google redirect and expose any redirect-specific error.
-  // The auth-state observer below updates the signed-in UI when Firebase restores the session.
+  // Resolve the Google redirect and preserve its error instead of letting the
+  // initial signed-out auth-state event overwrite the useful diagnostic.
+  let redirectAuthError = "";
   getRedirectResult(auth).then((result) => {
     if (result && result.user) {
+      redirectAuthError = "";
       authStatus.textContent = "Google sign-in successful. Loading your ACRO TIERS profile…";
     }
   }).catch((error) => {
     console.error("Google redirect sign-in failed:", error);
-    authStatus.textContent = "Google sign-in failed: " + (error.code || error.message);
+    redirectAuthError = error.code || error.message || "Unknown redirect error";
+    authStatus.textContent = "Google sign-in failed: " + redirectAuthError;
   });
 
   const testRequestForm=document.getElementById("testRequestForm");
@@ -736,7 +739,7 @@ render();
     if(!user){
       currentRole="member"; ownerPanel.style.display="none"; memberInbox.style.display="none";
       if(stopInboxListener){stopInboxListener();stopInboxListener=null;}
-      authStatus.textContent="Not signed in"; accountProfile.style.display="none";
+      authStatus.textContent=redirectAuthError ? "Google sign-in failed: " + redirectAuthError : "Not signed in"; accountProfile.style.display="none";
       termsConsentArea.hidden=false;
       accountPhoto.removeAttribute("src"); signInButton.hidden=false; signOutButton.hidden=true;
       return;

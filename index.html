@@ -53,15 +53,21 @@ footer{text-align:center;padding:25px;color:#77869a;font-size:11px;letter-spacin
 <footer>POWERED BY ACROMINT</footer>
 <script>
 const tierPoints={HT1:200,HT2:190,HT3:180,HT4:170,HT5:160,MT1:150,MT2:140,MT3:130,MT4:120,MT5:110,LT1:100,LT2:90,LT3:80,LT4:70,LT5:60,ST1:50,ST2:40,ST3:30,ST4:20,ST5:10};
-const modes=[
-{name:"Sword",icon:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/diamond_sword.png"},
-{name:"Mace",icon:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/mace.png"},
-{name:"Crystal",icon:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/end_crystal.png"},
-{name:"TNT Cart",icon:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/tnt_minecart.png"},
-{name:"Elytra Spear",icon:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/trident.png"},
-{name:"Nether Pot",icon:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/splash_potion.png"},
-{name:"Axe",icon:"https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/diamond_axe.png"}
-];
+// Embedded pixel-art SVG icons; these do not depend on an external image host.
+const iconShapes = {
+Sword: '<path fill="#c8edf5" d="M27 2h8v8h-4v4h-4v4h-4v4h-4v4h-4v4h-4v4H7v-8h4v-4h4v-4h4v-4h4v-4h4z"/><path fill="#527e91" d="M7 26h9v8H7zM3 30h9v7H3z"/>',
+Mace: '<path fill="#b9a17c" d="M16 5h8v29h-8z"/><path fill="#e0d6c3" d="M7 3h26v6H7zM4 9h32v9H4zM10 18h20v5H10z"/>',
+Crystal: '<path fill="#8af3e4" d="M16 3h9l10 12-12 22L11 15z"/><path fill="#d1fff8" d="M16 3h9l-2 34-12-22z"/><path fill="#398bb4" d="M11 15h24L23 37z"/>',
+"TNT Cart": '<path fill="#d94c43" d="M8 5h24v19H8z"/><path fill="#f5d36a" d="M8 5h24v5H8zM8 17h24v5H8z"/><path fill="#73869a" d="M4 24h32v7H4z"/><path fill="#c6d1dc" d="M8 31h7v5H8zM25 31h7v5h-7z"/>',
+"Elytra Spear": '<path fill="#b9a0ee" d="M17 3h8v8h-4v7h-4z"/><path fill="#805ac4" d="M17 18h8v17h-8z"/><path fill="#ded2ff" d="M17 3h8v8h-4v7h-4z"/>',
+"Nether Pot": '<path fill="#a85bd2" d="M14 3h12v6h-2v5l8 9v13H8V23l8-9V9h-2z"/><path fill="#e9c2ff" d="M16 9h8v5l-4 6-4-6z"/><path fill="#773d9c" d="M11 25h18v8H11z"/>',
+Axe: '<path fill="#b8dce8" d="M19 14h7v23h-7z"/><path fill="#e1f0f4" d="M8 4h21v6h-5v5h-5v5h-5v-5H8z"/><path fill="#729eae" d="M8 4h9v11h-5v5H8z"/>'
+};
+function iconImage(name) {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" shape-rendering="crispEdges">' + iconShapes[name] + '</svg>';
+  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+}
+const modes = ["Sword","Mace","Crystal","TNT Cart","Elytra Spear","Nether Pot","Axe"].map(name => ({name, icon: iconImage(name)}));
 // Add future competitors here with their Minecraft username, display name, skin URL/username, and mode tiers.
 const players=[
 {name:"Acromint",minecraft:"Waleed Khan4182",skin:"Waleed Khan4182",tiers:{"Sword":"LT2","Mace":"MT2","Crystal":"MT4","TNT Cart":"HT5","Elytra Spear":"MT3"}}

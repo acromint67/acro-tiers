@@ -495,19 +495,10 @@ render();
     termsReminder.textContent = "Terms accepted for this sign-in.";
     authStatus.textContent = "Opening Google sign-in...";
     try {
-      // Use popup first: the previous mobile redirect flow can fail to restore
-      // Firebase sessions on some browsers. Redirect remains a fallback if blocked.
-      const signInResult = await signInWithPopup(auth, googleProvider);
-      if (signInResult && signInResult.user) {
-        const sessionUser = auth.currentUser;
-        // Do not overwrite authStatus here: onAuthStateChanged may already
-        // have started profile setup and owns all signed-in UI/status updates.
-        console.info("ACRO TIERS popup result:", {
-          popupReturnedUser: true,
-          currentUserAvailable: !!sessionUser,
-          sameUser: !!sessionUser && sessionUser.uid === signInResult.user.uid
-        });
-      }
+      authStatus.textContent = "Opening Google sign-in…";
+      // Popup flow returns the credential directly and avoids some mobile redirect
+      // persistence problems. Fall back to redirect if the browser blocks the popup.
+      await signInWithPopup(auth, googleProvider);
     } catch (error) {
       console.error("Google popup sign-in failed:", error);
       if (error.code === "auth/popup-blocked" || error.code === "auth/operation-not-supported-in-this-environment") {
@@ -684,18 +675,15 @@ render();
   });
 
 
-  // Resolve the Google redirect and preserve its error instead of letting the
-  // initial signed-out auth-state event overwrite the useful diagnostic.
-  let redirectAuthError = "";
+  // Resolve the Google redirect and expose any redirect-specific error.
+  // The auth-state observer below updates the signed-in UI when Firebase restores the session.
   getRedirectResult(auth).then((result) => {
     if (result && result.user) {
-      redirectAuthError = "";
       authStatus.textContent = "Google sign-in successful. Loading your ACRO TIERS profile…";
     }
   }).catch((error) => {
     console.error("Google redirect sign-in failed:", error);
-    redirectAuthError = error.code || error.message || "Unknown redirect error";
-    authStatus.textContent = "Google sign-in failed: " + redirectAuthError;
+    authStatus.textContent = "Google sign-in failed: " + (error.code || error.message);
   });
 
   const testRequestForm=document.getElementById("testRequestForm");
@@ -732,10 +720,6 @@ render();
     },err=>{ownerTestRequests.textContent="Request inbox unavailable: "+err.message+" (check Firestore Rules).";});
   }
   onAuthStateChanged(auth, async (user) => {
-    authStatus.textContent = user
-      ? "Firebase auth listener received your Google account. Preparing ACRO TIERS…"
-      : "Firebase auth listener reports signed out.";
-    console.info("ACRO TIERS auth listener fired:", { hasUser: !!user });
     currentUser=user;
     testRequestSignInNote.textContent=user?"Signed in as "+(user.displayName||"Google user")+". You can submit a test request.":"Sign in with Google below to submit a website request.";
     testRequestForm.querySelectorAll("input,select,textarea,button").forEach(el=>el.disabled=!user);
@@ -747,17 +731,14 @@ render();
     if(!user){
       currentRole="member"; ownerPanel.style.display="none"; memberInbox.style.display="none";
       if(stopInboxListener){stopInboxListener();stopInboxListener=null;}
-      authStatus.textContent=redirectAuthError ? "Google sign-in failed: " + redirectAuthError : "Not signed in"; accountProfile.style.display="none";
+      authStatus.textContent="Not signed in"; accountProfile.style.display="none";
       termsConsentArea.hidden=false;
       accountPhoto.removeAttribute("src"); signInButton.hidden=false; signOutButton.hidden=true;
       return;
     }
     try{
-      authStatus.textContent="Google signed in. Checking your ACRO TIERS profile…";
       const profileRef=doc(db,"users",user.uid);
-      authStatus.textContent="Signed in. Loading your player profile from the database…";
       const profileSnap=await getDoc(profileRef);
-      authStatus.textContent="Profile loaded. Checking account permissions…";
       if(!profileSnap.exists()){
         await setDoc(profileRef,{uid:user.uid,displayName:user.displayName||"Google user",email:user.email||"",photoURL:user.photoURL||"",lastSignInAt:serverTimestamp(),role:"member",banned:false});
         currentRole=isOwner?"owner":"member";
@@ -765,7 +746,6 @@ render();
         await setDoc(profileRef,{uid:user.uid,displayName:user.displayName||"Google user",email:user.email||"",photoURL:user.photoURL||"",lastSignInAt:serverTimestamp()},{merge:true});
         currentRole=isOwner?"owner":(profileSnap.data().role||"member");
       }
-      authStatus.textContent="Profile saved. Checking account status…";
       const banSnap=await getDoc(doc(db,"bans",user.uid));
       if(banSnap.exists()){
         const ban=banSnap.data();

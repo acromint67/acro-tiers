@@ -56,6 +56,20 @@ footer{text-align:center;padding:25px;color:#77869a;font-size:11px;letter-spacin
 
 .playerSubtitle{margin-top:2px;color:#91a1b5;font-size:12px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
 .unlistedBox{margin-left:16px;padding:9px 11px;background:#69717d;color:#f5f7fa;border:1px solid #aeb5bf;border-radius:7px;font-size:11px;font-weight:950;letter-spacing:1.5px;box-shadow:0 2px 8px #0004}.playerDescription{margin-top:13px;border:1px solid #2c3a4d;border-radius:10px;background:#121a26;overflow:hidden}.playerDescription summary{padding:10px 12px;color:#cbd6e4;font-size:12px;font-weight:900;cursor:pointer;list-style:none}.playerDescription summary::-webkit-details-marker{display:none}.playerDescription summary:after{content:"+";float:right;color:#f3c956;font-size:16px}.playerDescription[open] summary:after{content:"−"}.descriptionText{padding:0 12px 12px;color:#9eacbe;font-size:13px}
+
+/* Tier test request */
+.requestSection{margin:28px 0 8px;padding:18px;background:#171f2c;border:1px solid #2c3a4d;border-radius:18px}
+.requestSection h2{margin:0 0 6px;font-size:21px}.requestIntro{margin:0 0 15px;color:#aeb9c8;font-size:13px}
+.requestGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.requestField{display:flex;flex-direction:column;gap:6px}.requestField.full{grid-column:1/-1}
+.requestField label{font-size:12px;font-weight:800;color:#cbd6e4}
+.requestField input,.requestField select{width:100%;min-height:45px;padding:11px 12px;background:#101722;border:1px solid #344459;border-radius:10px;color:#edf2f8;font:inherit}
+.requestField input:focus,.requestField select:focus{outline:2px solid #6f91b8;outline-offset:1px}
+.requestPrivacy{margin:13px 0;color:#9eacbe;font-size:11px;line-height:1.5}
+.requestButton{width:100%;border:0;cursor:pointer;margin-top:2px}
+.requestStatus{min-height:20px;margin:9px 0 0;color:#aebbd0;font-size:12px}
+@media(max-width:540px){.requestGrid{grid-template-columns:1fr}.requestField.full{grid-column:auto}}
+
 </style>
 </head>
 <body>
@@ -71,6 +85,33 @@ footer{text-align:center;padding:25px;color:#77869a;font-size:11px;letter-spacin
 
 <div id="players" class="playerList"></div>
 <div class="legend"><span><b style="color:#f5c94b">HT</b> High Tier</span><span><b style="color:#f0a45c">MT</b> Mid Tier</span><span><b style="color:#c2d0df">LT</b> Low Tier</span><span><b style="color:#b28bdc">ST</b> Starter Tier</span><span>N/A Not tested</span></div>
+
+<section class="requestSection" id="tier-test-request" aria-labelledby="requestTitle">
+  <h2 id="requestTitle">REQUEST A TIER TEST</h2>
+  <p class="requestIntro">Fill in your details, then copy your request and send it privately to the ACRO TIERS staff team through Discord.</p>
+  <form id="tierRequestForm">
+    <div class="requestGrid">
+      <div class="requestField">
+        <label for="requestUsername">Minecraft Bedrock username</label>
+        <input id="requestUsername" name="username" type="text" maxlength="32" autocomplete="off" required placeholder="Your in-game username">
+      </div>
+      <div class="requestField">
+        <label for="requestMode">PvP mode</label>
+        <select id="requestMode" name="mode" required>
+          <option value="">Choose a mode</option>
+          <option>Sword</option><option>Mace</option><option>Crystal</option><option>TNT Cart</option><option>Elytra Spear</option><option>Nether Pot</option><option>Axe</option>
+        </select>
+      </div>
+      <div class="requestField full">
+        <label for="requestEmail">Email address</label>
+        <input id="requestEmail" name="email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com">
+      </div>
+    </div>
+    <p class="requestPrivacy">Your personal details will not be displayed publicly. This page does not submit or store your details; only include them when sending your request privately to the staff team. Do not post your email in a public channel.</p>
+    <button class="action primary requestButton" type="submit">Copy request to send privately</button>
+    <p class="requestStatus" id="requestStatus" role="status" aria-live="polite"></p>
+  </form>
+</section>
 </main>
 <footer>POWERED BY ACROMINT</footer>
 <script>
@@ -113,5 +154,25 @@ function render(){
 document.getElementById("search").addEventListener("input",render);
 modeFilter.addEventListener("change",render);
 render();
+
+document.getElementById("tierRequestForm").addEventListener("submit",async function(event){
+ event.preventDefault();
+ const username=document.getElementById("requestUsername").value.trim();
+ const mode=document.getElementById("requestMode").value;
+ const email=document.getElementById("requestEmail").value.trim();
+ const status=document.getElementById("requestStatus");
+ if(!username||!mode||!email){status.textContent="Please complete all fields.";return;}
+ const request="ACRO TIERS — TIER TEST REQUEST\nMinecraft Bedrock username: "+username+"\nPvP mode: "+mode+"\nEmail: "+email;
+ try{
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(request);}
+  else{
+   const temp=document.createElement("textarea");temp.value=request;temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();
+   const copied=document.execCommand("copy");temp.remove();if(!copied)throw new Error("Clipboard unavailable");
+  }
+  status.textContent="Request copied! Open Discord and send it privately to the ACRO TIERS staff team. It has not been submitted yet.";
+ }catch(error){
+  status.textContent="Could not copy automatically. Please copy your details manually and send them privately to staff.";
+ }
+});
 </script>
 </body></html>

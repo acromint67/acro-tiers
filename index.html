@@ -497,7 +497,10 @@ render();
     try {
       // Use popup first: the previous mobile redirect flow can fail to restore
       // Firebase sessions on some browsers. Redirect remains a fallback if blocked.
-      await signInWithPopup(auth, googleProvider);
+      const signInResult = await signInWithPopup(auth, googleProvider);
+      if (signInResult && signInResult.user) {
+        authStatus.textContent = "Google account confirmed. Loading your ACRO TIERS profile…";
+      }
     } catch (error) {
       console.error("Google popup sign-in failed:", error);
       if (error.code === "auth/popup-blocked" || error.code === "auth/operation-not-supported-in-this-environment") {

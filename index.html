@@ -70,6 +70,9 @@ footer{text-align:center;padding:25px;color:#77869a;font-size:11px;letter-spacin
 .requestStatus{min-height:20px;margin:9px 0 0;color:#aebbd0;font-size:12px}
 @media(max-width:540px){.requestGrid{grid-template-columns:1fr}.requestField.full{grid-column:auto}}
 
+
+/* Firebase account and private request inbox */
+.accountSection,.inboxSection{margin:24px 0;padding:18px;background:#171f2c;border:1px solid #2c3a4d;border-radius:18px}.accountSection h2,.inboxSection h2{margin:0 0 7px;font-size:20px}.accountNote{color:#aeb9c8;font-size:12px;margin:0 0 14px}.authGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.authGrid input{min-width:0;width:100%;padding:12px;background:#101722;border:1px solid #344459;border-radius:10px;color:#edf2f8;font:inherit}.authActions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.authActions button,.inboxActions button{border:0;cursor:pointer}.authStatus{min-height:20px;color:#aebbd0;font-size:12px;margin:10px 0 0}.inboxSection[hidden]{display:none!important}.requestItem{padding:13px;margin:10px 0;background:#101722;border:1px solid #344459;border-radius:12px}.requestItem strong{color:#f3c956}.requestItem p{margin:4px 0;color:#cbd6e4;font-size:13px;overflow-wrap:anywhere}.requestItem small{color:#91a1b5}.inboxActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.inboxActions button{padding:8px 11px;border-radius:8px;background:#26364a;color:#edf2f8;font-weight:700}@media(max-width:540px){.authGrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -88,7 +91,7 @@ footer{text-align:center;padding:25px;color:#77869a;font-size:11px;letter-spacin
 
 <section class="requestSection" id="tier-test-request" aria-labelledby="requestTitle">
   <h2 id="requestTitle">REQUEST A TIER TEST</h2>
-  <p class="requestIntro">Fill in your details, then copy your request and send it privately to the ACRO TIERS staff team through Discord.</p>
+  <p class="requestIntro">Sign in first, then submit your Minecraft username, selected PvP mode, and contact email directly to ACRO TIERS.</p>
   <form id="tierRequestForm">
     <div class="requestGrid">
       <div class="requestField">
@@ -107,13 +110,19 @@ footer{text-align:center;padding:25px;color:#77869a;font-size:11px;letter-spacin
         <input id="requestEmail" name="email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com">
       </div>
     </div>
-    <p class="requestPrivacy">Your personal details will not be displayed publicly. This page does not submit or store your details; only include them when sending your request privately to the staff team. Do not post your email in a public channel.</p>
-    <button class="action primary requestButton" type="submit">Copy request to send privately</button>
-    <p class="requestStatus" id="requestStatus" role="status" aria-live="polite"></p>
+    <p class="requestPrivacy">Your request is stored privately in Firestore. Only the ACRO TIERS owner account can read submitted requests. Your email is not displayed on the public leaderboard.</p>
+    <button class="action primary requestButton" type="submit">Submit tier-test request</button>
+    <p class="requestStatus" id="requestStatus" role="status" aria-live="polite">Sign in above before submitting.</p>
   </form>
 </section>
+<section class="accountSection" id="accountSection"><h2>ACCOUNT SIGN IN</h2><p class="accountNote">Create an account or sign in to submit a tier-test request. Your account details and request email are not shown on the public leaderboard.</p><div class="authGrid"><input id="authEmail" type="email" maxlength="254" autocomplete="email" placeholder="Email address" aria-label="Account email"><input id="authPassword" type="password" minlength="6" autocomplete="current-password" placeholder="Password (at least 6 characters)" aria-label="Account password"></div><div class="authActions"><button class="action primary" id="signInBtn" type="button">Sign in</button><button class="action secondary" id="signUpBtn" type="button">Create account</button><button class="action secondary" id="resetPasswordBtn" type="button">Reset password</button><button class="action secondary" id="signOutBtn" type="button" hidden>Sign out</button></div><p class="authStatus" id="authStatus" role="status" aria-live="polite">Sign in or create an account to continue.</p></section>
+<section class="inboxSection" id="ownerInbox" hidden><h2>PRIVATE TIER-TEST INBOX</h2><p class="accountNote">Owner-only view. Submitted contact details are visible only to the account authorized by Firestore rules.</p><div id="inboxItems"><p class="accountNote">Loading requests…</p></div></section>
+
 </main>
 <footer>POWERED BY ACROMINT</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 <script>
 const tierPoints={HT1:200,HT2:190,HT3:180,HT4:170,HT5:160,MT1:150,MT2:140,MT3:130,MT4:120,MT5:110,LT1:100,LT2:90,LT3:80,LT4:70,LT5:60,ST1:50,ST2:40,ST3:30,ST4:20,ST5:10};
 const iconShapes={
@@ -155,24 +164,20 @@ document.getElementById("search").addEventListener("input",render);
 modeFilter.addEventListener("change",render);
 render();
 
-document.getElementById("tierRequestForm").addEventListener("submit",async function(event){
- event.preventDefault();
- const username=document.getElementById("requestUsername").value.trim();
- const mode=document.getElementById("requestMode").value;
- const email=document.getElementById("requestEmail").value.trim();
- const status=document.getElementById("requestStatus");
- if(!username||!mode||!email){status.textContent="Please complete all fields.";return;}
- const request="ACRO TIERS — TIER TEST REQUEST\nMinecraft Bedrock username: "+username+"\nPvP mode: "+mode+"\nEmail: "+email;
- try{
-  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(request);}
-  else{
-   const temp=document.createElement("textarea");temp.value=request;temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();
-   const copied=document.execCommand("copy");temp.remove();if(!copied)throw new Error("Clipboard unavailable");
-  }
-  status.textContent="Request copied! Open Discord and send it privately to the ACRO TIERS staff team. It has not been submitted yet.";
- }catch(error){
-  status.textContent="Could not copy automatically. Please copy your details manually and send them privately to staff.";
- }
-});
+
+const firebaseConfig={apiKey:"AIzaSyDYukGbhdPfsSy9coS3SRZgSEQdlrbwxoU",authDomain:"acro-tiers.firebaseapp.com",projectId:"acro-tiers",storageBucket:"acro-tiers.firebasestorage.app",messagingSenderId:"826465388336",appId:"1:826465388336:web:7e090541e722b40d536af5"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore(),OWNER_UID="rJIbifrRsfZenGymonKFrR8sySM2";
+const authStatus=document.getElementById("authStatus"),requestStatus=document.getElementById("requestStatus"),ownerInbox=document.getElementById("ownerInbox");
+const signInBtn=document.getElementById("signInBtn"),signUpBtn=document.getElementById("signUpBtn"),resetPasswordBtn=document.getElementById("resetPasswordBtn"),signOutBtn=document.getElementById("signOutBtn");
+function credentials(){return{email:document.getElementById("authEmail").value.trim(),password:document.getElementById("authPassword").value};}
+signInBtn.addEventListener("click",async()=>{const v=credentials();if(!v.email||!v.password){authStatus.textContent="Enter your email and password.";return;}authStatus.textContent="Signing in…";try{await auth.signInWithEmailAndPassword(v.email,v.password);}catch(e){authStatus.textContent=e.message;}});
+signUpBtn.addEventListener("click",async()=>{const v=credentials();if(!v.email||v.password.length<6){authStatus.textContent="Enter an email and a password with at least 6 characters.";return;}authStatus.textContent="Creating account…";try{await auth.createUserWithEmailAndPassword(v.email,v.password);}catch(e){authStatus.textContent=e.message;}});
+resetPasswordBtn.addEventListener("click",async()=>{const email=document.getElementById("authEmail").value.trim();if(!email){authStatus.textContent="Enter your email address first.";return;}try{await auth.sendPasswordResetEmail(email);authStatus.textContent="Password reset email sent if that account exists.";}catch(e){authStatus.textContent=e.message;}});
+signOutBtn.addEventListener("click",()=>auth.signOut());
+function safeText(v){return String(v==null?"":v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+async function loadOwnerInbox(){const host=document.getElementById("inboxItems");host.innerHTML='<p class="accountNote">Loading requests…</p>';try{const snap=await db.collection("testRequests").orderBy("createdAt","desc").limit(100).get();if(snap.empty){host.innerHTML='<p class="accountNote">No tier-test requests yet.</p>';return;}host.innerHTML=snap.docs.map(doc=>{const d=doc.data(),date=d.createdAt&&d.createdAt.toDate?d.createdAt.toDate().toLocaleString():"Date unavailable";return '<article class="requestItem" data-id="'+safeText(doc.id)+'"><strong>'+safeText(d.username||"Unknown player")+'</strong><p>Mode: '+safeText(d.mode||"Not specified")+'</p><p>Email: '+safeText(d.email||"Not provided")+'</p><p>Status: '+safeText(d.status||"pending")+'</p><small>'+safeText(date)+'</small><div class="inboxActions"><button type="button" data-action="review">Mark reviewed</button><button type="button" data-action="delete">Delete</button></div></article>';}).join("");host.querySelectorAll("button[data-action]").forEach(btn=>btn.addEventListener("click",async()=>{const card=btn.closest(".requestItem"),id=card.dataset.id;try{if(btn.dataset.action==="review"){await db.collection("testRequests").doc(id).update({status:"reviewed"});card.querySelector("p:nth-of-type(3)").textContent="Status: reviewed";}else if(btn.dataset.action==="delete"&&confirm("Delete this tier-test request?")){await db.collection("testRequests").doc(id).delete();card.remove();}}catch(e){authStatus.textContent=e.message;}}));}catch(e){host.innerHTML='<p class="accountNote">Could not load requests: '+safeText(e.message)+'</p>';}}
+auth.onAuthStateChanged(async user=>{const yes=!!user;signInBtn.hidden=yes;signUpBtn.hidden=yes;resetPasswordBtn.hidden=yes;signOutBtn.hidden=!yes;document.getElementById("authEmail").disabled=yes;document.getElementById("authPassword").disabled=yes;if(!yes){authStatus.textContent="Sign in or create an account to continue.";ownerInbox.hidden=true;requestStatus.textContent="Sign in above before submitting.";return;}const owner=user.uid===OWNER_UID;authStatus.textContent=owner?"Signed in as website owner.":"Signed in. You can submit a tier-test request.";ownerInbox.hidden=!owner;requestStatus.textContent="Ready to submit your request.";if(owner)await loadOwnerInbox();});
+document.getElementById("tierRequestForm").addEventListener("submit",async function(event){event.preventDefault();const user=auth.currentUser,username=document.getElementById("requestUsername").value.trim(),mode=document.getElementById("requestMode").value,email=document.getElementById("requestEmail").value.trim();if(!user){requestStatus.textContent="Please sign in before submitting.";return;}if(!username||!mode||!email){requestStatus.textContent="Please complete all fields.";return;}const button=this.querySelector('button[type="submit"]');button.disabled=true;requestStatus.textContent="Submitting your request…";try{await db.collection("testRequests").add({uid:user.uid,username,mode,email,status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()});requestStatus.textContent="Your request was submitted successfully! The ACRO TIERS staff team can now review it.";this.reset();if(user.uid===OWNER_UID)await loadOwnerInbox();}catch(e){requestStatus.textContent="Submission failed: "+e.message;}finally{button.disabled=false;}});
 </script>
 </body></html>

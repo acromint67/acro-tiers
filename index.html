@@ -495,15 +495,9 @@ render();
     termsReminder.textContent = "Terms accepted for this sign-in.";
     authStatus.textContent = "Opening Google sign-in...";
     try {
-      authStatus.textContent = "Opening Google sign-in…";
-      // Mobile browsers work more reliably with a full-page redirect than a popup.
-      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-      if (isMobile) {
-        authStatus.textContent = "Redirecting to Google sign-in…";
-        await signInWithRedirect(auth, googleProvider);
-      } else {
-        await signInWithPopup(auth, googleProvider);
-      }
+      // Use popup first: the previous mobile redirect flow can fail to restore
+      // Firebase sessions on some browsers. Redirect remains a fallback if blocked.
+      await signInWithPopup(auth, googleProvider);
     } catch (error) {
       console.error("Google popup sign-in failed:", error);
       if (error.code === "auth/popup-blocked" || error.code === "auth/operation-not-supported-in-this-environment") {

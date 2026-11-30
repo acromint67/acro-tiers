@@ -55,6 +55,7 @@ footer{text-align:center;padding:25px;color:#77869a;font-size:11px;letter-spacin
 .demoIdentity strong{display:block;font-size:16px}.demoIdentity span{font-size:11px;color:#94a2b4}
 
 .playerSubtitle{margin-top:2px;color:#91a1b5;font-size:12px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.unlistedBox{margin-left:16px;padding:9px 11px;background:#69717d;color:#f5f7fa;border:1px solid #aeb5bf;border-radius:7px;font-size:11px;font-weight:950;letter-spacing:1.5px;box-shadow:0 2px 8px #0004}.playerDescription{margin-top:13px;border:1px solid #2c3a4d;border-radius:10px;background:#121a26;overflow:hidden}.playerDescription summary{padding:10px 12px;color:#cbd6e4;font-size:12px;font-weight:900;cursor:pointer;list-style:none}.playerDescription summary::-webkit-details-marker{display:none}.playerDescription summary:after{content:"+";float:right;color:#f3c956;font-size:16px}.playerDescription[open] summary:after{content:"−"}.descriptionText{padding:0 12px 12px;color:#9eacbe;font-size:13px}
 </style>
 </head>
 <body>
@@ -87,7 +88,7 @@ function iconImage(name){return 'data:image/svg+xml;charset=UTF-8,'+encodeURICom
 const modes=["Sword","Mace","Crystal","TNT Cart","Elytra Spear","Nether Pot","Axe"].map(name=>({name,icon:iconImage(name)}));
 const modeFilter=document.getElementById("modeFilter");
 modes.forEach(m=>{const o=document.createElement("option");o.value=m.name;o.textContent=m.name;modeFilter.appendChild(o);});
-const players=[{name:"Acromint",minecraft:"Waleed Khan4182",skin:"Waleed Khan4182",tiers:{Sword:"LT2",Mace:"MT2",Crystal:"MT4","TNT Cart":"HT5","Elytra Spear":"MT3","Nether Pot":"LT2"}},{name:"Kyoraku",minecraft:"RHWgaming421",tiers:{Sword:"LT4",Mace:"LT4",Crystal:"LT5","TNT Cart":"N/A","Elytra Spear":"LT3","Nether Pot":"LT3",Axe:"LT3"}}];
+const players=[{name:"Acromint",minecraft:"Waleed Khan4182",skin:"Waleed Khan4182",title:"COMBAT PRO",description:"",tiers:{Sword:"LT2",Mace:"MT2",Crystal:"MT4","TNT Cart":"HT5","Elytra Spear":"MT3","Nether Pot":"LT2",Axe:"LT3"}},{name:"Kyoraku",minecraft:"RHWgaming421",title:"COMBAT STRATEGIST",description:"",tiers:{Sword:"LT4",Mace:"LT4",Crystal:"LT5","TNT Cart":"N/A","Elytra Spear":"LT3","Nether Pot":"LT3",Axe:"LT3"}}];
 function escapeHTML(v){return String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function render(){
  const q=document.getElementById("search").value.trim().toLowerCase();
@@ -101,9 +102,11 @@ function render(){
  const host=document.getElementById("players");
  if(!ranked.length){host.innerHTML='<div class="empty">No players found.</div>';return;}
  host.innerHTML=ranked.map((p,i)=>{
-  const rank=i+1,designation=rank===1?"COMBAT LEGEND":rank<=10?"COMBAT MASTER":"RANKED PLAYER";
+  const rank=i+1,designation=p.title||"RANKED PLAYER";
   const modeHTML=modes.map(m=>{const t=p.tiers[m.name]||"N/A",cls=t==="N/A"?"na":t.slice(0,2).toLowerCase();return '<div class="mode"><div class="modeIcon"><img src="'+m.icon+'" alt="'+escapeHTML(m.name)+'"></div><div class="modeName">'+escapeHTML(m.name)+'</div><div class="modeTier '+cls+'">'+escapeHTML(t)+'</div></div>';}).join("");
-  return '<article class="playerCard"><div class="playerHead"><div class="rankBanner"><span class="rankNumber">'+rank+'.</span>'+(rank===1?'<div class="bannerShade" aria-hidden="true"></div><img class="bannerPfp" src="https://unavatar.io/youtube/AcromintStudios" alt="Acromint Studios profile picture" onerror="this.style.display=\'none\'">':'')+'</div><div class="playerInfo"><div class="nameLine"><div class="playerName">'+escapeHTML(p.name)+'</div><div class="playerSubtitle">('+escapeHTML(p.minecraft)+')</div></div><div class="playerTitle"><span class="titleIcon">♛</span><span class="titleText">'+designation+'</span></div></div></div><div class="modeGrid">'+modeHTML+'</div><div class="playerMeta"><span class="testedCount">'+p.tested+' / '+modes.length+' modes tested</span><span class="score">'+(selectedMode?(tierPoints[p.tiers[selectedMode]]||0):p.points).toLocaleString()+' '+(selectedMode?'MODE RP':'RP')+'</span></div></article>';
+  const bannerExtra=rank===1?'<div class="bannerShade" aria-hidden="true"></div><img class="bannerPfp" src="https://unavatar.io/youtube/AcromintStudios" alt="Acromint Studios profile picture" onerror="this.style.display=\\'none\\'">':rank===2?'<span class="unlistedBox">UNLISTED</span>':'';
+  const description=String(p.description||"").trim()||"N/A";
+  return '<article class="playerCard"><div class="playerHead"><div class="rankBanner"><span class="rankNumber">'+rank+'.</span>'+bannerExtra+'</div><div class="playerInfo"><div class="nameLine"><div class="playerName">'+escapeHTML(p.name)+'</div><div class="playerSubtitle">('+escapeHTML(p.minecraft)+')</div></div><div class="playerTitle"><span class="titleIcon">♛</span><span class="titleText">'+escapeHTML(designation)+'</span></div></div></div><div class="modeGrid">'+modeHTML+'</div><div class="playerMeta"><span class="testedCount">'+p.tested+' / '+modes.length+' modes tested</span><span class="score">'+(selectedMode?(tierPoints[p.tiers[selectedMode]]||0):p.points).toLocaleString()+' '+(selectedMode?'MODE RP':'RP')+'</span></div><details class="playerDescription"><summary>PLAYER DESCRIPTION</summary><div class="descriptionText">'+escapeHTML(description)+'</div></details></article>';
  }).join("");
 }
 

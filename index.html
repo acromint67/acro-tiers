@@ -59,7 +59,7 @@ footer{text-align:center;padding:25px;color:#77869a;font-size:11px;letter-spacin
 </head>
 <body>
 <header><div class="headerInner"><div class="logo">ACRO TIERS</div><p class="tagline">MINECRAFT BEDROCK • BLURRY JAVA PVP</p>
-<section class="hero"><div class="eyebrow">THE BEDROCK COMPETITIVE RANKING</div><h1>Prove your skill.<br>Earn your place.</h1><p>Players are ranked across every PvP mode, with individual tiers and one overall leaderboard.</p><div class="actions"><a class="action primary" href="#rankings">View rankings&nbsp; →</a><a class="action secondary socialAction" href="https://discord.gg/nAhzHMUph" target="_blank" rel="noopener noreferrer"><svg class="socialIcon discordIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.3a18 18 0 0 0-4.4-1.4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.4C1.5 9.4.8 13.4 1.2 17.4a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.2 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.6-.8-8.5-3.1-12.1ZM8.8 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg><span>Get tier tested</span></a><a class="action secondary youtubeAction socialAction" href="https://www.youtube.com/@AcromintStudios" target="_blank" rel="noopener noreferrer"><svg class="socialIcon youtubeIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12s0-3.9-.5-5.8ZM9.6 15.7V8.3l6.3 3.7-6.3 3.7Z"/></svg><span>View official YouTube channel</span></a></div>
+<section class="hero"><div class="eyebrow">THE BEDROCK COMPETITIVE RANKING</div><h1>Prove your skill.<br>Earn your place.</h1><p>Players are ranked across every PvP mode, with individual tiers and one overall leaderboard.</p><div class="actions"><button id="googleSignIn" class="action secondary" type="button">Continue with Google</button><span id="authStatus" aria-live="polite" style="color:#aebbd0;font-size:12px"></span><a class="action primary" href="#rankings">View rankings&nbsp; →</a><a class="action secondary socialAction" href="https://discord.gg/nAhzHMUph" target="_blank" rel="noopener noreferrer"><svg class="socialIcon discordIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.3a18 18 0 0 0-4.4-1.4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.4C1.5 9.4.8 13.4 1.2 17.4a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.2 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.6-.8-8.5-3.1-12.1ZM8.8 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg><span>Get tier tested</span></a><a class="action secondary youtubeAction socialAction" href="https://www.youtube.com/@AcromintStudios" target="_blank" rel="noopener noreferrer"><svg class="socialIcon youtubeIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12s0-3.9-.5-5.8ZM9.6 15.7V8.3l6.3 3.7-6.3 3.7Z"/></svg><span>View official YouTube channel</span></a></div>
 <div class="stats"><div class="stat"><strong id="statPlayers">0</strong><span>Ranked players</span></div><div class="stat"><strong id="statModes">7</strong><span>PvP modes</span></div><div class="stat"><strong id="statTests">0</strong><span>Tests recorded</span></div></div>
 
 
@@ -72,54 +72,49 @@ footer{text-align:center;padding:25px;color:#77869a;font-size:11px;letter-spacin
 <div class="legend"><span><b style="color:#f5c94b">HT</b> High Tier</span><span><b style="color:#f0a45c">MT</b> Mid Tier</span><span><b style="color:#c2d0df">LT</b> Low Tier</span><span><b style="color:#b28bdc">ST</b> Starter Tier</span><span>N/A Not tested</span></div>
 </main>
 <footer>POWERED BY ACROMINT</footer>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script>
 const tierPoints={HT1:200,HT2:190,HT3:180,HT4:170,HT5:160,MT1:150,MT2:140,MT3:130,MT4:120,MT5:110,LT1:100,LT2:90,LT3:80,LT4:70,LT5:60,ST1:50,ST2:40,ST3:30,ST4:20,ST5:10};
-// Embedded pixel-art SVG icons; these do not depend on an external image host.
-const iconShapes = {
-Sword: '<path fill="#c8edf5" d="M27 2h8v8h-4v4h-4v4h-4v4h-4v4h-4v4h-4v4H7v-8h4v-4h4v-4h4v-4h4v-4h4z"/><path fill="#527e91" d="M7 26h9v8H7zM3 30h9v7H3z"/>',
-Mace: '<path fill="#b9a17c" d="M16 5h8v29h-8z"/><path fill="#e0d6c3" d="M7 3h26v6H7zM4 9h32v9H4zM10 18h20v5H10z"/>',
-Crystal: '<path fill="#8af3e4" d="M16 3h9l10 12-12 22L11 15z"/><path fill="#d1fff8" d="M16 3h9l-2 34-12-22z"/><path fill="#398bb4" d="M11 15h24L23 37z"/>',
-"TNT Cart": '<path fill="#d94c43" d="M8 5h24v19H8z"/><path fill="#f5d36a" d="M8 5h24v5H8zM8 17h24v5H8z"/><path fill="#73869a" d="M4 24h32v7H4z"/><path fill="#c6d1dc" d="M8 31h7v5H8zM25 31h7v5h-7z"/>',
-"Elytra Spear": '<path fill="#b9a0ee" d="M17 3h8v8h-4v7h-4z"/><path fill="#805ac4" d="M17 18h8v17h-8z"/><path fill="#ded2ff" d="M17 3h8v8h-4v7h-4z"/>',
-"Nether Pot": '<path fill="#a85bd2" d="M14 3h12v6h-2v5l8 9v13H8V23l8-9V9h-2z"/><path fill="#e9c2ff" d="M16 9h8v5l-4 6-4-6z"/><path fill="#773d9c" d="M11 25h18v8H11z"/>',
-Axe: '<path fill="#b8dce8" d="M19 14h7v23h-7z"/><path fill="#e1f0f4" d="M8 4h21v6h-5v5h-5v5h-5v-5H8z"/><path fill="#729eae" d="M8 4h9v11h-5v5H8z"/>'
+const iconShapes={
+Sword:'<path fill="#c8edf5" d="M27 2h8v8h-4v4h-4v4h-4v4h-4v4h-4v4h-4v4H7v-8h4v-4h4v-4h4v-4h4v-4h4z"/><path fill="#527e91" d="M7 26h9v8H7zM3 30h9v7H3z"/>',
+Mace:'<path fill="#b9a17c" d="M16 5h8v29h-8z"/><path fill="#e0d6c3" d="M7 3h26v6H7zM4 9h32v9H4zM10 18h20v5H10z"/>',
+Crystal:'<path fill="#8af3e4" d="M16 3h9l10 12-12 22L11 15z"/><path fill="#d1fff8" d="M16 3h9l-2 34-12-22z"/><path fill="#398bb4" d="M11 15h24L23 37z"/>',
+"TNT Cart":'<path fill="#d94c43" d="M8 5h24v19H8z"/><path fill="#f5d36a" d="M8 5h24v5H8zM8 17h24v5H8z"/><path fill="#73869a" d="M4 24h32v7H4z"/><path fill="#c6d1dc" d="M8 31h7v5H8zM25 31h7v5h-7z"/>',
+"Elytra Spear":'<path fill="#b9a0ee" d="M17 3h8v8h-4v7h-4z"/><path fill="#805ac4" d="M17 18h8v17h-8z"/>',
+"Nether Pot":'<path fill="#a85bd2" d="M14 3h12v6h-2v5l8 9v13H8V23l8-9V9h-2z"/><path fill="#e9c2ff" d="M16 9h8v5l-4 6-4-6z"/>',
+Axe:'<path fill="#b8dce8" d="M19 14h7v23h-7z"/><path fill="#e1f0f4" d="M8 4h21v6h-5v5h-5v5h-5v-5H8z"/>'
 };
-function iconImage(name) {
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" shape-rendering="crispEdges">' + iconShapes[name] + '</svg>';
-  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-}
-const modes = ["Sword","Mace","Crystal","TNT Cart","Elytra Spear","Nether Pot","Axe"].map(name => ({name, icon: iconImage(name)}));
+function iconImage(name){return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" shape-rendering="crispEdges">'+iconShapes[name]+'</svg>');}
+const modes=["Sword","Mace","Crystal","TNT Cart","Elytra Spear","Nether Pot","Axe"].map(name=>({name,icon:iconImage(name)}));
 const modeFilter=document.getElementById("modeFilter");
-modes.forEach(m=>{const option=document.createElement("option");option.value=m.name;option.textContent=m.name;modeFilter.appendChild(option);});
-
-// Add future competitors here with their Minecraft username, display name, skin URL/username, and mode tiers.
-const players=[
-{name:"Acromint",minecraft:"Waleed Khan4182",skin:"Waleed Khan4182",tiers:{"Sword":"LT2","Mace":"MT2","Crystal":"MT4","TNT Cart":"HT5","Elytra Spear":"MT3"}}
-];
-function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+modes.forEach(m=>{const o=document.createElement("option");o.value=m.name;o.textContent=m.name;modeFilter.appendChild(o);});
+const players=[{name:"Acromint",minecraft:"Waleed Khan4182",skin:"Waleed Khan4182",tiers:{Sword:"LT2",Mace:"MT2",Crystal:"MT4","TNT Cart":"HT5","Elytra Spear":"MT3"}}];
+function escapeHTML(v){return String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function render(){
  const q=document.getElementById("search").value.trim().toLowerCase();
  const selectedMode=modeFilter.value;
- const allRanked=players.map(p=>({...p,points:Object.values(p.tiers).reduce((sum,t)=>sum+(tierPoints[t]||0),0),tested:modes.filter(m=>p.tiers[m.name]&&tierPoints[p.tiers[m.name]]).length}));
+ const ranked=players.map(p=>({...p,points:Object.values(p.tiers).reduce((n,t)=>n+(tierPoints[t]||0),0),tested:modes.filter(m=>tierPoints[p.tiers[m.name]]).length}))
+ .filter(p=>(p.name.toLowerCase().includes(q)||p.minecraft.toLowerCase().includes(q))&&(!selectedMode||tierPoints[p.tiers[selectedMode]]))
+ .sort((a,b)=>(selectedMode?(tierPoints[b.tiers[selectedMode]]||0)-(tierPoints[a.tiers[selectedMode]]||0):b.points-a.points)||a.name.localeCompare(b.name));
  document.getElementById("statPlayers").textContent=players.length;
  document.getElementById("statModes").textContent=modes.length;
- document.getElementById("statTests").textContent=allRanked.reduce((n,p)=>n+p.tested,0);
- const ranked=allRanked.sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name)).filter(p=>(p.name.toLowerCase().includes(q)||p.minecraft.toLowerCase().includes(q))&&(!selectedMode||(p.tiers[selectedMode]&&p.tiers[selectedMode]!=="N/A")));
+ document.getElementById("statTests").textContent=ranked.reduce((n,p)=>n+p.tested,0);
  const host=document.getElementById("players");
  if(!ranked.length){host.innerHTML='<div class="empty">No players found.</div>';return;}
- host.innerHTML=ranked.map((p,index)=>{
-  const rank=index+1,designation=rank===1?"COMBAT LEGEND":rank<=10?"COMBAT MASTER":"RANKED PLAYER";
-  const titleIcon=rank===1?"♛":"✦";
-  const bannerClass=rank===1?"":rank===2?"silver":rank===3?"bronze":"";
-  const modeHTML=modes.map(m=>{
-   const t=p.tiers[m.name]||"N/A",cls=t==="N/A"?"na":t.slice(0,2).toLowerCase();
-   return '<div class="mode"><div class="modeIcon"><img src="'+m.icon+'" alt="'+escapeHTML(m.name)+'" loading="eager" onerror="this.parentElement.classList.add(\'failed\')"></div><div class="modeName">'+escapeHTML(m.name)+'</div><div class="modeTier '+cls+'">'+escapeHTML(t)+'</div></div>';
-  }).join("");
+ host.innerHTML=ranked.map((p,i)=>{
+  const rank=i+1,designation=rank===1?"COMBAT LEGEND":rank<=10?"COMBAT MASTER":"RANKED PLAYER";
+  const modeHTML=modes.map(m=>{const t=p.tiers[m.name]||"N/A",cls=t==="N/A"?"na":t.slice(0,2).toLowerCase();return '<div class="mode"><div class="modeIcon"><img src="'+m.icon+'" alt="'+escapeHTML(m.name)+'"></div><div class="modeName">'+escapeHTML(m.name)+'</div><div class="modeTier '+cls+'">'+escapeHTML(t)+'</div></div>';}).join("");
   const avatar="https://mc-heads.net/body/"+encodeURIComponent(p.skin)+"/100";
-  return '<article class="playerCard"><div class="playerHead"><div class="rankBanner '+bannerClass+'"><span class="rankNumber">'+rank+'.</span>'+(rank===1?'<img class="bannerPfp" src="https://unavatar.io/youtube/AcromintStudios" alt="Acromint Studios profile picture" onerror="this.hidden=true"> ':'')+'<img class="skin" src="'+avatar+'" alt="'+escapeHTML(p.name)+' Minecraft skin" loading="lazy" onerror="this.hidden=true"></div><div class="playerInfo"><div class="nameLine"><div class="playerName" title="'+escapeHTML(p.name)+'">'+escapeHTML(p.name)+'</div>'+(p.name==="Acromint"?'<div class="playerSubtitle">(Waleed Khan4182)</div>':"")</div><div class="playerTitle"><span class="titleIcon">'+titleIcon+'</span><span class="titleText">'+designation+'</span></div></div></div><div class="modeGrid">'+modeHTML+'</div><div class="playerMeta"><span class="testedCount">'+p.tested+' / '+modes.length+' modes tested</span><span class="score">'+p.points.toLocaleString()+' RP</span></div></article>';
+  return '<article class="playerCard"><div class="playerHead"><div class="rankBanner"><span class="rankNumber">'+rank+'.</span>'+(rank===1?'<img class="bannerPfp" src="https://unavatar.io/youtube/AcromintStudios" alt="Acromint Studios">':'')+'<img class="skin" src="'+avatar+'" alt="Minecraft skin"></div><div class="playerInfo"><div class="nameLine"><div class="playerName">'+escapeHTML(p.name)+'</div><div class="playerSubtitle">('+escapeHTML(p.minecraft)+')</div></div><div class="playerTitle"><span class="titleIcon">♛</span><span class="titleText">'+designation+'</span></div></div></div><div class="modeGrid">'+modeHTML+'</div><div class="playerMeta"><span class="testedCount">'+p.tested+' / '+modes.length+' modes tested</span><span class="score">'+(selectedMode?(tierPoints[p.tiers[selectedMode]]||0):p.points).toLocaleString()+' '+(selectedMode?'MODE RP':'RP')+'</span></div></article>';
  }).join("");
 }
-
+const firebaseConfig={apiKey:"AIzaSyDYukZgBhdPfsSy9coS3SRZgSEQdlrbwxoU",authDomain:"acro-tiers.firebaseapp.com",projectId:"acro-tiers",storageBucket:"acro-tiers.firebasestorage.app",messagingSenderId:"826465388336",appId:"1:826465388336:web:7e090541e722b40d536af5"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),provider=new firebase.auth.GoogleAuthProvider();
+const signInButton=document.getElementById("googleSignIn"),authStatus=document.getElementById("authStatus");
+signInButton.addEventListener("click",async()=>{try{if(auth.currentUser){await auth.signOut();return;}authStatus.textContent="Opening Google sign-in...";await auth.signInWithPopup(provider);}catch(e){authStatus.textContent=e.code==="auth/unauthorized-domain"?"Add acromint67.github.io to Firebase Authentication > Settings > Authorized domains.":e.message;}});
+auth.onAuthStateChanged(user=>{signInButton.textContent=user?"Sign out":"Continue with Google";authStatus.textContent=user?"Signed in as "+(user.displayName||user.email):"";});
 document.getElementById("search").addEventListener("input",render);
 modeFilter.addEventListener("change",render);
 render();

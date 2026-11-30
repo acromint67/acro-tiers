@@ -499,7 +499,15 @@ render();
       // Firebase sessions on some browsers. Redirect remains a fallback if blocked.
       const signInResult = await signInWithPopup(auth, googleProvider);
       if (signInResult && signInResult.user) {
-        authStatus.textContent = "Google account confirmed. Loading your ACRO TIERS profile…";
+        const sessionUser = auth.currentUser;
+        authStatus.textContent = sessionUser
+          ? "Google account confirmed. Firebase session active; waiting for profile listener…"
+          : "Google account returned, but Firebase session is not active.";
+        console.info("ACRO TIERS auth diagnostic:", {
+          popupReturnedUser: !!signInResult.user,
+          currentUserAvailable: !!sessionUser,
+          sameUser: !!sessionUser && sessionUser.uid === signInResult.user.uid
+        });
       }
     } catch (error) {
       console.error("Google popup sign-in failed:", error);

@@ -47,22 +47,22 @@ main{padding:22px 14px 45px}.sectionHead{display:flex;justify-content:space-betw
 footer{text-align:center;padding:25px;color:#77869a;font-size:11px;letter-spacing:1.5px}
 @media(max-width:540px){header{padding:18px 15px}.logo{font-size:26px}.hero{padding-top:22px}.hero p{font-size:14px}.action{min-height:50px;padding:0 17px}.playerCard{padding:10px;border-radius:16px}.playerHead{grid-template-columns:minmax(0,1fr) minmax(105px,.78fr);gap:8px}.rankBanner{height:96px}.skin{height:105px;width:105px;right:10%;bottom:-8px}.bannerPfp{left:58px;width:46px;height:46px}.rankNumber{padding-left:12px}.playerTitle{font-size:12px;gap:5px}.profilePfp{width:36px;height:36px;flex-basis:36px}.titleIcon{font-size:21px}.modeGrid{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:10px}.modeIcon{width:49px;height:49px}.modeTier{font-size:15px;min-width:49px}}
 
-.demoProfile{margin-top:19px;padding:16px;background:#151e2a;border:1px solid #344459;border-radius:16px;max-width:650px}.demoHeading{display:flex;align-items:center;justify-content:space-between;gap:10px}.demoHeading h2{margin:3px 0;font-size:21px}.demoHeading p{margin:0;color:#9eacbe;font-size:13px}.demoTag{font-size:9px;font-weight:900;letter-spacing:1px;color:#f3c956;border:1px solid #69572d;padding:5px 8px;border-radius:20px;white-space:nowrap}.demoPreview{display:flex;align-items:center;gap:12px;margin:16px 0}.demoAvatar{width:58px;height:58px;border-radius:50%;border:3px solid #f0c44c;background:#263449;object-fit:cover;image-rendering:pixelated}.demoIdentity strong{display:block;font-size:18px}.demoIdentity span{font-size:12px;color:#94a2b4}.demoControls{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}.demoControls label{font-size:12px;color:#aebbd0;font-weight:800}.demoControls input,.demoControls select{width:100%;min-width:0;padding:11px 12px;background:#0f1621;border:1px solid #344459;border-radius:10px;color:#edf2f8;font-size:14px}.demoNote{font-size:11px;color:#8796aa;margin:12px 0 0}@media(max-width:540px){.demoProfile{padding:13px}.demoControls{grid-template-columns:1fr}.demoTag{font-size:8px}}
+/* Demo profile is only a compact top-right avatar menu. */
 .socialAction{display:inline-flex;align-items:center;justify-content:center;gap:9px}.socialIcon{width:19px;height:19px;flex:0 0 19px}.discordIcon{color:#9aa8ff}.youtubeIcon{color:#ff4545}
 
-.profileMenu{position:absolute;top:20px;right:18px;z-index:20}
+.profileMenu{position:absolute;top:0;right:0;z-index:50}
 .headerInner{position:relative}
-.profileTrigger{width:48px;height:48px;padding:3px;border:2px solid #f0c44c;border-radius:50%;background:#202c3d;cursor:pointer;box-shadow:0 2px 10px #0005}
+.profileTrigger{display:grid;place-items:center;width:42px;height:42px;padding:3px;border:2px solid #f0c44c;border-radius:50%;background:#202c3d;cursor:pointer;box-shadow:0 2px 10px #0005}
 .headerDemoAvatar{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;image-rendering:pixelated}
 .demoProfile{position:absolute;top:58px;right:0;width:min(310px,calc(100vw - 36px));margin:0;padding:14px;background:#151e2a;border:1px solid #344459;border-radius:14px;box-shadow:0 14px 35px #0009}
-.demoProfile[hidden]{display:none}
+.demoProfile[hidden]{display:none!important}
 .demoPreview{display:flex;align-items:center;gap:12px;margin:0 0 13px}
 .demoAvatar{width:50px;height:50px;border-radius:50%;border:2px solid #f0c44c;background:#263449;object-fit:cover;image-rendering:pixelated}
 .demoIdentity strong{display:block;font-size:16px}.demoIdentity span{font-size:11px;color:#94a2b4}
 .demoControls{display:grid;grid-template-columns:1fr;gap:6px}
 .demoControls label{font-size:11px;color:#aebbd0;font-weight:800}
 .demoControls input,.demoControls select{width:100%;padding:10px;background:#0f1621;border:1px solid #344459;border-radius:9px;color:#edf2f8;font-size:14px}
-@media(max-width:540px){.profileMenu{top:16px;right:14px}.profileTrigger{width:44px;height:44px}.demoProfile{top:53px}.logo{padding-right:52px}}
+@media(max-width:540px){.profileMenu{top:0;right:0}.profileTrigger{width:40px;height:40px}.demoProfile{top:48px}.logo{padding-right:52px}}
 
 .playerSubtitle{margin-top:2px;color:#91a1b5;font-size:12px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
 </style>

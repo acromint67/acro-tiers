@@ -87,7 +87,7 @@ function iconImage(name){return 'data:image/svg+xml;charset=UTF-8,'+encodeURICom
 const modes=["Sword","Mace","Crystal","TNT Cart","Elytra Spear","Nether Pot","Axe"].map(name=>({name,icon:iconImage(name)}));
 const modeFilter=document.getElementById("modeFilter");
 modes.forEach(m=>{const o=document.createElement("option");o.value=m.name;o.textContent=m.name;modeFilter.appendChild(o);});
-const players=[{name:"Acromint",minecraft:"Waleed Khan4182",skin:"Waleed Khan4182",tiers:{Sword:"LT2",Mace:"MT2",Crystal:"MT4","TNT Cart":"HT5","Elytra Spear":"MT3"}}];
+const players=[{name:"Acromint",minecraft:"Waleed Khan4182",skin:"Waleed Khan4182",tiers:{Sword:"LT2",Mace:"MT2",Crystal:"MT4","TNT Cart":"HT5","Elytra Spear":"MT3"}},{name:"Kyoraku",minecraft:"RHWgaming421",tiers:{Sword:"N/A",Mace:"LT4",Crystal:"LT5","TNT Cart":"N/A","Elytra Spear":"LT3","Nether Pot":"LT3",Axe:"LT3"}}];
 function escapeHTML(v){return String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function render(){
  const q=document.getElementById("search").value.trim().toLowerCase();

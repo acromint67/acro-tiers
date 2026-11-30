@@ -742,8 +742,11 @@ render();
       return;
     }
     try{
+      authStatus.textContent="Google signed in. Checking your ACRO TIERS profile…";
       const profileRef=doc(db,"users",user.uid);
+      authStatus.textContent="Signed in. Loading your player profile from the database…";
       const profileSnap=await getDoc(profileRef);
+      authStatus.textContent="Profile loaded. Checking account permissions…";
       if(!profileSnap.exists()){
         await setDoc(profileRef,{uid:user.uid,displayName:user.displayName||"Google user",email:user.email||"",photoURL:user.photoURL||"",lastSignInAt:serverTimestamp(),role:"member",banned:false});
         currentRole=isOwner?"owner":"member";
@@ -751,6 +754,7 @@ render();
         await setDoc(profileRef,{uid:user.uid,displayName:user.displayName||"Google user",email:user.email||"",photoURL:user.photoURL||"",lastSignInAt:serverTimestamp()},{merge:true});
         currentRole=isOwner?"owner":(profileSnap.data().role||"member");
       }
+      authStatus.textContent="Profile saved. Checking account status…";
       const banSnap=await getDoc(doc(db,"bans",user.uid));
       if(banSnap.exists()){
         const ban=banSnap.data();

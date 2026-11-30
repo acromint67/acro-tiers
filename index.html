@@ -500,11 +500,10 @@ render();
       const signInResult = await signInWithPopup(auth, googleProvider);
       if (signInResult && signInResult.user) {
         const sessionUser = auth.currentUser;
-        authStatus.textContent = sessionUser
-          ? "Google account confirmed. Firebase session active; waiting for profile listener…"
-          : "Google account returned, but Firebase session is not active.";
-        console.info("ACRO TIERS auth diagnostic:", {
-          popupReturnedUser: !!signInResult.user,
+        // Do not overwrite authStatus here: onAuthStateChanged may already
+        // have started profile setup and owns all signed-in UI/status updates.
+        console.info("ACRO TIERS popup result:", {
+          popupReturnedUser: true,
           currentUserAvailable: !!sessionUser,
           sameUser: !!sessionUser && sessionUser.uid === signInResult.user.uid
         });

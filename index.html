@@ -733,6 +733,10 @@ render();
     },err=>{ownerTestRequests.textContent="Request inbox unavailable: "+err.message+" (check Firestore Rules).";});
   }
   onAuthStateChanged(auth, async (user) => {
+    authStatus.textContent = user
+      ? "Firebase auth listener received your Google account. Preparing ACRO TIERS…"
+      : "Firebase auth listener reports signed out.";
+    console.info("ACRO TIERS auth listener fired:", { hasUser: !!user });
     currentUser=user;
     testRequestSignInNote.textContent=user?"Signed in as "+(user.displayName||"Google user")+". You can submit a test request.":"Sign in with Google below to submit a website request.";
     testRequestForm.querySelectorAll("input,select,textarea,button").forEach(el=>el.disabled=!user);

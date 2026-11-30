@@ -206,6 +206,13 @@ main{padding:18px 12px 32px}
 .termsContent{padding:0 17px 16px;border-top:1px solid #49311c}
 .termsContent p{line-height:1.6}
 
+
+/* ACRO TIERS demo profile gallery */
+#profileGallery .demoProfileChoice{display:flex;align-items:center;gap:8px;text-align:left;padding:9px;background:#21170e;border:1px solid #65401f;border-radius:10px;min-width:0}
+#profileGallery .demoProfileChoice img{width:34px;height:34px;border-radius:50%;border:1px solid #a75a1c}
+#profileGallery .demoProfileChoice span{font-size:12px;overflow-wrap:anywhere}
+#profileGallery .demoProfileChoice.locked{opacity:.72;border-style:dashed;cursor:not-allowed}
+#profileGallery .demoProfileChoice small{display:block;color:#b9a58c;font-size:10px}
 </style>
 </head>
 <body>
@@ -224,6 +231,21 @@ main{padding:18px 12px 32px}
   </label>
   <div id="termsReminder" class="sub" aria-live="polite" style="margin-top:6px">You must tick this box before signing in.</div>
 </div>
+<section class="panel" id="profileGallery" style="margin-top:16px;border-color:#a75a1c">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+  <div><div style="font-size:10px;letter-spacing:1.5px;color:#ffb347;font-weight:800">ACRO TIERS PROFILES</div><h3 style="margin:3px 0;color:#ffe0ad">Choose your profile</h3><p class="sub" style="margin:0">Try a demo identity or discover achievement-locked profile styles.</p></div>
+  <button id="randomProfileButton" type="button">🎲 Random profile</button>
+ </div>
+ <div id="selectedDemoProfile" style="display:flex;align-items:center;gap:12px;margin-top:15px;padding:13px;border:1px solid #65401f;border-radius:12px;background:#21170e">
+  <img id="demoProfileAvatar" src="https://mc-heads.net/avatar/Acromint/96" alt="Demo Minecraft avatar" style="width:54px;height:54px;border-radius:50%;border:2px solid #ffb347">
+  <div><div id="demoProfileName" style="font-weight:900;color:#ffe0ad">Acromint</div><div id="demoProfileLabel" class="sub">Starter profile · Demo preview</div><div class="sub">This is a local demo profile, not a verified account.</div></div>
+ </div>
+ <h4 style="margin:18px 0 8px;color:#ffe0ad">Available profiles</h4>
+ <div id="availableProfiles" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px"></div>
+ <h4 style="margin:18px 0 8px;color:#ffe0ad">Achievement-locked profiles</h4>
+ <div id="lockedProfiles" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px"></div>
+ <p class="sub" style="margin:12px 0 0">Locked profiles show their unlock requirements. Profile selection here only changes this browser preview; it does not grant leaderboard ranks or staff permissions.</p>
+</section>
 <div id="accountProfile"><img id="accountPhoto" alt="Google profile picture"><div><div id="accountName"></div><div id="accountCaption">Google account</div></div></div>
 <div id="messageToast" role="status" aria-live="polite"><button id="messageToastClose" type="button" aria-label="Dismiss notification">×</button><strong id="messageToastTitle">New message</strong><div id="messageToastText"></div></div>
 <div id="memberInbox" class="panel" style="display:none;max-width:650px;margin:14px auto;text-align:left"><button id="inboxToggle" type="button" aria-expanded="false" aria-controls="inboxMessages" style="width:100%;display:flex;justify-content:space-between;align-items:center"><span>📁 Inbox</span><span id="inboxToggleIcon">＋</span></button><div id="inboxMessages" class="sub" hidden style="padding-top:12px">No messages yet.</div></div>
@@ -875,5 +897,29 @@ document.getElementById('inboxToggle').addEventListener('click',()=>{const panel
  },true);
 })();</script>
 
+
+<script>
+(()=>{
+ const profiles=[
+  {name:"Acromint",style:"Founder · Orange elite",skin:"Acromint"},
+  {name:"Ember",style:"Blaze runner · Starter",skin:"MHF_Blaze"},
+  {name:"Frostbyte",style:"Ice tactician · Starter",skin:"MHF_SnowGolem"},
+  {name:"VoidWalker",style:"End explorer · Starter",skin:"MHF_Enderman"},
+  {name:"Cinder",style:"Nether veteran · Starter",skin:"MHF_Piglin"}
+ ];
+ const locked=[
+  {name:"Champion",style:"Unlock: earn 3 achievements",skin:"MHF_Wither",need:"3 achievements"},
+  {name:"Mythic",style:"Unlock: earn 6 achievements",skin:"MHF_Dragon",need:"6 achievements"},
+  {name:"Legend",style:"Unlock: earn 10 achievements",skin:"MHF_Herobrine",need:"10 achievements"}
+ ];
+ const available=document.getElementById("availableProfiles"),lockedBox=document.getElementById("lockedProfiles");
+ const avatar=document.getElementById("demoProfileAvatar"),name=document.getElementById("demoProfileName"),label=document.getElementById("demoProfileLabel");
+ if(!available||!lockedBox||!avatar||!name||!label)return;
+ function select(p){name.textContent=p.name;label.textContent=p.style+" · Demo preview";avatar.src="https://mc-heads.net/avatar/"+encodeURIComponent(p.skin)+"/96";avatar.alt=p.name+" demo avatar";}
+ profiles.forEach(p=>{const b=document.createElement("button");b.type="button";b.className="demoProfileChoice";const img=document.createElement("img");img.src="https://mc-heads.net/avatar/"+encodeURIComponent(p.skin)+"/96";img.alt="";const span=document.createElement("span");span.textContent=p.name; b.append(img,span);b.addEventListener("click",()=>select(p));available.append(b);});
+ locked.forEach(p=>{const b=document.createElement("div");b.className="demoProfileChoice locked";const img=document.createElement("img");img.src="https://mc-heads.net/avatar/"+encodeURIComponent(p.skin)+"/96";img.alt="";const span=document.createElement("span");span.textContent="🔒 "+p.name;const small=document.createElement("small");small.textContent=p.need;b.append(img,span);span.append(small);lockedBox.append(b);});
+ document.getElementById("randomProfileButton").addEventListener("click",()=>select(profiles[Math.floor(Math.random()*profiles.length)]));
+})();
+</script>
 </body>
 </html>

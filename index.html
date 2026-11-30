@@ -107,5 +107,9 @@ function render(){
   return '<article class="playerCard"><div class="playerHead"><div class="rankBanner"><span class="rankNumber">'+rank+'.</span>'+(rank===1?'<div class="bannerShade" aria-hidden="true"></div>':'')+'<img class="skin" src="'+avatar+'" alt=""></div><div class="playerInfo"><div class="nameLine"><div class="playerName">'+escapeHTML(p.name)+'</div><div class="playerSubtitle">('+escapeHTML(p.minecraft)+')</div></div><div class="playerTitle"><span class="titleIcon">♛</span><span class="titleText">'+designation+'</span></div></div></div><div class="modeGrid">'+modeHTML+'</div><div class="playerMeta"><span class="testedCount">'+p.tested+' / '+modes.length+' modes tested</span><span class="score">'+(selectedMode?(tierPoints[p.tiers[selectedMode]]||0):p.points).toLocaleString()+' '+(selectedMode?'MODE RP':'RP')+'</span></div></article>';
  }).join("");
 }
+
+document.getElementById("search").addEventListener("input",render);
+modeFilter.addEventListener("change",render);
+render();
 </script>
 </body></html>

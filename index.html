@@ -79,11 +79,53 @@ footer{text-align:center;padding:25px;color:#77869a;font-size:11px;letter-spacin
 
 
 .authStatus{min-height:20px;color:#aebbd0;font-size:12px;margin:10px 0 0}.ownerPanel{margin:24px 0;padding:15px;background:#141d29;border:1px solid #344459;border-radius:14px}.ownerPanel summary{font-weight:900;cursor:pointer;color:#cbd6e4}.ownerPanel button{border:0;cursor:pointer;border-radius:9px;padding:10px 14px;background:#e9bd4c;color:#18202b;font-weight:900}.ownerPanel button:disabled{opacity:.55;cursor:wait}.ownerStatus{min-height:20px;margin:9px 0 0;color:#aebbd0;font-size:12px}.inboxSection[hidden]{display:none!important}.requestItem{padding:13px;margin:10px 0;background:#101722;border:1px solid #344459;border-radius:12px}.requestItem strong{color:#f3c956}.requestItem p{margin:4px 0;color:#cbd6e4;font-size:13px;overflow-wrap:anywhere}.requestItem small{color:#91a1b5}.inboxActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.inboxActions button{padding:8px 11px;border-radius:8px;background:#26364a;color:#edf2f8;font-weight:700}@media(max-width:540px){.authGrid{grid-template-columns:1fr}}
+
+/* ACRO TIERS visual refresh */
+:root{--accent:#f5c94b;--panel:#172333;--line:#34465c}
+body{background:radial-gradient(ellipse at 50% -15%,#263c58 0,#111a27 42%,#0b111a 100%);background-attachment:fixed}
+header{position:relative;isolation:isolate;background:linear-gradient(125deg,#1b2b40ee,#111a28f2 68%,#17253aee);border-bottom:1px solid #3a506a;box-shadow:0 18px 55px #0005}
+header:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background-image:linear-gradient(#9bb9d51c 1px,transparent 1px),linear-gradient(90deg,#9bb9d51c 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(to bottom,black,transparent)}
+.logo{letter-spacing:3px;text-shadow:0 0 24px #f5c94b30}
+.hero{padding-top:32px}
+.hero h1{background:linear-gradient(100deg,#fff 5%,#d9e7f7 55%,#f5c94b 100%);background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:none}
+.eyebrow{display:inline-flex;padding:6px 10px;border:1px solid #58708b;border-radius:30px;background:#203149;color:#c5d8ee}
+.action{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;border:1px solid #ffffff18;box-shadow:0 5px 16px #0003}
+.action:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 10px 24px #0005}
+.primary{background:linear-gradient(135deg,#ffe18a,#e8b63e);color:#18202b}
+.secondary{background:linear-gradient(135deg,#2a3e56,#1b2a3d);border-color:#49617d}
+.soundToggle{cursor:pointer;background:#1c3544;color:#c9f7e8;border:1px solid #3a786b;font-size:13px;padding:0 15px}
+.soundToggle[aria-pressed="false"]{color:#aebbd0;border-color:#435267;background:#202a38}
+.stats{max-width:650px}
+.stat{background:linear-gradient(145deg,#25364a,#192536);border-color:#40546d;box-shadow:0 8px 20px #0002;transition:transform .2s ease}
+.stat:hover{transform:translateY(-3px)}
+.stat strong{font-size:24px;text-shadow:0 0 18px #f3c95635}
+main{padding-top:30px}
+.sectionTitle{letter-spacing:.5px}
+#search,#modeFilter,.compareGrid select,.compareMode select{transition:border-color .2s,box-shadow .2s}
+#search:focus,#modeFilter:focus,.compareGrid select:focus,.compareMode select:focus{border-color:#e4bd58;box-shadow:0 0 0 3px #e4bd5825}
+.playerList{gap:17px}
+.playerCard{position:relative;background:linear-gradient(145deg,#1a2636,#131d2a 75%);border:1px solid #34465b;box-shadow:0 10px 28px #0003;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.playerCard:after{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#f5c94b88,transparent);opacity:.55;pointer-events:none}
+.playerCard:hover{transform:translateY(-3px);border-color:#607b99;box-shadow:0 16px 34px #0005}
+.rankBanner{box-shadow:inset 0 0 24px #ffffff20,0 5px 15px #0003}
+.modeIcon{transition:transform .18s ease,box-shadow .18s ease;background:linear-gradient(145deg,#182536,#0b121d)}
+.mode:hover .modeIcon{transform:translateY(-3px) scale(1.06);box-shadow:0 0 0 2px #f5c94b66,0 8px 18px #0005}
+.modeTier{border:1px solid #ffffff0c;box-shadow:inset 0 1px #ffffff0a}
+.playerDescription{border-color:#3b4e65}
+.playerDescription summary:hover{color:#f5d77c}
+.pvpCompare{max-width:100%;background:linear-gradient(145deg,#1b2a3c,#121c2a);border-color:#49617b;box-shadow:0 12px 30px #0003}
+.compareRun{transition:transform .16s,filter .16s,box-shadow .16s;box-shadow:0 5px 14px #0003}
+.compareRun:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 8px 18px #0004}
+.liveArena{box-shadow:inset 0 0 30px #5aa4df0b}
+.liveFeed{border-color:#3a5069}
+footer{border-top:1px solid #243449;background:#0b121c;letter-spacing:2px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f5c94b;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header><div class="headerInner"><div class="logo">ACRO TIERS</div><p class="tagline">MINECRAFT BEDROCK • BLURRY JAVA PVP</p>
-<section class="hero"><div class="eyebrow">THE BEDROCK COMPETITIVE RANKING</div><h1>Prove your skill.<br>Earn your place.</h1><p>Players are ranked across every PvP mode, with individual tiers and one overall leaderboard.</p><div class="actions"><a class="action primary" href="#rankings">View rankings&nbsp; →</a><a class="action secondary socialAction" href="https://discord.gg/nAhzHMUph" target="_blank" rel="noopener noreferrer"><svg class="socialIcon discordIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.3a18 18 0 0 0-4.4-1.4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.4C1.5 9.4.8 13.4 1.2 17.4a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.2 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.6-.8-8.5-3.1-12.1ZM8.8 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg><span>Get tier tested</span></a><a class="action secondary youtubeAction socialAction" href="https://www.youtube.com/@AcromintStudios" target="_blank" rel="noopener noreferrer"><svg class="socialIcon youtubeIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12s0-3.9-.5-5.8ZM9.6 15.7V8.3l6.3 3.7-6.3 3.7Z"/></svg><span>View official YouTube channel</span></a></div>
+<section class="hero"><div class="eyebrow">THE BEDROCK COMPETITIVE RANKING</div><h1>Prove your skill.<br>Earn your place.</h1><p>Players are ranked across every PvP mode, with individual tiers and one overall leaderboard.</p><div class="actions"><a class="action primary" href="#rankings">View rankings&nbsp; →</a><a class="action secondary socialAction" href="https://discord.gg/nAhzHMUph" target="_blank" rel="noopener noreferrer"><svg class="socialIcon discordIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.3a18 18 0 0 0-4.4-1.4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.4C1.5 9.4.8 13.4 1.2 17.4a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.2 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.6-.8-8.5-3.1-12.1ZM8.8 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg><span>Get tier tested</span></a><a class="action secondary youtubeAction socialAction" href="https://www.youtube.com/@AcromintStudios" target="_blank" rel="noopener noreferrer"><svg class="socialIcon youtubeIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12s0-3.9-.5-5.8ZM9.6 15.7V8.3l6.3 3.7-6.3 3.7Z"/></svg><span>View official YouTube channel</span></a><button class="action soundToggle" id="soundToggle" type="button" aria-pressed="true">🔊 Sound: ON</button></div>
 <details class="pvpCompare">
 <summary>PvP PLAYER COMPARISON</summary>
 <div class="compareBody">
@@ -218,11 +260,13 @@ document.getElementById("liveCompare").addEventListener("click",()=>{
   document.getElementById("healthA").style.width=hpA+"%";
   document.getElementById("healthB").style.width=hpB+"%";
   document.getElementById("liveRound").textContent="ROUND "+round+" / 5";
+  sfx("hit");
   document.getElementById("liveFeed").innerHTML="<strong>Round "+round+"</strong><br>"+escapeHTML(turnA.line)+"<br>"+escapeHTML(turnB.line)+"<br><span style='color:#9fb3ca'>Tier edge this round: "+(powerA===powerB?"Even":powerA>powerB?a.name+" ("+tierA+")":b.name+" ("+tierB+")")+".</span>";
   if(round>=5){
    clearInterval(liveTimer);liveTimer=null;
    const winner=powerA===powerB?"Even matchup":powerA>powerB?a.name:b.name;
    document.getElementById("liveRound").textContent="MATCH COMPLETE";
+   sfx("win");
    document.getElementById("liveFeed").innerHTML+="<br><br><strong>"+escapeHTML(winner)+"</strong>"+(winner==="Even matchup"?" — the listed tiers are equal.":" takes the simulated win based on the higher listed "+escapeHTML(mode)+" tier.")+"<br><small style='color:#91a1b5'>This is a playful tier-based simulation, not a real-time Minecraft battle or verified match result.</small>";
   }
  },3000);
@@ -236,7 +280,7 @@ function render(){
  const ranked=rankedAll.filter(p=>(p.name.toLowerCase().includes(q)||p.minecraft.toLowerCase().includes(q))&&(!selectedMode||tierPoints[p.tiers[selectedMode]]));
  document.getElementById("statPlayers").textContent=players.length;
  document.getElementById("statModes").textContent=modes.length;
- document.getElementById("statTests").textContent=ranked.reduce((n,p)=>n+p.tested,0);
+ document.getElementById("statTests").textContent=rankedAll.reduce((n,p)=>n+p.tested,0);
  const host=document.getElementById("players");
  if(!ranked.length){host.innerHTML='<div class="empty">No players found.</div>';return;}
  host.innerHTML=ranked.map((p,i)=>{
@@ -252,6 +296,35 @@ document.getElementById("search").addEventListener("input",render);
 modeFilter.addEventListener("change",render);
 render();
 
+
+
+/* Lightweight synthesized UI sound effects; no external audio files required. */
+const soundToggle=document.getElementById("soundToggle");
+let soundEnabled=true,audioCtx=null;
+function tone(freq,duration=.075,type="sine",volume=.035,delay=0){
+ if(!soundEnabled)return;
+ try{
+  const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+  audioCtx=audioCtx||new Ctx();if(audioCtx.state==="suspended")audioCtx.resume();
+  const start=audioCtx.currentTime+delay,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type=type;osc.frequency.setValueAtTime(freq,start);
+  gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(volume,start+.012);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+  osc.connect(gain);gain.connect(audioCtx.destination);osc.start(start);osc.stop(start+duration+.02);
+ }catch(e){}
+}
+function sfx(name){
+ if(!soundEnabled)return;
+ const patterns={click:[[620,.045,"triangle",.022,0]],open:[[440,.06,"sine",.025,0],[660,.08,"sine",.025,.07]],compare:[[523,.07,"triangle",.03,0],[659,.07,"triangle",.03,.09],[784,.12,"triangle",.03,.18]],hit:[[180,.08,"sawtooth",.018,0],[110,.09,"triangle",.018,.05]],win:[[523,.09,"sine",.03,0],[659,.09,"sine",.03,.11],[784,.1,"sine",.03,.22],[1046,.18,"sine",.03,.34]]};
+ (patterns[name]||patterns.click).forEach(p=>tone(...p));
+}
+soundToggle.addEventListener("click",()=>{
+ soundEnabled=!soundEnabled;soundToggle.setAttribute("aria-pressed",String(soundEnabled));
+ soundToggle.textContent=soundEnabled?"🔊 Sound: ON":"🔇 Sound: OFF";
+ if(soundEnabled)sfx("open");
+});
+document.querySelectorAll(".action,summary,.compareRun,.liveClose").forEach(el=>el.addEventListener("click",()=>{if(el!==soundToggle)sfx("click");}));
+document.getElementById("runCompare").addEventListener("click",()=>sfx("compare"));
+document.getElementById("closeLive").addEventListener("click",()=>sfx("click"));
 
 </script>
 </body></html>

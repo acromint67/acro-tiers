@@ -147,9 +147,86 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f5
 .siteInfoBody .siteDisclaimer{margin-top:9px;padding:8px;background:#101a27;border-left:2px solid #71849b;border-radius:4px;color:#91a1b5}
 
 @media(max-width:540px){.topControls{margin-bottom:13px}.topControl{min-height:37px;padding:0 11px;font-size:11px}}
+
+/* PREMIUM LEADERBOARD POLISH */
+html{scroll-padding-top:18px}
+::selection{background:#f5c94b55;color:#fff}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.05px}
+header{padding-top:18px}
+.headerInner,main{width:min(1040px,100%)}
+.logo{font-size:clamp(28px,4vw,38px);letter-spacing:4px}
+.tagline{font-size:10px;letter-spacing:2.4px}
+.hero{padding-top:38px;padding-bottom:12px}
+.hero h1{font-size:clamp(36px,7vw,62px);letter-spacing:-2px;line-height:1.01;margin:15px 0}
+.hero p{font-size:clamp(14px,2vw,17px);line-height:1.65;max-width:660px}
+.eyebrow{font-size:10px;letter-spacing:1.8px}
+.topControls{margin-bottom:20px}
+.topControl{backdrop-filter:blur(12px);box-shadow:0 5px 18px #0003}
+.stats{gap:12px;margin-top:26px}
+.stat{padding:15px 17px;border-radius:15px}
+.stat strong{font-size:29px}
+.stat span{font-size:10px;letter-spacing:1.4px}
+main{padding-top:36px}
+.sectionHead{margin-bottom:16px}
+.sectionTitle{font-size:21px;letter-spacing:.4px}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,230px);gap:11px;margin:0 0 9px}
+.searchWrap{display:flex;align-items:center;gap:10px;min-width:0;padding:0 12px;background:#111c2a;border:1px solid #354a63;border-radius:13px;box-shadow:inset 0 1px #ffffff08;transition:border-color .2s,box-shadow .2s}
+.searchWrap:focus-within{border-color:#e4bd58;box-shadow:0 0 0 3px #e4bd5820}
+.searchWrap>span{font-size:24px;color:#91a9c3;line-height:1}
+#search{min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;padding:14px 0!important;margin:0!important}
+#clearSearch{width:30px;height:30px;flex:0 0 30px;border:0;border-radius:8px;background:#29394d;color:#dce6f2;font-size:20px;cursor:pointer}
+#clearSearch:hover{background:#405775}
+#modeFilter{min-height:50px;border-color:#354a63;border-radius:13px;background:#111c2a;padding:0 14px}
+.resultsBar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 2px 15px;color:#91a1b5;font-size:11px}
+#resultsCount{font-weight:700}
+#activeFilterLabel{color:#f3cb66;font-size:9px;font-weight:950;letter-spacing:1.5px}
+.playerList{gap:18px}
+.playerCard{padding:16px;border-radius:20px;background:linear-gradient(145deg,#1c2a3c 0%,#121c2a 78%);border-color:#344b65;box-shadow:0 12px 30px #0003}
+.playerCard:hover{transform:translateY(-4px);border-color:#6a829e;box-shadow:0 18px 38px #0005}
+.rankBanner{height:124px;border-radius:12px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+.rankNumber{font-size:clamp(43px,8vw,65px)}
+.playerName{font-size:clamp(20px,4vw,32px)}
+.playerSubtitle{font-size:11px}
+.playerTitle{margin-top:9px}
+.modeGrid{gap:10px;margin-top:17px}
+.modeIcon{width:58px;height:58px;padding:10px}
+.modeName{font-size:11px;letter-spacing:.2px}
+.modeTier{min-width:58px;padding:5px 7px;border-radius:9px;font-size:16px}
+.playerMeta{margin-top:15px;padding-top:13px}
+.playerDescription{margin-top:15px;border-radius:12px}
+.playerDescription summary{padding:12px 14px}
+.descriptionText{padding:0 14px 14px;line-height:1.65}
+.legend{margin:18px 0 4px;gap:9px}
+.legend span{padding:8px 12px;border-radius:10px}
+.pvpCompare{border-radius:16px}
+.pvpCompare summary{padding:16px}
+.compareBody{padding:0 16px 16px}
+.compareRun{min-height:43px;border-radius:11px}
+.liveArena{border-radius:14px}
+footer{padding:28px 16px;line-height:1.8}
+.action,.topControl,button,select{ -webkit-tap-highlight-color:transparent}
+button:active,.action:active{transform:scale(.98)}
+#scrollProgress{position:fixed;z-index:1000;left:0;top:0;width:0;height:3px;background:linear-gradient(90deg,#6bb8ff,#f5c94b);box-shadow:0 0 12px #f5c94b88}
+#backToTop{position:fixed;z-index:80;right:18px;bottom:18px;width:46px;height:46px;border:1px solid #647c98;border-radius:14px;background:#1b2b40eF;color:#f6d477;font-size:20px;font-weight:900;box-shadow:0 10px 28px #0007;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s}
+#backToTop.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.empty{padding:36px 20px;border-radius:17px}
+@media(max-width:640px){
+ .hero{padding-top:27px}.hero h1{font-size:clamp(34px,10vw,48px)}
+ .tools{grid-template-columns:1fr}
+ .playerCard{padding:12px}
+ .rankBanner{height:104px}
+ .modeGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 7px}
+ .modeIcon{width:52px;height:52px}
+ .resultsBar{font-size:10px}
+ #backToTop{right:12px;bottom:12px}
+}
+@media(min-width:900px){.playerCard{padding:18px}.playerHead{grid-template-columns:minmax(0,1fr) minmax(180px,.8fr)}}
+@media(prefers-reduced-motion:reduce){.playerCard:hover,.action:hover,.topControl:hover{transform:none}}
+
 </style>
 </head>
 <body>
+<div id="scrollProgress" aria-hidden="true"></div>
 <header><div class="headerInner">
 <div class="topControls">
  <button class="topControl settingsToggle" id="settingsToggle" type="button" aria-expanded="false" aria-controls="settingsPanel">⚙ SETTINGS</button>
@@ -197,14 +274,18 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f5
 </div></header>
 <main id="rankings">
 <div class="sectionHead"><div class="sectionTitle"><span class="trophy">🏆</span> TOP PLAYERS</div><a href="#rankings">Full leaderboard&nbsp; →</a></div>
-<div class="tools"><input id="search" type="search" placeholder="Search players..." aria-label="Search players"><select id="modeFilter" aria-label="Filter by PvP mode"><option value="">All PvP modes</option></select></div>
-
+<div class="tools">
+ <div class="searchWrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search player or gamertag..." aria-label="Search players"><button id="clearSearch" type="button" aria-label="Clear search" title="Clear search">×</button></div>
+ <select id="modeFilter" aria-label="Filter by PvP mode"><option value="">All PvP modes</option></select>
+</div>
+<div class="resultsBar"><span id="resultsCount" aria-live="polite">Showing all players</span><span id="activeFilterLabel">OVERALL RANKING</span></div>
 <div id="players" class="playerList"></div>
 <div class="legend"><span><b style="color:#f5c94b">HT</b> High Tier</span><span><b style="color:#f0a45c">MT</b> Mid Tier</span><span><b style="color:#c2d0df">LT</b> Low Tier</span><span><b style="color:#b28bdc">ST</b> Starter Tier</span><span>N/A Not tested</span></div>
 
 
 </main>
-<footer>POWERED BY ACROMINT</footer>
+<button id="backToTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
+<footer><strong>ACRO TIERS</strong><br>BUILT FOR THE BEDROCK PvP COMMUNITY · CREATED BY ACROMINT</footer>
 <script>
 const tierPoints={HT1:200,HT2:190,HT3:180,HT4:170,HT5:160,MT1:150,MT2:140,MT3:130,MT4:120,MT5:110,LT1:100,LT2:90,LT3:80,LT4:70,LT5:60,ST1:50,ST2:40,ST3:30,ST4:20,ST5:10};
 const iconShapes={
@@ -331,6 +412,8 @@ function render(){
  document.getElementById("statPlayers").textContent=players.length;
  document.getElementById("statModes").textContent=modes.length;
  document.getElementById("statTests").textContent=rankedAll.reduce((n,p)=>n+p.tested,0);
+ document.getElementById("resultsCount").textContent="Showing "+ranked.length+" of "+rankedAll.length+" players";
+ document.getElementById("activeFilterLabel").textContent=selectedMode?selectedMode.toUpperCase()+" RANKING":"OVERALL RANKING";
  const host=document.getElementById("players");
  if(!ranked.length){host.innerHTML='<div class="empty">No players found.</div>';return;}
  host.innerHTML=ranked.map((p,i)=>{
@@ -344,7 +427,20 @@ function render(){
 
 document.getElementById("search").addEventListener("input",render);
 modeFilter.addEventListener("change",render);
+document.getElementById("clearSearch").addEventListener("click",()=>{document.getElementById("search").value="";modeFilter.value="";render();document.getElementById("search").focus();sfx("click");});
 render();
+
+const progressBar=document.getElementById("scrollProgress");
+const backToTop=document.getElementById("backToTop");
+function updateScrollUI(){
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ progressBar.style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+"%";
+ backToTop.classList.toggle("visible",window.scrollY>420);
+}
+window.addEventListener("scroll",updateScrollUI,{passive:true});
+window.addEventListener("resize",updateScrollUI);
+backToTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:document.documentElement.classList.contains("reduceMotion")?"auto":"smooth"}));
+updateScrollUI();
 
 
 
@@ -390,8 +486,12 @@ document.addEventListener("click",e=>{
   settingsPanel.hidden=true;settingsToggle.setAttribute("aria-expanded","false");
  }
 });
-document.getElementById("reducedMotion").addEventListener("change",e=>{
+const motionSetting=document.getElementById("reducedMotion");
+try{motionSetting.checked=localStorage.getItem("acroReduceMotion")==="true";}catch(e){}
+document.documentElement.classList.toggle("reduceMotion",motionSetting.checked);
+motionSetting.addEventListener("change",e=>{
  document.documentElement.classList.toggle("reduceMotion",e.target.checked);
+ try{localStorage.setItem("acroReduceMotion",String(e.target.checked));}catch(err){}
 });
 </script>
 </body></html>

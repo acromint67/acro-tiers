@@ -57,19 +57,6 @@ footer{text-align:center;padding:25px;color:#77869a;font-size:11px;letter-spacin
 .playerSubtitle{margin-top:2px;color:#91a1b5;font-size:12px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
 .unlistedBox{margin-left:16px;padding:9px 11px;background:#69717d;color:#f5f7fa;border:1px solid #aeb5bf;border-radius:7px;font-size:11px;font-weight:950;letter-spacing:1.5px;box-shadow:0 2px 8px #0004}.playerDescription{margin-top:13px;border:1px solid #2c3a4d;border-radius:10px;background:#121a26;overflow:hidden}.playerDescription summary{padding:10px 12px;color:#cbd6e4;font-size:12px;font-weight:900;cursor:pointer;list-style:none}.playerDescription summary::-webkit-details-marker{display:none}.playerDescription summary:after{content:"+";float:right;color:#f3c956;font-size:16px}.playerDescription[open] summary:after{content:"−"}.descriptionText{padding:0 12px 12px;color:#9eacbe;font-size:13px}
 
-/* Tier test request */
-.requestSection{margin:28px 0 8px;padding:18px;background:#171f2c;border:1px solid #2c3a4d;border-radius:18px}
-.requestSection h2{margin:0 0 6px;font-size:21px}.requestIntro{margin:0 0 15px;color:#aeb9c8;font-size:13px}
-.requestGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.requestField{display:flex;flex-direction:column;gap:6px}.requestField.full{grid-column:1/-1}
-.requestField label{font-size:12px;font-weight:800;color:#cbd6e4}
-.requestField input,.requestField select{width:100%;min-height:45px;padding:11px 12px;background:#101722;border:1px solid #344459;border-radius:10px;color:#edf2f8;font:inherit}
-.requestField input:focus,.requestField select:focus{outline:2px solid #6f91b8;outline-offset:1px}
-.requestPrivacy{margin:13px 0;color:#9eacbe;font-size:11px;line-height:1.5}
-.requestButton{width:100%;border:0;cursor:pointer;margin-top:2px}
-.requestStatus{min-height:20px;margin:9px 0 0;color:#aebbd0;font-size:12px}
-@media(max-width:540px){.requestGrid{grid-template-columns:1fr}.requestField.full{grid-column:auto}}
-
 
 .authStatus{min-height:20px;color:#aebbd0;font-size:12px;margin:10px 0 0}.ownerPanel{margin:24px 0;padding:15px;background:#141d29;border:1px solid #344459;border-radius:14px}.ownerPanel summary{font-weight:900;cursor:pointer;color:#cbd6e4}.ownerPanel button{border:0;cursor:pointer;border-radius:9px;padding:10px 14px;background:#e9bd4c;color:#18202b;font-weight:900}.ownerPanel button:disabled{opacity:.55;cursor:wait}.ownerStatus{min-height:20px;margin:9px 0 0;color:#aebbd0;font-size:12px}.inboxSection[hidden]{display:none!important}.requestItem{padding:13px;margin:10px 0;background:#101722;border:1px solid #344459;border-radius:12px}.requestItem strong{color:#f3c956}.requestItem p{margin:4px 0;color:#cbd6e4;font-size:13px;overflow-wrap:anywhere}.requestItem small{color:#91a1b5}.inboxActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.inboxActions button{padding:8px 11px;border-radius:8px;background:#26364a;color:#edf2f8;font-weight:700}@media(max-width:540px){.authGrid{grid-template-columns:1fr}}
 </style>
@@ -88,36 +75,9 @@ footer{text-align:center;padding:25px;color:#77869a;font-size:11px;letter-spacin
 <div id="players" class="playerList"></div>
 <div class="legend"><span><b style="color:#f5c94b">HT</b> High Tier</span><span><b style="color:#f0a45c">MT</b> Mid Tier</span><span><b style="color:#c2d0df">LT</b> Low Tier</span><span><b style="color:#b28bdc">ST</b> Starter Tier</span><span>N/A Not tested</span></div>
 
-<section class="requestSection" id="tier-test-request" aria-labelledby="requestTitle">
-  <h2 id="requestTitle">REQUEST A TIER TEST</h2>
-  <p class="requestIntro">Submit your Minecraft username and selected PvP mode. Requests are reviewed before anyone is added to the rankings.</p>
-  <form id="tierRequestForm">
-    <div class="requestGrid">
-      <div class="requestField">
-        <label for="requestUsername">Minecraft Bedrock username</label>
-        <input id="requestUsername" name="username" type="text" maxlength="32" autocomplete="off" required placeholder="Your in-game username">
-      </div>
-      <div class="requestField">
-        <label for="requestMode">PvP mode</label>
-        <select id="requestMode" name="mode" required>
-          <option value="">Choose a mode</option>
-          <option>Sword</option><option>Mace</option><option>Crystal</option><option>TNT Cart</option><option>Elytra Spear</option><option>Nether Pot</option><option>Axe</option>
-        </select>
-      </div>
-      <div class="requestField full" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
-        <label for="requestWebsite">Leave this field empty</label>
-        <input id="requestWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
-      </div>
-    </div>
-    <p class="requestPrivacy">Requests are stored privately. Submitting a request does not guarantee a test or a ranking; requests may be rejected or deleted if details are fake or abusive.</p>
-    <button class="action primary requestButton" type="submit">Submit tier-test request</button>
-    <p class="requestStatus" id="requestStatus" role="status" aria-live="polite">Submit your tier-test request below.</p>
-  </form>
-</section>
+
 </main>
 <footer>POWERED BY ACROMINT</footer>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 <script>
 const tierPoints={HT1:200,HT2:190,HT3:180,HT4:170,HT5:160,MT1:150,MT2:140,MT3:130,MT4:120,MT5:110,LT1:100,LT2:90,LT3:80,LT4:70,LT5:60,ST1:50,ST2:40,ST3:30,ST4:20,ST5:10};
 const iconShapes={
@@ -160,12 +120,5 @@ modeFilter.addEventListener("change",render);
 render();
 
 
-const firebaseConfig={apiKey:"AIzaSyDYukGbhdPfsSy9coS3SRZgSEQdlrbwxoU",authDomain:"acro-tiers.firebaseapp.com",projectId:"acro-tiers",storageBucket:"acro-tiers.firebasestorage.app",messagingSenderId:"826465388336",appId:"1:826465388336:web:7e090541e722b40d536af5"};
-firebase.initializeApp(firebaseConfig);
-const db=firebase.firestore();
-const requestStatus=document.getElementById("requestStatus");
-function safeText(v){return String(v==null?"":v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
-const requestCooldownKey="acroTiersLastRequestAt";
-document.getElementById("tierRequestForm").addEventListener("submit",async function(event){event.preventDefault();const username=document.getElementById("requestUsername").value.trim(),mode=document.getElementById("requestMode").value,honeypot=document.getElementById("requestWebsite").value; if(honeypot){requestStatus.textContent="Request could not be submitted.";return;}if(!username||!mode){requestStatus.textContent="Please complete all fields.";return;}if(!/^[A-Za-z0-9_ ]{3,32}$/.test(username)){requestStatus.textContent="Enter a valid Minecraft username (3–32 letters, numbers, spaces or underscores).";return;}if(!modes.some(m=>m.name===mode)){requestStatus.textContent="Choose a valid PvP mode.";return;}const last=Number(localStorage.getItem(requestCooldownKey)||0);if(Date.now()-last<10*60*1000){requestStatus.textContent="Please wait before sending another request from this browser.";return;}const button=this.querySelector('button[type="submit"]');button.disabled=true;requestStatus.textContent="Submitting your request…";try{await db.collection("testRequests").add({uid:null,username,mode,status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()});localStorage.setItem(requestCooldownKey,String(Date.now()));requestStatus.textContent="Request received! The ACRO TIERS team will review the details. Fake or abusive requests may be rejected.";this.reset();}catch(e){requestStatus.textContent="Submission failed: "+e.message;}finally{button.disabled=false;}});
 </script>
 </body></html>

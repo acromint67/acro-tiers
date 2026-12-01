@@ -90,7 +90,7 @@ footer{text-align:center;padding:25px;color:#77869a;font-size:11px;letter-spacin
 
 <section class="requestSection" id="tier-test-request" aria-labelledby="requestTitle">
   <h2 id="requestTitle">REQUEST A TIER TEST</h2>
-  <p class="requestIntro">Submit your Minecraft username, selected PvP mode, and contact email. Requests are reviewed before anyone is added to the rankings.</p>
+  <p class="requestIntro">Submit your Minecraft username and selected PvP mode. Requests are reviewed before anyone is added to the rankings.</p>
   <form id="tierRequestForm">
     <div class="requestGrid">
       <div class="requestField">
@@ -104,16 +104,12 @@ footer{text-align:center;padding:25px;color:#77869a;font-size:11px;letter-spacin
           <option>Sword</option><option>Mace</option><option>Crystal</option><option>TNT Cart</option><option>Elytra Spear</option><option>Nether Pot</option><option>Axe</option>
         </select>
       </div>
-      <div class="requestField full">
-        <label for="requestEmail">Contact email address</label>
-        <input id="requestEmail" name="email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com">
-      </div>
       <div class="requestField full" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
         <label for="requestWebsite">Leave this field empty</label>
         <input id="requestWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
       </div>
     </div>
-    <p class="requestPrivacy">Requests are stored privately. Only the ACRO TIERS owner account can read them. Your email is never shown on the public leaderboard. Submitting a request does not guarantee a test or a ranking; requests may be rejected or deleted if details are fake or abusive.</p>
+    <p class="requestPrivacy">Requests are stored privately. Submitting a request does not guarantee a test or a ranking; requests may be rejected or deleted if details are fake or abusive.</p>
     <button class="action primary requestButton" type="submit">Submit tier-test request</button>
     <p class="requestStatus" id="requestStatus" role="status" aria-live="polite">Submit your tier-test request below.</p>
   </form>
@@ -153,9 +149,9 @@ function render(){
  host.innerHTML=ranked.map((p,i)=>{
   const rank=i+1,designation=p.title||"RANKED PLAYER";
   const modeHTML=modes.map(m=>{const t=p.tiers[m.name]||"N/A",cls=t==="N/A"?"na":t.slice(0,2).toLowerCase();return '<div class="mode"><div class="modeIcon"><img src="'+m.icon+'" alt="'+escapeHTML(m.name)+'"></div><div class="modeName">'+escapeHTML(m.name)+'</div><div class="modeTier '+cls+'">'+escapeHTML(t)+'</div></div>';}).join("");
-  const bannerExtra=rank===1?'<div class="bannerShade" aria-hidden="true"></div><img class="bannerPfp" src="https://unavatar.io/youtube/AcromintStudios" alt="Acromint Studios profile picture" onerror="this.remove()">':rank===2?'<span class="unlistedBox">N/A</span>':'';
+  const bannerExtra=rank===1?'<div class="bannerShade" aria-hidden="true"></div><img class="bannerPfp" src="https://unavatar.io/youtube/AcromintStudios" alt="Acromint Studios profile picture" onerror="this.remove()">':'';
   const description=String(p.description||"").trim()||"N/A";
-  return '<article class="playerCard"><div class="playerHead"><div class="rankBanner"><span class="rankNumber">'+rank+'.</span>'+bannerExtra+'</div><div class="playerInfo"><div class="nameLine"><div class="playerName">'+escapeHTML(p.name)+'</div><div class="playerSubtitle">('+escapeHTML(p.minecraft)+')</div></div><div class="playerTitle"><span class="titleIcon">♛</span><span class="titleText">'+escapeHTML(designation)+'</span></div></div></div><div class="modeGrid">'+modeHTML+'</div><div class="playerMeta"><span class="testedCount">'+p.tested+' / '+modes.length+' modes tested</span><span class="score">'+(selectedMode?(tierPoints[p.tiers[selectedMode]]||0):p.points).toLocaleString()+' '+(selectedMode?'MODE RP':'RP')+'</span></div><details class="playerDescription"><summary>PLAYER DESCRIPTION</summary><div class="descriptionText">'+escapeHTML(description)+'</div></details></article>';
+  return '<article class="playerCard"><div class="playerHead"><div class="rankBanner '+(rank===2?'silver':rank===3?'bronze':'')+'"><span class="rankNumber">'+rank+'.</span>'+bannerExtra+'</div><div class="playerInfo"><div class="nameLine"><div class="playerName">'+escapeHTML(p.name)+'</div><div class="playerSubtitle">('+escapeHTML(p.minecraft)+')</div></div><div class="playerTitle"><span class="titleIcon">♛</span><span class="titleText">'+escapeHTML(designation)+'</span></div></div></div><div class="modeGrid">'+modeHTML+'</div><div class="playerMeta"><span class="testedCount">'+p.tested+' / '+modes.length+' modes tested</span><span class="score">'+(selectedMode?(tierPoints[p.tiers[selectedMode]]||0):p.points).toLocaleString()+' '+(selectedMode?'MODE RP':'RP')+'</span></div><details class="playerDescription"><summary>PLAYER DESCRIPTION</summary><div class="descriptionText">'+escapeHTML(description)+'</div></details></article>';
  }).join("");
 }
 
@@ -170,6 +166,6 @@ const db=firebase.firestore();
 const requestStatus=document.getElementById("requestStatus");
 function safeText(v){return String(v==null?"":v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 const requestCooldownKey="acroTiersLastRequestAt";
-document.getElementById("tierRequestForm").addEventListener("submit",async function(event){event.preventDefault();const username=document.getElementById("requestUsername").value.trim(),mode=document.getElementById("requestMode").value,email=document.getElementById("requestEmail").value.trim(),honeypot=document.getElementById("requestWebsite").value; if(honeypot){requestStatus.textContent="Request could not be submitted.";return;}if(!username||!mode||!email){requestStatus.textContent="Please complete all fields.";return;}if(!/^[A-Za-z0-9_ ]{3,32}$/.test(username)){requestStatus.textContent="Enter a valid Minecraft username (3–32 letters, numbers, spaces or underscores).";return;}if(!modes.some(m=>m.name===mode)){requestStatus.textContent="Choose a valid PvP mode.";return;}const last=Number(localStorage.getItem(requestCooldownKey)||0);if(Date.now()-last<10*60*1000){requestStatus.textContent="Please wait before sending another request from this browser.";return;}const button=this.querySelector('button[type="submit"]');button.disabled=true;requestStatus.textContent="Submitting your request…";try{await db.collection("testRequests").add({uid:null,username,mode,email,status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()});localStorage.setItem(requestCooldownKey,String(Date.now()));requestStatus.textContent="Request received! The ACRO TIERS team will review the details. Fake or abusive requests may be rejected.";this.reset();}catch(e){requestStatus.textContent="Submission failed: "+e.message;}finally{button.disabled=false;}});
+document.getElementById("tierRequestForm").addEventListener("submit",async function(event){event.preventDefault();const username=document.getElementById("requestUsername").value.trim(),mode=document.getElementById("requestMode").value,honeypot=document.getElementById("requestWebsite").value; if(honeypot){requestStatus.textContent="Request could not be submitted.";return;}if(!username||!mode){requestStatus.textContent="Please complete all fields.";return;}if(!/^[A-Za-z0-9_ ]{3,32}$/.test(username)){requestStatus.textContent="Enter a valid Minecraft username (3–32 letters, numbers, spaces or underscores).";return;}if(!modes.some(m=>m.name===mode)){requestStatus.textContent="Choose a valid PvP mode.";return;}const last=Number(localStorage.getItem(requestCooldownKey)||0);if(Date.now()-last<10*60*1000){requestStatus.textContent="Please wait before sending another request from this browser.";return;}const button=this.querySelector('button[type="submit"]');button.disabled=true;requestStatus.textContent="Submitting your request…";try{await db.collection("testRequests").add({uid:null,username,mode,status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()});localStorage.setItem(requestCooldownKey,String(Date.now()));requestStatus.textContent="Request received! The ACRO TIERS team will review the details. Fake or abusive requests may be rejected.";this.reset();}catch(e){requestStatus.textContent="Submission failed: "+e.message;}finally{button.disabled=false;}});
 </script>
 </body></html>

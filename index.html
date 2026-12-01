@@ -134,6 +134,18 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f5
 .settingOption{display:flex;align-items:center;gap:9px;color:#e3ebf5;font-size:13px;font-weight:700;cursor:pointer}
 .settingOption input{accent-color:#f5c94b;width:16px;height:16px}
 .settingsPanel p{margin:10px 0 0;color:#91a1b5;font-size:11px}
+
+.siteInfo{margin-top:13px;padding-top:11px;border-top:1px solid #34465c}
+.siteInfo summary{cursor:pointer;color:#f5d77c;font-size:11px;font-weight:950;letter-spacing:.55px;list-style:none}
+.siteInfo summary::-webkit-details-marker{display:none}
+.siteInfo summary:after{content:"＋";float:right;color:#cbd6e4}
+.siteInfo[open] summary:after{content:"－"}
+.siteInfoBody{padding-top:8px;color:#c2cedd;font-size:11px;line-height:1.5}
+.siteInfoBody h3{margin:9px 0 5px;color:#f5c94b;font-size:12px;letter-spacing:.35px}
+.siteInfoBody p{margin:5px 0;color:#b6c4d5;font-size:11px}
+.siteInfoBody strong{color:#edf3fa}
+.siteInfoBody .siteDisclaimer{margin-top:9px;padding:8px;background:#101a27;border-left:2px solid #71849b;border-radius:4px;color:#91a1b5}
+
 @media(max-width:540px){.topControls{margin-bottom:13px}.topControl{min-height:37px;padding:0 11px;font-size:11px}}
 </style>
 </head>
@@ -147,9 +159,23 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f5
  <div class="settingsHeading">SITE SETTINGS</div>
  <label class="settingOption"><input type="checkbox" id="reducedMotion"> Reduce animations</label>
  <p>Changes apply only to this browser session.</p>
+ <details class="siteInfo">
+  <summary>ⓘ WEBSITE INFO & CREDITS</summary>
+  <div class="siteInfoBody">
+   <h3>About ACRO TIERS</h3>
+   <p>ACRO TIERS is a community PvP ranking website that organizes player tiers across different combat modes. Each player has individual mode rankings, and the overall leaderboard uses Ranking Points (RP) to calculate placement.</p>
+   <p><strong>Supported gameplay:</strong> These rankings are for <strong>Minecraft Bedrock Edition using the Blurry Java PvP mod</strong>. They are not rankings for Minecraft Java Edition.</p>
+   <p><strong>How to read it:</strong> HT = High Tier, MT = Mid Tier, LT = Low Tier, ST = Starter Tier, and N/A = not tested in that mode. Rankings can change as players are tested and results are updated.</p>
+   <p><strong>Comparison:</strong> The live comparison is a fun tier-based simulation using listed ranks and profile playstyles. It is not a real Minecraft match or an official test result.</p>
+   <p class="siteDisclaimer">ACRO TIERS is a community project and is not affiliated with or endorsed by Mojang or Microsoft.</p>
+   <h3>Credits</h3>
+   <p><strong>Acromint</strong> — Creator, owner and ranking project lead.</p>
+   <p><strong>ChatGPT (OpenAI)</strong> — AI assistant that helped with website coding, features and written content.</p>
+  </div>
+ </details>
 </div>
-<div class="logo">ACRO TIERS</div><p class="tagline">MINECRAFT BEDROCK • BLURRY JAVA PVP</p>
-<section class="hero"><div class="eyebrow">THE BEDROCK COMPETITIVE RANKING</div><h1>Prove your skill.<br>Earn your place.</h1><p>Players are ranked across every PvP mode, with individual tiers and one overall leaderboard.</p><div class="actions"><a class="action primary" href="#rankings">View rankings&nbsp; →</a><a class="action secondary socialAction" href="https://discord.gg/nAhzHMUph" target="_blank" rel="noopener noreferrer"><svg class="socialIcon discordIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.3a18 18 0 0 0-4.4-1.4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.4C1.5 9.4.8 13.4 1.2 17.4a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.2 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.6-.8-8.5-3.1-12.1ZM8.8 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg><span>Get tier tested</span></a><a class="action secondary youtubeAction socialAction" href="https://www.youtube.com/@AcromintStudios" target="_blank" rel="noopener noreferrer"><svg class="socialIcon youtubeIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12s0-3.9-.5-5.8ZM9.6 15.7V8.3l6.3 3.7-6.3 3.7Z"/></svg><span>View official YouTube channel</span></a></div>
+<div class="logo">ACRO TIERS</div><p class="tagline">MINECRAFT BEDROCK • BLURRY JAVA PVP MOD</p>
+<section class="hero"><div class="eyebrow">BEDROCK + BLURRY JAVA MOD RANKINGS</div><h1>Prove your skill.<br>Earn your place.</h1><p>Players are ranked across every PvP mode, with individual tiers and one overall leaderboard.</p><div class="actions"><a class="action primary" href="#rankings">View rankings&nbsp; →</a><a class="action secondary socialAction" href="https://discord.gg/nAhzHMUph" target="_blank" rel="noopener noreferrer"><svg class="socialIcon discordIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.3a18 18 0 0 0-4.4-1.4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.4C1.5 9.4.8 13.4 1.2 17.4a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.2 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.6-.8-8.5-3.1-12.1ZM8.8 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg><span>Get tier tested</span></a><a class="action secondary youtubeAction socialAction" href="https://www.youtube.com/@AcromintStudios" target="_blank" rel="noopener noreferrer"><svg class="socialIcon youtubeIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12s0-3.9-.5-5.8ZM9.6 15.7V8.3l6.3 3.7-6.3 3.7Z"/></svg><span>View official YouTube channel</span></a></div>
 <details class="pvpCompare">
 <summary>PvP PLAYER COMPARISON</summary>
 <div class="compareBody">

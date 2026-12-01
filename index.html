@@ -45,6 +45,24 @@ main{padding:22px 14px 45px}.sectionHead{display:flex;justify-content:space-betw
 .legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;color:#9eacbe;font-size:12px}
 .legend span{background:#1a2432;border:1px solid #2c3a4d;padding:6px 9px;border-radius:20px}
 footer{text-align:center;padding:25px;color:#77869a;font-size:11px;letter-spacing:1.5px}
+.pvpCompare{margin:14px 0 0;max-width:620px;background:#172231;border:1px solid #344459;border-radius:13px;overflow:hidden}
+.pvpCompare summary{padding:13px 15px;cursor:pointer;list-style:none;font-weight:900;color:#f2c956}
+.pvpCompare summary::-webkit-details-marker{display:none}
+.pvpCompare summary:after{content:"＋";float:right;color:#cbd6e4}
+.pvpCompare[open] summary:after{content:"－"}
+.compareBody{padding:0 14px 14px;border-top:1px solid #2c3a4d}
+.compareGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.compareGrid label{display:block;color:#aebbd0;font-size:11px;font-weight:800;margin-bottom:5px}
+.compareGrid select{width:100%;min-width:0;padding:12px;background:#101722;border:1px solid #344459;border-radius:9px;color:#edf2f8;font-size:14px}
+.compareMode{margin-top:10px}
+.compareMode label{display:block;color:#aebbd0;font-size:11px;font-weight:800;margin-bottom:5px}
+.compareMode select{width:100%;padding:12px;background:#101722;border:1px solid #344459;border-radius:9px;color:#edf2f8;font-size:14px}
+.compareRun{margin-top:12px;padding:11px 16px;border:0;border-radius:9px;background:#f0c34f;color:#18202b;font-weight:950;font-size:14px;cursor:pointer}
+.compareResult{margin-top:12px;padding:13px;background:#101722;border:1px solid #344459;border-radius:10px;color:#dce5f0;font-size:14px;min-height:48px}
+.compareWinner{color:#f5c94b;font-weight:950;font-size:17px}
+.compareNote{display:block;color:#91a1b5;font-size:11px;margin-top:5px}
+@media(max-width:420px){.compareGrid{grid-template-columns:1fr}}
+
 @media(max-width:540px){header{padding:18px 15px}.logo{font-size:26px}.hero{padding-top:22px}.hero p{font-size:14px}.action{min-height:50px;padding:0 17px}.playerCard{padding:10px;border-radius:16px}.playerHead{grid-template-columns:minmax(0,1fr) minmax(105px,.78fr);gap:8px}.rankBanner{height:96px}.skin{height:105px;width:105px;right:10%;bottom:-8px}.bannerPfp{left:68px;width:52px;height:52px}.rankNumber{padding-left:12px}.playerTitle{font-size:12px;gap:5px}.profilePfp{width:36px;height:36px;flex-basis:36px}.titleIcon{font-size:21px}.modeGrid{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:10px}.modeIcon{width:49px;height:49px}.modeTier{font-size:15px;min-width:49px}}
 
 /* Demo profile is only a compact top-right avatar menu. */
@@ -64,6 +82,19 @@ footer{text-align:center;padding:25px;color:#77869a;font-size:11px;letter-spacin
 <body>
 <header><div class="headerInner"><div class="logo">ACRO TIERS</div><p class="tagline">MINECRAFT BEDROCK • BLURRY JAVA PVP</p>
 <section class="hero"><div class="eyebrow">THE BEDROCK COMPETITIVE RANKING</div><h1>Prove your skill.<br>Earn your place.</h1><p>Players are ranked across every PvP mode, with individual tiers and one overall leaderboard.</p><div class="actions"><a class="action primary" href="#rankings">View rankings&nbsp; →</a><a class="action secondary socialAction" href="https://discord.gg/nAhzHMUph" target="_blank" rel="noopener noreferrer"><svg class="socialIcon discordIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.3a18 18 0 0 0-4.4-1.4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.4C1.5 9.4.8 13.4 1.2 17.4a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.2 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.6-.8-8.5-3.1-12.1ZM8.8 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg><span>Get tier tested</span></a><a class="action secondary youtubeAction socialAction" href="https://www.youtube.com/@AcromintStudios" target="_blank" rel="noopener noreferrer"><svg class="socialIcon youtubeIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12s0-3.9-.5-5.8ZM9.6 15.7V8.3l6.3 3.7-6.3 3.7Z"/></svg><span>View official YouTube channel</span></a></div>
+<details class="pvpCompare">
+<summary>PvP PLAYER COMPARISON</summary>
+<div class="compareBody">
+<p style="margin:12px 0 0;color:#aebbd0;font-size:13px">Choose two leaderboard players and a PvP mode to compare their listed tiers.</p>
+<div class="compareGrid">
+<div><label for="comparePlayerA">PLAYER 1</label><select id="comparePlayerA"></select></div>
+<div><label for="comparePlayerB">PLAYER 2</label><select id="comparePlayerB"></select></div>
+</div>
+<div class="compareMode"><label for="compareMode">PVP MODE</label><select id="compareMode"></select></div>
+<button class="compareRun" id="runCompare" type="button">RUN COMPARISON</button>
+<div class="compareResult" id="compareResult" aria-live="polite">Select two players and a mode, then run the comparison.</div>
+</div>
+</details>
 <div class="stats"><div class="stat"><strong id="statPlayers">0</strong><span>Ranked players</span></div><div class="stat"><strong id="statModes">7</strong><span>PvP modes</span></div><div class="stat"><strong id="statTests">0</strong><span>Tests recorded</span></div></div>
 
 
@@ -103,6 +134,34 @@ const players=[
 {name:"Dravik",minecraft:"DravikMC",title:"ROOKIE",description:"Playstyle — An adaptable player who enjoys learning new techniques and building consistency in every matchup.",tiers:{Sword:"LT5",Mace:"ST5",Crystal:"ST5","TNT Cart":"ST5","Spear Mace":"LT4","Nether Pot":"ST4",Axe:"ST5"}}
 ];
 function escapeHTML(v){return String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
+const comparePlayerA=document.getElementById("comparePlayerA");
+const comparePlayerB=document.getElementById("comparePlayerB");
+const compareMode=document.getElementById("compareMode");
+const compareResult=document.getElementById("compareResult");
+players.forEach((p,i)=>{
+ const a=document.createElement("option");a.value=p.name;a.textContent=p.name;comparePlayerA.appendChild(a);
+ const b=document.createElement("option");b.value=p.name;b.textContent=p.name;comparePlayerB.appendChild(b);
+});
+comparePlayerB.selectedIndex=players.length>1?1:0;
+modes.forEach(m=>{const o=document.createElement("option");o.value=m.name;o.textContent=m.name;compareMode.appendChild(o);});
+document.getElementById("runCompare").addEventListener("click",()=>{
+ const a=players.find(p=>p.name===comparePlayerA.value);
+ const b=players.find(p=>p.name===comparePlayerB.value);
+ const mode=compareMode.value;
+ if(!a||!b){compareResult.textContent="Choose two players first.";return;}
+ if(a.name===b.name){compareResult.textContent="Choose two different players to compare.";return;}
+ const ta=a.tiers[mode]||"N/A",tb=b.tiers[mode]||"N/A";
+ const pa=tierPoints[ta]||0,pb=tierPoints[tb]||0;
+ if(!pa||!pb){
+  compareResult.innerHTML='<strong>Cannot determine a winner</strong><span class="compareNote">'+escapeHTML(a.name)+' ('+escapeHTML(ta)+') vs '+escapeHTML(b.name)+' ('+escapeHTML(tb)+'). One or both players have no tested tier in '+escapeHTML(mode)+'.</span>';
+ }else if(pa===pb){
+  compareResult.innerHTML='<strong>It’s a tie!</strong><span class="compareNote">'+escapeHTML(a.name)+' and '+escapeHTML(b.name)+' are both '+escapeHTML(ta)+' in '+escapeHTML(mode)+'.</span>';
+ }else{
+  const winner=pa>pb?a:b,loser=pa>pb?b:a;
+  compareResult.innerHTML='<div class="compareWinner">'+escapeHTML(winner.name)+' wins on tier ranking!</div><span class="compareNote">'+escapeHTML(winner.name)+' ('+escapeHTML(winner.tiers[mode])+') vs '+escapeHTML(loser.name)+' ('+escapeHTML(loser.tiers[mode])+') in '+escapeHTML(mode)+'.</span>';
+ }
+});
+
 function render(){
  const q=document.getElementById("search").value.trim().toLowerCase();
  const selectedMode=modeFilter.value;

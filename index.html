@@ -427,21 +427,21 @@ body.horrorMode header,body.horrorMode .playerCard,body.horrorMode .hubPanel,bod
 @media(prefers-reduced-motion:reduce){#horrorOverlay .lurker,#horrorOverlay .crawlShadow,body.horrorMode,body.horrorMode::before,body.horrorMode::after,body.horrorMode header,body.horrorMode .playerCard{animation:none!important}}
 
 
-/* Tiny holographic watcher Easter-egg button */
-#horrorToggle{width:42px;height:30px;border:1px solid #24444a;border-radius:50% 50% 48% 48%;margin:8px 0 0 8px;padding:0;background:radial-gradient(ellipse at 50% 45%,#17383a 0%,#071316 52%,#020506 100%);box-shadow:inset 0 0 7px #8efcff22,0 0 8px #00d9e755;opacity:.36;overflow:hidden;position:relative}
-#horrorToggle::before{content:"";position:absolute;inset:2px 1px;border-radius:50%;border-top:1px solid #9effff55;border-bottom:1px solid #00eaff33;transform:scaleY(.75);pointer-events:none}
-#horrorToggle .holoEye{position:absolute;inset:4px 5px;display:block;border-radius:50% 50% 48% 48%;background:radial-gradient(ellipse,#e5ffff 0 7%,#8ce6e7 8% 12%,#256f78 13% 23%,#071b20 24% 55%,#000 70%);box-shadow:0 0 5px #8effff99,0 0 12px #00d9e866;clip-path:polygon(0 50%,14% 18%,50% 0,86% 18%,100% 50%,86% 82%,50% 100%,14% 82%);animation:holoEyeHover 4.8s ease-in-out infinite}
-#horrorToggle .holoEyeIris{position:absolute;width:13px;height:13px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:repeating-conic-gradient(from 5deg,#b8ffff 0 4deg,#167e89 5deg 9deg,#071c25 10deg 13deg);box-shadow:0 0 6px #64faff,0 0 13px #00cddd}
-#horrorToggle .holoEyePupil{position:absolute;left:50%;top:50%;width:5px;height:10px;transform:translate(-50%,-50%);border-radius:50%;background:#000;box-shadow:0 0 3px #000}
-#horrorToggle .holoEyeGlint{position:absolute;left:25%;top:20%;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 5px #fff}
-#horrorToggle .holoEyeVein{position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 35%,#ff315522 36% 37%,transparent 38% 60%,#8effff22 61% 62%,transparent 63%);filter:blur(.4px)}
-#horrorToggle:hover,#horrorToggle:focus-visible{opacity:1;transform:scale(1.25);border-color:#75faff;box-shadow:0 0 7px #5dfaff,0 0 18px #00d9e7aa, inset 0 0 9px #aaffff55;outline:none}
-body.horrorMode #horrorToggle{opacity:1;border-color:#ff294e;background:radial-gradient(ellipse,#300711,#080207);box-shadow:0 0 9px #ff214e,0 0 20px #8b001e}
-body.horrorMode #horrorToggle .holoEye{filter:hue-rotate(115deg) saturate(1.6);animation:holoEyeStare 1.7s steps(2,end) infinite}
-body.horrorMode #horrorToggle .holoEyePupil{height:12px;width:3px;background:#030002;box-shadow:0 0 7px #ff153b}
-@keyframes holoEyeHover{0%,100%{transform:scale(.96)}50%{transform:scale(1.05)}}
-@keyframes holoEyeStare{0%,80%,100%{transform:scale(1)}83%{transform:scale(1.2) translateX(2px)}86%{transform:scale(.9) translateX(-2px)}}
-@media(prefers-reduced-motion:reduce){#horrorToggle .holoEye{animation:none!important}}
+/* Natural human-eye easter-egg button */
+#horrorToggle{width:48px;height:34px;border:1px solid #53605c;border-radius:50%;margin:8px 0 0 8px;padding:0;background:radial-gradient(ellipse at 50% 50%,#222a28 0 56%,#080b0a 75%);box-shadow:0 2px 8px #0009;opacity:.42;overflow:hidden;position:relative}
+#horrorToggle .holoEye{position:absolute;inset:4px 3px;display:block;border-radius:50% / 58%;background:radial-gradient(ellipse at 50% 48%,#fffdf0 0 36%,#d4d1c4 62%,#777b72 82%,#252a27 100%);box-shadow:inset 0 1px 3px #fff9,inset 0 -3px 5px #0008;clip-path:ellipse(50% 48% at 50% 50%)}
+#horrorToggle .holoEye:before,#horrorToggle .holoEye:after{content:"";position:absolute;left:-5%;width:110%;height:15px;border-radius:50%;pointer-events:none}
+#horrorToggle .holoEye:before{top:-9px;border-bottom:3px solid #777d75;box-shadow:0 3px 3px #0007}
+#horrorToggle .holoEye:after{bottom:-10px;border-top:2px solid #a5a397}
+#horrorToggle .holoEyeIris{position:absolute;width:17px;height:17px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#090b0a 0 19%,#34271e 20% 25%,#80634b 27% 36%,#b08b62 40% 47%,#4d665b 50% 66%,#172d27 72% 100%);box-shadow:0 0 0 1px #293a31,inset 0 0 3px #000}
+#horrorToggle .holoEyePupil{position:absolute;left:50%;top:50%;width:6px;height:11px;transform:translate(-50%,-50%);border-radius:50%;background:#050605;box-shadow:0 0 2px #000}
+#horrorToggle .holoEyeGlint{position:absolute;left:25%;top:19%;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 2px 1px #fff9}
+#horrorToggle .holoEyeVein{position:absolute;inset:0;border-radius:50%;background:linear-gradient(105deg,transparent 17%,#a85d5d33 18% 19%,transparent 20% 78%,#a85d5d22 79% 80%,transparent 81%);pointer-events:none}
+#horrorToggle:hover,#horrorToggle:focus-visible{opacity:1;transform:scale(1.18);border-color:#aeb8ad;box-shadow:0 0 9px #d5ddd477;outline:none}
+body.horrorMode #horrorToggle{opacity:1;border-color:#8d3038;background:#16080a;box-shadow:0 0 10px #a3132b88}
+body.horrorMode #horrorToggle .holoEye{filter:sepia(.25) saturate(.85)}
+body.horrorMode #horrorToggle .holoEyePupil{height:13px;width:7px;box-shadow:0 0 4px #8e1423}
+@media(prefers-reduced-motion:reduce){#horrorToggle{transition:none}}
 
 </style>
 </head>
@@ -846,49 +846,30 @@ async function startHorrorSound(){
   horrorAudio=horrorAudio||new Ctx();
   if(horrorAudio.state!=="running")await horrorAudio.resume();
   if(!soundEnabled||horrorOscillators.length)return;
-
-  // Louder, clearer output chain for mobile speakers.
   const master=horrorAudio.createGain(),compressor=horrorAudio.createDynamicsCompressor();
-  master.gain.value=.9;
-  compressor.threshold.value=-20;compressor.knee.value=18;compressor.ratio.value=5;compressor.attack.value=.004;compressor.release.value=.18;
+  master.gain.value=.72;
+  compressor.threshold.value=-16;compressor.knee.value=12;compressor.ratio.value=8;compressor.attack.value=.003;compressor.release.value=.2;
   master.connect(compressor);compressor.connect(horrorAudio.destination);
-
-  [48,50.4,72,96].forEach((freq,i)=>{
+  // Audible mid-range drone rather than sub-bass rumble.
+  [92,138,184].forEach((freq,i)=>{
    const osc=horrorAudio.createOscillator(),gain=horrorAudio.createGain(),filter=horrorAudio.createBiquadFilter();
-   osc.type=i===3?"sawtooth":"triangle";osc.frequency.value=freq;
-   filter.type="lowpass";filter.frequency.value=260+i*55;gain.gain.value=i===3?.035:.045;
+   osc.type=i===2?"sawtooth":"triangle";osc.frequency.value=freq;
+   filter.type="lowpass";filter.frequency.value=520+i*180;gain.gain.value=.055;
    osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start();
    horrorOscillators.push({osc,gain});
   });
-  const lfo=horrorAudio.createOscillator(),lfoGain=horrorAudio.createGain();
-  lfo.frequency.value=.12;lfoGain.gain.value=9;lfo.connect(lfoGain);lfoGain.connect(horrorOscillators[0].osc.frequency);lfo.start();
-  horrorOscillators.push({osc:lfo,gain:lfoGain});
-
-  // Short synthetic creature-like shriek: intentionally fictional, not a human-injury recording.
-  const t=horrorAudio.currentTime+.35;
-  const voice=horrorAudio.createOscillator(),vg=horrorAudio.createGain(),formant=horrorAudio.createBiquadFilter();
-  const wobble=horrorAudio.createOscillator(),wg=horrorAudio.createGain();
-  voice.type="sawtooth";
-  voice.frequency.setValueAtTime(220,t);
-  voice.frequency.exponentialRampToValueAtTime(720,t+.22);
-  voice.frequency.exponentialRampToValueAtTime(520,t+.58);
-  voice.frequency.exponentialRampToValueAtTime(260,t+1.05);
-  wobble.frequency.value=5.5;wg.gain.value=34;wobble.connect(wg);wg.connect(voice.frequency);wobble.start(t);wobble.stop(t+1.1);
-  formant.type="bandpass";formant.frequency.setValueAtTime(900,t);formant.frequency.linearRampToValueAtTime(1550,t+.24);formant.frequency.linearRampToValueAtTime(950,t+.9);formant.Q.value=1.1;
-  vg.gain.setValueAtTime(.0001,t);vg.gain.exponentialRampToValueAtTime(.32,t+.08);vg.gain.setValueAtTime(.24,t+.48);vg.gain.exponentialRampToValueAtTime(.0001,t+1.08);
-  voice.connect(formant);formant.connect(vg);vg.connect(master);voice.start(t);voice.stop(t+1.1);
-
-  // Cartoon tomato splat: brief broadband pop and low thump.
-  const n=Math.floor(horrorAudio.sampleRate*.24),buf=horrorAudio.createBuffer(1,n,horrorAudio.sampleRate),data=buf.getChannelData(0);
-  for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/n,1.1);
-  const noise=horrorAudio.createBufferSource(),nf=horrorAudio.createBiquadFilter(),ng=horrorAudio.createGain();
-  noise.buffer=buf;nf.type="lowpass";nf.frequency.value=1100;
-  ng.gain.setValueAtTime(.0001,t+1.13);ng.gain.exponentialRampToValueAtTime(.22,t+1.16);ng.gain.exponentialRampToValueAtTime(.0001,t+1.42);
-  noise.connect(nf);nf.connect(ng);ng.connect(master);noise.start(t+1.13);
+  // Distinct rising/falling eerie wail, scheduled immediately after audio unlock.
+  const t=horrorAudio.currentTime+.08;
+  const wail=horrorAudio.createOscillator(),wg=horrorAudio.createGain(),wf=horrorAudio.createBiquadFilter();
+  wail.type="sawtooth";wail.frequency.setValueAtTime(330,t);wail.frequency.exponentialRampToValueAtTime(880,t+.38);wail.frequency.exponentialRampToValueAtTime(440,t+1.05);
+  wf.type="bandpass";wf.frequency.value=1250;wf.Q.value=.8;
+  wg.gain.setValueAtTime(.0001,t);wg.gain.exponentialRampToValueAtTime(.2,t+.12);wg.gain.setValueAtTime(.16,t+.65);wg.gain.exponentialRampToValueAtTime(.0001,t+1.18);
+  wail.connect(wf);wf.connect(wg);wg.connect(master);wail.start(t);wail.stop(t+1.2);
+  // Short, clearly audible cartoon splat pop.
   const thump=horrorAudio.createOscillator(),tg=horrorAudio.createGain();
-  thump.type="sine";thump.frequency.setValueAtTime(130,t+1.13);thump.frequency.exponentialRampToValueAtTime(52,t+1.4);
-  tg.gain.setValueAtTime(.0001,t+1.13);tg.gain.exponentialRampToValueAtTime(.24,t+1.16);tg.gain.exponentialRampToValueAtTime(.0001,t+1.43);
-  thump.connect(tg);tg.connect(master);thump.start(t+1.13);thump.stop(t+1.45);
+  thump.type="sine";thump.frequency.setValueAtTime(155,t+1.22);thump.frequency.exponentialRampToValueAtTime(58,t+1.52);
+  tg.gain.setValueAtTime(.0001,t+1.22);tg.gain.exponentialRampToValueAtTime(.28,t+1.26);tg.gain.exponentialRampToValueAtTime(.0001,t+1.56);
+  thump.connect(tg);tg.connect(master);thump.start(t+1.22);thump.stop(t+1.58);
  }catch(e){console.warn("Horror audio unavailable:",e);}
 }
 function stopHorrorSound(){

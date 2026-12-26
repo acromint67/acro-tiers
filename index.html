@@ -534,7 +534,7 @@ document.getElementById("players").addEventListener("toggle",e=>{
  if(!e.target.matches(".playerDescription"))return;
  const frame=e.target.querySelector("iframe[data-song-id]");
  if(!frame)return;
- if(e.target.open){const id=frame.dataset.songId;frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1&playsinline=1&rel=0";}
+ if(e.target.open){const id=frame.dataset.songId;frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1&playsinline=1&rel=0&start=68&end=94";}
  else if(frame.src){frame.src="";}
 },true);
 

@@ -596,6 +596,8 @@ const players=[
 {name:"Sochivikin",minecraft:"Sochivikin",title:"MACE DEMON",songVideoId:"0B9gzAYCK50",songTitle:"PLAYING WITH FIRE — AZALI",description:"Independently tested PvP profile — Listed tier placements are based on gameplay testing. Current strengths and playstyle can be added as more details are provided.",tiers:{Sword:"LT1",Mace:"HT5",Crystal:"LT4","TNT Cart":"LT3","Spear Mace":"LT2","Nether Pot":"LT3",Axe:"LT3"}}
 ];
 function escapeHTML(v){return String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
+// Render the leaderboard immediately after its data is defined, before optional community UI setup.
+render();
 const comparePlayerA=document.getElementById("comparePlayerA");
 const comparePlayerB=document.getElementById("comparePlayerB");
 const compareMode=document.getElementById("compareMode");
@@ -747,8 +749,7 @@ function render(){
  }).join("");
 }
 
-// Paint the roster before optional UI listeners are attached.
-render();
+// Leaderboard already rendered immediately after player data initialization.
 document.getElementById("players").addEventListener("toggle",e=>{
  if(!e.target.matches(".playerDescription"))return;
  const frame=e.target.querySelector("iframe[data-song-id]");

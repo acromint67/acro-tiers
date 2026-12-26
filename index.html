@@ -458,6 +458,19 @@ body.goodnessMode .descriptionText,body.goodnessMode .siteInfoBody,body.goodness
 body.goodnessMode footer{background:#eaf0f8!important;border-color:#d4deeb!important}
 body.goodnessMode #goodnessToggle{opacity:1}
 
+/* Expandable community announcements and achievements */
+.hubCollapsible{padding:0;overflow:hidden}
+.hubCollapseSummary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;cursor:pointer;list-style:none;user-select:none}
+.hubCollapseSummary::-webkit-details-marker{display:none}
+.hubCollapseSummary::marker{content:""}
+.hubCollapseSummary .hubHeading{margin:0;min-width:0}
+.hubChevron{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border:1px solid #6b819c;border-radius:12px;background:#263b54;color:#ffe18a;font-size:38px;line-height:1;font-weight:1000;transition:transform .2s ease,background .2s ease;box-shadow:0 4px 12px #0004}
+.hubCollapsible[open] .hubChevron{transform:rotate(180deg);background:#354d69}
+.hubCollapsibleBody{padding:0 18px 18px}
+.hubCollapsible:not([open]) .hubCollapsibleBody{display:none}
+@media(max-width:560px){.hubCollapseSummary{padding:14px}.hubCollapsibleBody{padding:0 14px 14px}.hubChevron{flex-basis:48px;width:48px;height:48px;font-size:38px}}
+
+
 </style>
 </head>
 <body>
@@ -528,13 +541,13 @@ body.goodnessMode #goodnessToggle{opacity:1}
  <section class="hubPanel" id="communityProfiles"><div class="hubHeading"><span>👥</span><div><h3>PLAYER PROFILES</h3><p>Explore ranked players and their strongest modes.</p></div></div><div class="hubProfileGrid" id="hubProfileGrid"></div></section>
  <section class="hubPanel" id="opponentFinder"><div class="hubHeading"><span>⚔️</span><div><h3>FIND OPPONENTS</h3><p>Find players with a similar listed tier to practice against.</p></div></div><div class="hubControls"><label>PvP MODE<select id="opponentMode"></select></label><label>YOUR TIER<select id="opponentTier"></select></label></div><button class="hubButton" id="findOpponents" type="button">FIND MATCHUPS</button><div id="opponentResults" class="hubResults">Choose a mode and tier to find potential practice matchups.</div><small class="hubDisclaimer">Match suggestions use listed tiers only. Contact players through your own community channels to arrange a match.</small></section>
  <details class="hubPanel hubCollapsible" id="communityNews"><summary class="hubCollapseSummary"><div class="hubHeading"><span>📢</span><div><h3>COMMUNITY ANNOUNCEMENTS</h3><p>Updates from the ACRO TIERS community.</p></div></div><span class="hubChevron" aria-hidden="true">⌄</span></summary><div class="hubCollapsibleBody"><div class="hubNewsGrid">
-  <article class="hubNews"><span class="hubTag">WEBSITE</span><h4>ACRO TIERS Community Hub</h4><p>The community hub is here! Explore player profiles, find practice matchups, create local tournament brackets and discover achievements.</p><small>26 DECEMBER 2026</small></article>
+  <article class="hubNews"><span class="hubTag">WEBSITE</span><h4>ACRO TIERS Community Hub</h4><p>The community hub is here! Explore player profiles, find practice matchups, discover achievements.</p><small>26 DECEMBER 2026</small></article>
   <article class="hubNews"><span class="hubTag">RANKINGS</span><h4>Keep rankings accurate</h4><p>Player tiers should reflect actual testing. Assigned or untested placements should be clearly identified in the relevant profile.</p><small>COMMUNITY REMINDER</small></article>
   <article class="hubNews"><span class="hubTag">DISCORD</span><h4>Join the ACRO TIERS Discord</h4><p>Connect with the community and discuss rankings and PvP.</p><a href="https://discord.gg/nAhzHMUph" target="_blank" rel="noopener">JOIN DISCORD ↗</a></article>
  </div></div></details>
- <section class="hubPanel" id="communityTournament"><div class="hubHeading"><span>🏆</span><div><h3>TOURNAMENT BRACKET BUILDER</h3><p>Generate a four-player single-elimination bracket from the current ranked roster.</p></div></div><label class="hubFullLabel">TOURNAMENT MODE<select id="tournamentMode"></select></label><button class="hubButton" id="buildTournament" type="button">GENERATE BRACKET</button><div id="tournamentBracket" class="hubResults">Your bracket will appear here. This is a planning tool, not a live tournament or official match tracker.</div></section>
+
  <details class="hubPanel hubCollapsible" id="achievements"><summary class="hubCollapseSummary"><div class="hubHeading"><span>🎖️</span><div><h3>PLAYER ACHIEVEMENTS</h3><p>Milestones calculated from the current published tier data.</p></div></div><span class="hubChevron" aria-hidden="true">⌄</span></summary><div class="hubCollapsibleBody"><div class="hubAchievementGrid" id="hubAchievements"></div></div></details>
- <p class="hubDisclaimer hubFootnote">Community hub preview: profiles and suggestions use the published leaderboard. Brackets are generated in your browser and are not shared or saved as official tournament results. Public accounts, live messaging, announcements posting and synced tournament management require a connected community backend.</p>
+ <p class="hubDisclaimer hubFootnote">Community hub preview: profiles and suggestions use the published leaderboard. Public accounts, live messaging, announcements posting and synced tournament management require a connected community backend.</p>
 </section>
 
 </main>
@@ -753,25 +766,12 @@ document.getElementById("clearSearch").addEventListener("click",()=>{document.ge
 
 
 
-/* Expandable community announcements and achievements */
-.hubCollapsible{padding:0;overflow:hidden}
-.hubCollapseSummary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;cursor:pointer;list-style:none;user-select:none}
-.hubCollapseSummary::-webkit-details-marker{display:none}
-.hubCollapseSummary::marker{content:""}
-.hubCollapseSummary .hubHeading{margin:0;min-width:0}
-.hubChevron{flex:0 0 auto;color:#f5d77c;font-size:24px;font-weight:900;transition:transform .2s ease}
-.hubCollapsible[open] .hubChevron{transform:rotate(180deg)}
-.hubCollapsibleBody{padding:0 18px 18px}
-.hubCollapsible:not([open]) .hubCollapsibleBody{display:none}
-@media(max-width:560px){.hubCollapseSummary{padding:14px}.hubCollapsibleBody{padding:0 14px 14px}}
-
 /* ACRO TIERS COMMUNITY HUB — client-side tools based on published leaderboard data */
 const hubProfileGrid=document.getElementById("hubProfileGrid");
 const hubAchievements=document.getElementById("hubAchievements");
 const opponentMode=document.getElementById("opponentMode");
-const tournamentMode=document.getElementById("tournamentMode");
 const tierOptions=["HT1","HT2","HT3","HT4","HT5","MT1","MT2","MT3","MT4","MT5","LT1","LT2","LT3","LT4","LT5","ST1","ST2","ST3","ST4","ST5"];
-modes.forEach(m=>{[opponentMode,tournamentMode].forEach(sel=>{const o=document.createElement("option");o.value=m.name;o.textContent=m.name;sel.appendChild(o);});});
+modes.forEach(m=>{const o=document.createElement("option");o.value=m.name;o.textContent=m.name;opponentMode.appendChild(o);});
 tierOptions.forEach(t=>{const o=document.createElement("option");o.value=t;o.textContent=t;document.getElementById("opponentTier").appendChild(o);});
 function playerPoints(p){return Object.values(p.tiers).reduce((n,t)=>n+(tierPoints[t]||0),0);}
 function strongestMode(p){return modes.filter(m=>tierPoints[p.tiers[m.name]]).sort((a,b)=>tierPoints[p.tiers[b.name]]-tierPoints[p.tiers[a.name]])[0];}
@@ -791,13 +791,6 @@ document.getElementById("findOpponents").addEventListener("click",()=>{
  const mode=opponentMode.value,tier=document.getElementById("opponentTier").value,base=tierPoints[tier];
  const matches=players.filter(p=>tierPoints[p.tiers[mode]]&&p.tiers[mode]!==tier).map(p=>({p,diff:Math.abs(tierPoints[p.tiers[mode]]-base)})).sort((a,b)=>a.diff-b.diff||a.p.name.localeCompare(b.p.name)).slice(0,5);
  document.getElementById("opponentResults").innerHTML=matches.length?matches.map(x=>'<div class="hubMatch"><strong>'+escapeHTML(x.p.name)+'</strong> · '+escapeHTML(x.p.tiers[mode])+' in '+escapeHTML(mode)+'<br><small>Tier distance: '+x.diff+' RP</small></div>').join(""):"No ranked players have a tested placement in this mode yet.";
-});
-document.getElementById("buildTournament").addEventListener("click",()=>{
- const mode=tournamentMode.value;
- const entrants=players.filter(p=>tierPoints[p.tiers[mode]]).sort((a,b)=>tierPoints[b.tiers[mode]]-tierPoints[a.tiers[mode]]).slice(0,4);
- if(entrants.length<4){document.getElementById("tournamentBracket").textContent="At least four players need a tested tier in this mode to build a bracket.";return;}
- const shuffled=[...entrants].sort(()=>Math.random()-.5),a=shuffled[0],b=shuffled[1],c=shuffled[2],d=shuffled[3];
- document.getElementById("tournamentBracket").innerHTML='<strong>'+escapeHTML(mode.toUpperCase())+' · FOUR-PLAYER BRACKET</strong><div class="hubMatch">SEMIFINAL 1: '+escapeHTML(a.name)+' ('+escapeHTML(a.tiers[mode])+') vs '+escapeHTML(b.name)+' ('+escapeHTML(b.tiers[mode])+')</div><div class="hubMatch">SEMIFINAL 2: '+escapeHTML(c.name)+' ('+escapeHTML(c.tiers[mode])+') vs '+escapeHTML(d.name)+' ('+escapeHTML(d.tiers[mode])+')</div><div class="hubMatch"><strong>FINAL</strong><br>Winner of semifinal 1 vs winner of semifinal 2</div><small>This is a randomized draft bracket. No matches have been played and no results are recorded.</small>';
 });
 const achievements=players.flatMap(p=>playerAwards(p).map(a=>({name:p.name,award:a})));
 hubAchievements.innerHTML=achievements.map(a=>'<article class="hubAchievement"><strong>'+escapeHTML(a.award)+'</strong><p>'+escapeHTML(a.name)+'</p></article>').join("");

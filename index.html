@@ -734,6 +734,8 @@ function render(){
  }).join("");
 }
 
+// Paint the roster before optional UI listeners are attached.
+render();
 document.getElementById("players").addEventListener("toggle",e=>{
  if(!e.target.matches(".playerDescription"))return;
  const frame=e.target.querySelector("iframe[data-song-id]");
@@ -746,7 +748,6 @@ document.getElementById("search").addEventListener("input",render);
 modeFilter.addEventListener("change",render);
 document.getElementById("sortFilter").addEventListener("change",render);
 document.getElementById("clearSearch").addEventListener("click",()=>{document.getElementById("search").value="";modeFilter.value="";render();document.getElementById("search").focus();sfx("click");});
-render();
 
 
 

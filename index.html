@@ -532,7 +532,7 @@ body.goodnessMode #goodnessToggle{opacity:1}
   <article class="hubNews"><span class="hubTag">RANKINGS</span><h4>Keep rankings accurate</h4><p>Player tiers should reflect actual testing. Assigned or untested placements should be clearly identified in the relevant profile.</p><small>COMMUNITY REMINDER</small></article>
   <article class="hubNews"><span class="hubTag">DISCORD</span><h4>Join the ACRO TIERS Discord</h4><p>Connect with the community and discuss rankings and PvP.</p><a href="https://discord.gg/nAhzHMUph" target="_blank" rel="noopener">JOIN DISCORD ↗</a></article>
  </div></section>
- <section class="hubPanel" id="communityTournament"><div class="hubHeading"><span>🏆</span><div><h3>TOURNAMENT BRACKET BUILDER</h3><p>Generate a four-player single-elimination bracket from the current ranked roster.</p></div></div><label class="hubFullLabel">TOURNAMENT MODE<select id="tournamentMode"><option value="Sword">Sword</option><option value="Mace">Mace</option><option value="Crystal">Crystal</option><option value="TNT Cart">TNT Cart</option><option value="Spear Mace">Spear Mace</option><option value="Nether Pot">Nether Pot</option><option value="Axe">Axe</option></select></label><button class="hubButton" id="buildTournament" type="button">GENERATE BRACKET</button><div id="tournamentBracket" class="hubResults">Your bracket will appear here. This is a planning tool, not a live tournament or official match tracker.</div></section>
+ <section class="hubPanel" id="communityTournament"><div class="hubHeading"><span>🏆</span><div><h3>TOURNAMENT BRACKET BUILDER</h3><p>Generate a four-player single-elimination bracket from the current ranked roster.</p></div></div><label class="hubFullLabel">TOURNAMENT MODE<select id="tournamentMode"></select></label><button class="hubButton" id="buildTournament" type="button">GENERATE BRACKET</button><div id="tournamentBracket" class="hubResults">Your bracket will appear here. This is a planning tool, not a live tournament or official match tracker.</div></section>
  <section class="hubPanel" id="achievements"><div class="hubHeading"><span>🎖️</span><div><h3>PLAYER ACHIEVEMENTS</h3><p>Milestones calculated from the current published tier data.</p></div></div><div class="hubAchievementGrid" id="hubAchievements"></div></section>
  <p class="hubDisclaimer hubFootnote">Community hub preview: profiles and suggestions use the published leaderboard. Brackets are generated in your browser and are not shared or saved as official tournament results. Public accounts, live messaging, announcements posting and synced tournament management require a connected community backend.</p>
 </section>
@@ -777,9 +777,6 @@ document.getElementById("findOpponents").addEventListener("click",()=>{
  const mode=opponentMode.value,tier=document.getElementById("opponentTier").value,base=tierPoints[tier];
  const matches=players.filter(p=>tierPoints[p.tiers[mode]]&&p.tiers[mode]!==tier).map(p=>({p,diff:Math.abs(tierPoints[p.tiers[mode]]-base)})).sort((a,b)=>a.diff-b.diff||a.p.name.localeCompare(b.p.name)).slice(0,5);
  document.getElementById("opponentResults").innerHTML=matches.length?matches.map(x=>'<div class="hubMatch"><strong>'+escapeHTML(x.p.name)+'</strong> · '+escapeHTML(x.p.tiers[mode])+' in '+escapeHTML(mode)+'<br><small>Tier distance: '+x.diff+' RP</small></div>').join(""):"No ranked players have a tested placement in this mode yet.";
-});
-tournamentMode.addEventListener("change",()=>{
- document.getElementById("tournamentBracket").textContent="Selected mode: "+tournamentMode.value+". Press GENERATE BRACKET to build the tournament."; 
 });
 document.getElementById("buildTournament").addEventListener("click",()=>{
  const mode=tournamentMode.value;

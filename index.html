@@ -443,6 +443,21 @@ body.horrorMode #horrorToggle .holoEye{filter:sepia(.25) saturate(.85)}
 body.horrorMode #horrorToggle .holoEyePupil{height:13px;width:7px;box-shadow:0 0 4px #8e1423}
 @media(prefers-reduced-motion:reduce){#horrorToggle{transition:none}}
 
+
+/* Opposite light-theme button, placed to the right of the horror eye. */
+#goodnessToggle{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin:8px 0 0 8px;width:48px;height:34px;padding:0;border:1px solid #fff;border-radius:50%;background:radial-gradient(ellipse at 50% 42%,#fff 0 48%,#e9edf5 72%,#c8d2e2 100%);color:#e0a92f;font-size:23px;line-height:1;box-shadow:0 2px 9px #0006;opacity:.48;cursor:pointer;transition:opacity .25s,transform .25s,box-shadow .25s}
+#goodnessToggle:hover,#goodnessToggle:focus-visible,#goodnessToggle[aria-pressed="true"]{opacity:1;transform:scale(1.12);box-shadow:0 0 16px #fff9,0 0 28px #f5d77c55;outline:none}
+body.goodnessMode{background:radial-gradient(ellipse at 50% -15%,#fff8df 0,#f1f4fb 48%,#dce6f3 100%)!important;color:#253247!important}
+body.goodnessMode header{background:linear-gradient(125deg,#fff,#e8f0fb)!important;border-color:#cbd8e8!important;box-shadow:0 12px 35px #53698722}
+body.goodnessMode .logo,body.goodnessMode .sectionTitle,body.goodnessMode .playerName,body.goodnessMode .hero h1{color:#344766!important;text-shadow:none!important}
+body.goodnessMode .tagline,body.goodnessMode .hero p,body.goodnessMode .playerTitle,body.goodnessMode .modeName{color:#61728b!important}
+body.goodnessMode .playerCard,body.goodnessMode .stat,body.goodnessMode .pvpCompare,body.goodnessMode .hubPanel,body.goodnessMode .hubNews,body.goodnessMode .hubAchievement,body.goodnessMode .empty{background:linear-gradient(145deg,#fff,#edf3fb)!important;border-color:#cbd8e8!important;box-shadow:0 8px 24px #53698718}
+body.goodnessMode .modeIcon,body.goodnessMode input,body.goodnessMode select,body.goodnessMode .compareResult{background:#f4f7fc!important;border-color:#d4deeb!important;color:#344766!important}
+body.goodnessMode .playerDescription,body.goodnessMode .siteInfo{background:#f5f8fd!important;border-color:#d4deeb!important}
+body.goodnessMode .descriptionText,body.goodnessMode .siteInfoBody,body.goodnessMode footer{color:#61728b!important}
+body.goodnessMode footer{background:#eaf0f8!important;border-color:#d4deeb!important}
+body.goodnessMode #goodnessToggle{opacity:1}
+
 </style>
 </head>
 <body>
@@ -525,6 +540,7 @@ body.horrorMode #horrorToggle .holoEyePupil{height:13px;width:7px;box-shadow:0 0
 </main>
 <button id="backToTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
 <footer><button id="horrorToggle" type="button" aria-label="Toggle horror theme" aria-pressed="false" title="Enter horror mode"><span class="holoEye" aria-hidden="true"><span class="holoEyeIris"><span class="holoEyePupil"></span><span class="holoEyeGlint"></span></span><span class="holoEyeVein"></span></span></button>
+<button id="goodnessToggle" type="button" aria-label="Toggle goodness theme" aria-pressed="false" title="Enter goodness mode"><span aria-hidden="true">✦</span></button>
 <div id="horrorOverlay" aria-hidden="true">
 <svg class="vineArt" viewBox="0 0 1000 800" preserveAspectRatio="none">
 <g fill="none" stroke="#263b29" stroke-width="7" stroke-linecap="round">
@@ -907,9 +923,28 @@ document.addEventListener("DOMContentLoaded",()=>{
  horrorToggle.setAttribute("aria-label",active?"Exit horror theme":"Toggle horror theme");
  if(active){startHorrorSound();}else{stopHorrorSound();}
  });
+
 });
 
-</script>
+const goodnessToggle=document.getElementById("goodnessToggle");
+if(goodnessToggle){
+ goodnessToggle.addEventListener("click",()=>{
+  const active=!document.body.classList.contains("goodnessMode");
+  document.body.classList.toggle("goodnessMode",active);
+  goodnessToggle.setAttribute("aria-pressed",String(active));
+  goodnessToggle.title=active?"Exit goodness mode":"Enter goodness mode";
+  if(active&&document.body.classList.contains("horrorMode")){
+   document.body.classList.remove("horrorMode");
+   setCrypticLanguage(false);
+   horrorToggle.setAttribute("aria-pressed","false");
+   horrorToggle.title="Enter horror mode";
+   horrorToggle.setAttribute("aria-label","Toggle horror theme");
+   stopHorrorSound();
+  }
+  sfx("open");
+ });
+}
+
 
 
 

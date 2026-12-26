@@ -402,6 +402,30 @@ body.horrorMode::after{color:#bd263d!important;text-shadow:0 0 8px #f00035,0 0 2
 @keyframes creatureDrift{0%,100%{translate:0 0;scale:1}35%{translate:12px -13px;scale:1.04}68%{translate:-9px 9px;scale:.97}}
 @media(prefers-reduced-motion:reduce){body.horrorMode,body.horrorMode::before,body.horrorMode::after,#horrorOverlay .creature,#horrorOverlay .warningText{animation:none!important}}
 
+
+/* Deep-space dread: looming shadows, crawling shapes and aggressive signal corruption */
+#horrorOverlay .creatureLayer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#horrorOverlay .lurker{position:absolute;top:7%;width:clamp(125px,22vw,300px);height:82%;opacity:0;filter:blur(1px) drop-shadow(0 0 28px #850018);background:
+ radial-gradient(ellipse at 50% 20%,#030103 0 13%,transparent 14%),
+ linear-gradient(78deg,transparent 0 25%,#030103 26% 31%,transparent 32% 68%,#030103 69% 74%,transparent 75%),
+ linear-gradient(90deg,transparent 0 35%,#080207 36% 64%,transparent 65%);
+ clip-path:polygon(42% 0,58% 0,69% 13%,65% 27%,82% 43%,100% 82%,78% 71%,67% 100%,52% 73%,38% 100%,26% 72%,0 87%,22% 42%,35% 27%,31% 13%);
+ animation:lurkerReveal 13s steps(1,end) infinite}
+#horrorOverlay .lurkerLeft{left:-4%;animation-delay:-5s}
+#horrorOverlay .lurkerRight{right:-4%;transform:scaleX(-1);animation-delay:-10s}
+#horrorOverlay .crawlShadow{position:absolute;left:0;right:0;bottom:-4%;height:25%;opacity:.85;background:repeating-linear-gradient(165deg,transparent 0 9%,#050105 9.5% 11%,transparent 11.5% 17%),linear-gradient(0deg,#030103 0%,transparent 100%);filter:blur(5px);animation:crawlPulse 6s ease-in-out infinite}
+@keyframes lurkerReveal{0%,9%,14%,56%,60%,100%{opacity:0}10%,12%,57%{opacity:.76}11%,13%,58%{opacity:.16}59%{opacity:.9}}
+@keyframes crawlPulse{0%,100%{transform:translateY(8%) scaleX(.94)}50%{transform:translateY(-9%) scaleX(1.04)}}
+body.horrorMode{animation:signalBreak 3.1s steps(1,end) infinite!important}
+body.horrorMode::before{background:repeating-linear-gradient(0deg,#0000 0 1px,#ffb7c20c 2px 3px),repeating-linear-gradient(90deg,transparent 0 11%,#ed00220a 11.2% 11.5%),radial-gradient(ellipse at center,#4c001322 0%,#000e 88%)!important;animation:hardGlitch 2.2s steps(1,end) infinite!important}
+body.horrorMode::after{content:"⟁ ᚷ̷ 𖤐 ᛉ";letter-spacing:.8em;animation:signalText 4s steps(1,end) infinite!important}
+body.horrorMode header,body.horrorMode .playerCard,body.horrorMode .hubPanel,body.horrorMode .pvpCompare{animation:cardSignal 5s steps(1,end) infinite!important}
+@keyframes hardGlitch{0%,83%,100%{transform:none;clip-path:none;filter:none}84%{transform:translateX(7px);clip-path:inset(12% 0 70% 0);filter:contrast(2)}85%{transform:translateX(-9px);clip-path:inset(61% 0 20% 0);filter:hue-rotate(90deg)}86%{transform:none;clip-path:inset(0 0 0 0)}91%{transform:translateX(2px);filter:invert(.18)}92%{transform:none;filter:none}}
+@keyframes signalBreak{0%,88%,100%{filter:none}89%{filter:contrast(1.6) saturate(1.8)}90%{filter:brightness(.55) contrast(2)}91%{filter:none}}
+@keyframes cardSignal{0%,94%,100%{transform:none}95%{transform:translateX(3px) skewX(1deg)}96%{transform:translateX(-3px) skewX(-1deg)}}
+@keyframes signalText{0%,85%,100%{opacity:.12}86%{opacity:.85}87%{opacity:.05}88%{opacity:.65}}
+@media(prefers-reduced-motion:reduce){#horrorOverlay .lurker,#horrorOverlay .crawlShadow,body.horrorMode,body.horrorMode::before,body.horrorMode::after,body.horrorMode header,body.horrorMode .playerCard{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -494,7 +518,7 @@ body.horrorMode::after{color:#bd263d!important;text-shadow:0 0 8px #f00035,0 0 2
 </svg>
 <div class="photoEyes" aria-hidden="true"><img class="photoEye eye1" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye2" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye3" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye4" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye5" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye6" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye7" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye8" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye9" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""></div>
 <div class="runeField" aria-hidden="true"><span>ᚷ 𖤐 ᛉ</span><span>⟁ ᚦ 𐌗</span><span>𖤐 ⟟ ᛟ</span><span>ᛉ ᚷ ⟁</span><span>𐌗 𖤐 ᚦ</span><span>⟟ ᛟ ᛉ</span></div>
-<div class="creatureLayer" aria-hidden="true"><div class="creature creatureA"><i></i><b></b></div><div class="creature creatureB"><i></i><b></b></div><div class="creature creatureC"><i></i><b></b></div><div class="redMarks"></div></div>
+<div class="creatureLayer" aria-hidden="true"><div class="lurker lurkerLeft"></div><div class="lurker lurkerRight"></div><div class="crawlShadow"></div></div>
 <div class="warningText">ᚷ̷  DO NOT LOOK AWAY  ᚷ̷ <span>𖤐 ᛉ  THE WATCHER IS AWAKE  ᛉ 𖤐</span></div>
 </div>
 <strong>ACRO TIERS</strong><br>BUILT FOR THE BEDROCK PvP COMMUNITY · CREATED BY ACROMINT<br><span style="display:inline-block;margin-top:7px;color:#91a1b5;font-size:10px;letter-spacing:.7px">LAST UPDATED: 25 DECEMBER 2026</span></footer>
@@ -800,18 +824,31 @@ const horrorToggle=document.getElementById("horrorToggle");
 let horrorAudio=null,horrorOscillators=[];
 function startHorrorSound(){
  try{
-  const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+  const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx||!soundEnabled)return;
   horrorAudio=horrorAudio||new Ctx();if(horrorAudio.state==="suspended")horrorAudio.resume();
   if(horrorOscillators.length)return;
-  [54,56.5,81].forEach((freq,i)=>{
-   const osc=horrorAudio.createOscillator(),gain=horrorAudio.createGain();
-   osc.type=i===2?"triangle":"sine";osc.frequency.value=freq;
-   gain.gain.value=i===2?.008:.018;osc.connect(gain);gain.connect(horrorAudio.destination);osc.start();
+  [42,43.7,65.4,87.3].forEach((freq,i)=>{
+   const osc=horrorAudio.createOscillator(),gain=horrorAudio.createGain(),filter=horrorAudio.createBiquadFilter();
+   osc.type=i===3?"sawtooth":"sine";osc.frequency.value=freq;
+   filter.type="lowpass";filter.frequency.value=180+i*38;gain.gain.value=i===3?.004:.014;
+   osc.connect(filter);filter.connect(gain);gain.connect(horrorAudio.destination);osc.start();
    horrorOscillators.push({osc,gain});
   });
   const lfo=horrorAudio.createOscillator(),lfoGain=horrorAudio.createGain();
-  lfo.frequency.value=.12;lfoGain.gain.value=5;lfo.connect(lfoGain);lfoGain.connect(horrorOscillators[0].osc.frequency);lfo.start();
+  lfo.frequency.value=.09;lfoGain.gain.value=7;lfo.connect(lfoGain);lfo.connect(horrorOscillators[0].osc.frequency);lfo.start();
   horrorOscillators.push({osc:lfo,gain:lfoGain});
+  // One brief, synthetic horror shriek followed by a soft, stylised squelch.
+  const t=horrorAudio.currentTime+1.8;
+  const scream=horrorAudio.createOscillator(),sg=horrorAudio.createGain(),formant=horrorAudio.createBiquadFilter();
+  scream.type="sawtooth";scream.frequency.setValueAtTime(310,t);scream.frequency.exponentialRampToValueAtTime(980,t+.32);scream.frequency.exponentialRampToValueAtTime(245,t+1.05);
+  formant.type="bandpass";formant.frequency.setValueAtTime(720,t);formant.frequency.linearRampToValueAtTime(1450,t+.35);formant.Q.value=2.2;
+  sg.gain.setValueAtTime(.0001,t);sg.gain.exponentialRampToValueAtTime(.045,t+.08);sg.gain.setValueAtTime(.032,t+.58);sg.gain.exponentialRampToValueAtTime(.0001,t+1.08);
+  scream.connect(formant);formant.connect(sg);sg.connect(horrorAudio.destination);scream.start(t);scream.stop(t+1.12);
+  const n=Math.floor(horrorAudio.sampleRate*.32),buf=horrorAudio.createBuffer(1,n,horrorAudio.sampleRate),data=buf.getChannelData(0);
+  for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
+  const noise=horrorAudio.createBufferSource(),nf=horrorAudio.createBiquadFilter(),ng=horrorAudio.createGain();
+  noise.buffer=buf;nf.type="lowpass";nf.frequency.value=460;ng.gain.setValueAtTime(.0001,t+1.2);ng.gain.exponentialRampToValueAtTime(.035,t+1.26);ng.gain.exponentialRampToValueAtTime(.0001,t+1.5);
+  noise.connect(nf);nf.connect(ng);ng.connect(horrorAudio.destination);noise.start(t+1.2);
  }catch(e){}
 }
 function stopHorrorSound(){

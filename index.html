@@ -357,6 +357,51 @@ body.horrorMode::after{content:"⟁ ᚷ 𖤐 ᛉ  ⟟ 𐌗 ᚦ  ⟁ ᛟ 𖤐 ᚷ
 
 
 
+
+/* CORRUPTION EVENT — stylised, non-graphic horror */
+body.horrorMode{background:#080102!important;color:#d8caca!important;animation:corruptPage 5.7s steps(1,end) infinite}
+body.horrorMode header,body.horrorMode .playerCard,body.horrorMode .stat,body.horrorMode .pvpCompare,body.horrorMode .hubPanel,body.horrorMode .hubNews,body.horrorMode .hubAchievement,body.horrorMode .empty,body.horrorMode .compareResult,body.horrorMode .liveArena{
+ background:linear-gradient(145deg,#100406 0%,#080203 58%,#210509 100%)!important;
+ border-color:#57121b!important;box-shadow:0 0 2px #b20d26,0 0 22px #5d071c66!important;
+ animation:cardCorrupt 9s steps(1,end) infinite
+}
+body.horrorMode .logo,body.horrorMode .sectionTitle,body.horrorMode .playerName,body.horrorMode .hubHeading h3{
+ color:#e6c8ca!important;text-shadow:2px 0 #9d0925,-2px 0 #27000a,0 0 16px #c0002d!important
+}
+body.horrorMode button,body.horrorMode .action,body.horrorMode .hubButton,body.horrorMode .compareRun{
+ color:#f0dadd!important;border-color:#7b1a2a!important;background:#18050a!important
+}
+body.horrorMode::before{
+ background:repeating-linear-gradient(0deg,#0000 0 2px,#e7b4bc0d 3px 4px),linear-gradient(90deg,#2a000b16 0 48%,#f0002410 49% 51%,#0000 52%),radial-gradient(ellipse at center,#21030b11 0%,#000e 90%)!important;
+ animation:scanCorrupt 1.8s steps(2,end) infinite
+}
+body.horrorMode::after{color:#bd263d!important;text-shadow:0 0 8px #f00035,0 0 24px #850018!important;animation:runeFlicker 2.7s steps(1,end) infinite!important}
+#horrorOverlay{background:radial-gradient(ellipse at center,#29030a22 0%,#080003dd 78%,#000 100%)!important}
+#horrorOverlay .vineArt{filter:sepia(1) saturate(4) hue-rotate(300deg) brightness(.55);opacity:.95}
+#horrorOverlay .photoEye{filter:grayscale(1) sepia(.28) hue-rotate(300deg) brightness(.58) contrast(1.55)!important;box-shadow:0 0 25px #a4002a88!important}
+#horrorOverlay .runeField span,#horrorOverlay .warningText{color:#e04459!important;text-shadow:0 0 8px #a00020,0 0 25px #8d001d!important}
+#horrorOverlay .warningText{animation:warningFlicker 2.4s steps(1,end) infinite!important}
+#horrorOverlay .creatureLayer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#horrorOverlay .creature{position:absolute;width:clamp(105px,18vw,245px);height:clamp(190px,36vh,390px);opacity:.68;filter:drop-shadow(0 0 22px #9b001f);animation:creatureDrift 11s ease-in-out infinite}
+#horrorOverlay .creature::before{content:"";position:absolute;left:25%;top:8%;width:50%;height:35%;border-radius:48% 48% 38% 38%;background:radial-gradient(ellipse at 30% 55%,#b7a5a1 0 3%,transparent 5%),radial-gradient(ellipse at 70% 55%,#b7a5a1 0 3%,transparent 5%),linear-gradient(90deg,#050204,#211016 45%,#050204);box-shadow:0 0 30px #500011}
+#horrorOverlay .creature::after{content:"";position:absolute;left:5%;top:35%;width:90%;height:63%;background:linear-gradient(90deg,transparent 0 12%,#090307 13% 25%,#251018 48%,#090307 78% 88%,transparent 89%),linear-gradient(#18070d,#030204);clip-path:polygon(38% 0,62% 0,75% 18%,100% 100%,72% 80%,60% 100%,50% 60%,38% 100%,25% 80%,0 100%,25% 18%);opacity:.95}
+#horrorOverlay .creature i,#horrorOverlay .creature b{position:absolute;z-index:2;top:26%;width:9%;height:4%;background:#d9c8c3;box-shadow:0 0 13px #f6e6e6,0 0 24px #c0002b}
+#horrorOverlay .creature i{left:38%}#horrorOverlay .creature b{right:38%}
+#horrorOverlay .creatureA{left:1%;top:23%;animation-delay:-3s}
+#horrorOverlay .creatureB{right:1%;top:31%;transform:scale(.8);animation-delay:-7s}
+#horrorOverlay .creatureC{left:43%;bottom:-12%;transform:scale(.65);opacity:.42;animation-delay:-5s}
+#horrorOverlay .redMarks{position:absolute;inset:0;opacity:.28;background:
+ radial-gradient(ellipse at 8% 22%,#870019 0 1.2%,transparent 2.2%),
+ radial-gradient(ellipse at 92% 32%,#9d001f 0 1.6%,transparent 2.5%),
+ radial-gradient(ellipse at 18% 82%,#740018 0 1%,transparent 2%),
+ radial-gradient(ellipse at 78% 76%,#9b001f 0 1.4%,transparent 2.3%),
+ linear-gradient(117deg,transparent 0 18%,#75001744 18.2% 18.7%,transparent 19% 72%,#7d001b33 72.2% 72.8%,transparent 73%)}
+@keyframes corruptPage{0%,91%,100%{filter:none}92%{filter:contrast(1.35) saturate(1.5) hue-rotate(-12deg)}93%{filter:invert(.08) contrast(1.5)}94%{filter:none}}
+@keyframes scanCorrupt{0%,100%{transform:translateX(0)}30%{transform:translateX(1px)}31%{transform:translateX(-3px)}32%{transform:translateX(0)}}
+@keyframes cardCorrupt{0%,94%,100%{transform:translate(0)}95%{transform:translate(2px,-1px)}96%{transform:translate(-2px,1px)}}
+@keyframes creatureDrift{0%,100%{translate:0 0;scale:1}35%{translate:12px -13px;scale:1.04}68%{translate:-9px 9px;scale:.97}}
+@media(prefers-reduced-motion:reduce){body.horrorMode,body.horrorMode::before,body.horrorMode::after,#horrorOverlay .creature,#horrorOverlay .warningText{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -449,6 +494,7 @@ body.horrorMode::after{content:"⟁ ᚷ 𖤐 ᛉ  ⟟ 𐌗 ᚦ  ⟁ ᛟ 𖤐 ᚷ
 </svg>
 <div class="photoEyes" aria-hidden="true"><img class="photoEye eye1" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye2" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye3" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye4" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye5" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye6" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye7" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye8" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye9" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""></div>
 <div class="runeField" aria-hidden="true"><span>ᚷ 𖤐 ᛉ</span><span>⟁ ᚦ 𐌗</span><span>𖤐 ⟟ ᛟ</span><span>ᛉ ᚷ ⟁</span><span>𐌗 𖤐 ᚦ</span><span>⟟ ᛟ ᛉ</span></div>
+<div class="creatureLayer" aria-hidden="true"><div class="creature creatureA"><i></i><b></b></div><div class="creature creatureB"><i></i><b></b></div><div class="creature creatureC"><i></i><b></b></div><div class="redMarks"></div></div>
 <div class="warningText">ᚷ̷  DO NOT LOOK AWAY  ᚷ̷ <span>𖤐 ᛉ  THE WATCHER IS AWAKE  ᛉ 𖤐</span></div>
 </div>
 <strong>ACRO TIERS</strong><br>BUILT FOR THE BEDROCK PvP COMMUNITY · CREATED BY ACROMINT<br><span style="display:inline-block;margin-top:7px;color:#91a1b5;font-size:10px;letter-spacing:.7px">LAST UPDATED: 25 DECEMBER 2026</span></footer>

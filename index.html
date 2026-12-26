@@ -298,6 +298,29 @@ details[open]::details-content{content-visibility:visible;opacity:1;transform:tr
  .settingsPanel,.settingsPanel[hidden],.liveArena,.liveArena[hidden],details::details-content{transition:none!important;animation:none!important;transform:none!important}
 }
 
+
+/* ACRO TIERS: optional horror theme */
+body.horrorMode{background:#030504!important;color:#d6d9d5!important;filter:none}
+body.horrorMode header,body.horrorMode .playerCard,body.horrorMode .stat,body.horrorMode .pvpCompare,body.horrorMode .hubPanel,body.horrorMode .hubNews,body.horrorMode .hubAchievement,body.horrorMode .empty,body.horrorMode .compareResult,body.horrorMode .liveArena{background:#080b09!important;border-color:#18251b!important;box-shadow:0 0 18px #000!important}
+body.horrorMode .rankBanner,body.horrorMode .rankBanner.silver,body.horrorMode .rankBanner.bronze,body.horrorMode .rankBanner.rank4,body.horrorMode .rankBanner.rank5,body.horrorMode .rankBanner.rank6,body.horrorMode .rankBanner.rank7{background:linear-gradient(120deg,#080b09,#151b16)!important;filter:grayscale(1)}
+body.horrorMode .modeIcon,body.horrorMode input,body.horrorMode select,body.horrorMode .modeTier,body.horrorMode .hubResults{background:#050705!important;border-color:#202a21!important;color:#c8d0c8!important}
+body.horrorMode .logo,body.horrorMode .sectionTitle,body.horrorMode .playerName,body.horrorMode .hubHeading h3{color:#d9e0d8!important;text-shadow:0 0 9px #6a8b69}
+body.horrorMode .modeTier.ht,body.horrorMode .modeTier.mt,body.horrorMode .modeTier.lt,body.horrorMode .modeTier.st,body.horrorMode .score{color:#a9b9a6!important}
+body.horrorMode .action,body.horrorMode button,body.horrorMode .hubButton,body.horrorMode .compareRun{filter:grayscale(1);border-color:#29352a}
+#horrorToggle{position:fixed;z-index:10020;left:14px;bottom:14px;border:1px solid #435344;border-radius:50%;width:54px;height:54px;background:#080c09;color:#c8d8c8;font-size:23px;box-shadow:0 4px 22px #000b;cursor:pointer;transition:transform .25s,background .25s}
+#horrorToggle:hover{transform:scale(1.08);background:#172219}
+#horrorOverlay{position:fixed;inset:0;z-index:10010;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
+body.horrorMode #horrorOverlay{opacity:1;visibility:visible}
+#horrorOverlay .vineArt{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
+#horrorOverlay .eyePair{position:absolute;left:50%;top:48%;width:min(390px,78vw);height:150px;transform:translate(-50%,-50%);filter:drop-shadow(0 0 18px #77927766)}
+#horrorOverlay .eyeball{fill:#d9e0d7;stroke:#536653;stroke-width:5}
+#horrorOverlay .iris{fill:#748d72;transform-box:fill-box;transform-origin:center;animation:eyeScan 5.5s ease-in-out infinite alternate}
+#horrorOverlay .pupil{fill:#050705;transform-box:fill-box;transform-origin:center;animation:pupilScan 5.5s ease-in-out infinite alternate}
+#horrorOverlay .vein{fill:none;stroke:#3d593e;stroke-width:3;stroke-linecap:round;opacity:.9}
+@keyframes eyeScan{0%,15%{transform:translateX(-12px)}48%,60%{transform:translateX(12px)}100%{transform:translateX(-8px)}}
+@keyframes pupilScan{0%,15%{transform:translateX(-17px)}48%,60%{transform:translateX(17px)}100%{transform:translateX(-12px)}}
+@media(prefers-reduced-motion:reduce){#horrorOverlay .iris,#horrorOverlay .pupil{animation:none!important}#horrorToggle{transition:none}}
+
 </style>
 </head>
 <body>
@@ -327,7 +350,7 @@ details[open]::details-content{content-visibility:visible;opacity:1;transform:tr
  </details>
 </div>
 <div class="logo">ACRO TIERS</div><p class="tagline">MINECRAFT BEDROCK • Cubane Java PVP MOD</p>
-<section class="hero"><div class="eyebrow">BEDROCK + Cubane Java MOD RANKINGS</div><h1>Prove your skill.<br>Earn your place.</h1><p>Players are ranked across every PvP mode, with individual tiers and one overall leaderboard.</p><div class="actions"><a class="action primary" href="#rankings">View rankings&nbsp; →</a><a class="action secondary socialAction" href="https://discord.gg/nAhzHMUph" target="_blank" rel="noopener noreferrer"><svg class="socialIcon discordIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.3a18 18 0 0 0-4.4-1.4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.4C1.5 9.4.8 13.4 1.2 17.4a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.2 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.6-.8-8.5-3.1-12.1ZM8.8 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg><span>Get tier tested</span></a><a class="action secondary youtubeAction socialAction" href="https://m.youtube.com/@AcromintStudios" target="_blank" rel="noopener noreferrer"><svg class="socialIcon youtubeIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12s0-3.9-.5-5.8ZM9.6 15.7V8.3l6.3 3.7-6.3 3.7Z"/></svg><span>View official YouTube channel</span></a></div>
+<section class="hero"><div class="eyebrow">BEDROCK + Cubane Java MOD RANKINGS</div><h1>Prove your skill.<br>Earn your place.</h1><p>Players are ranked across every PvP mode, with individual tiers and one overall leaderboard.</p><div class="actions"><a class="action primary" href="#rankings">View rankings&nbsp; →</a><a class="action secondary socialAction" href="https://discord.gg/nAhzHMUph" target="_blank" rel="noopener noreferrer"><svg class="socialIcon discordIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.3a18 18 0 0 0-4.4-1.4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.4C1.5 9.4.8 13.4 1.2 17.4a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.2 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.6-.8-8.5-3.1-12.1ZM8.8 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg><span>Get tier tested</span></a><a class="action secondary youtubeAction socialAction" href="https://m.youtube.com/@AcromintStudios" target="_blank" rel="noopener noreferrer"><svg class="socialIcon youtubeIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12s0-3.9-.5-5.8ZM9.6 15.7V8.3l6.3 3.7-6.3 3.7Z"/></svg><span>View Official YouTube Channel</span></a></div>
 <details class="pvpCompare">
 <summary>PvP PLAYER COMPARISON</summary>
 <div class="compareBody">
@@ -677,5 +700,55 @@ motionSetting.addEventListener("change",e=>{
  document.documentElement.classList.toggle("reduceMotion",e.target.checked);
  try{localStorage.setItem("acroReduceMotion",String(e.target.checked));}catch(err){}
 });
+
+const horrorToggle=document.getElementById("horrorToggle");
+let horrorAudio=null,horrorOscillators=[];
+function startHorrorSound(){
+ try{
+  const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+  horrorAudio=horrorAudio||new Ctx();if(horrorAudio.state==="suspended")horrorAudio.resume();
+  if(horrorOscillators.length)return;
+  [54,56.5,81].forEach((freq,i)=>{
+   const osc=horrorAudio.createOscillator(),gain=horrorAudio.createGain();
+   osc.type=i===2?"triangle":"sine";osc.frequency.value=freq;
+   gain.gain.value=i===2?.008:.018;osc.connect(gain);gain.connect(horrorAudio.destination);osc.start();
+   horrorOscillators.push({osc,gain});
+  });
+  const lfo=horrorAudio.createOscillator(),lfoGain=horrorAudio.createGain();
+  lfo.frequency.value=.12;lfoGain.gain.value=5;lfo.connect(lfoGain);lfoGain.connect(horrorOscillators[0].osc.frequency);lfo.start();
+  horrorOscillators.push({osc:lfo,gain:lfoGain});
+ }catch(e){}
+}
+function stopHorrorSound(){
+ horrorOscillators.forEach(x=>{try{x.gain.gain.setTargetAtTime(.0001,horrorAudio.currentTime,.12);x.osc.stop(horrorAudio.currentTime+.5)}catch(e){}});
+ horrorOscillators=[]; 
+}
+horrorToggle.addEventListener("click",()=>{
+ const active=!document.body.classList.contains("horrorMode");
+ document.body.classList.toggle("horrorMode",active);
+ horrorToggle.setAttribute("aria-pressed",String(active));
+ horrorToggle.title=active?"Exit horror mode":"Enter horror mode";
+ horrorToggle.textContent=active?"✕":"◉";
+ if(active){startHorrorSound();}else{stopHorrorSound();}
+});
+
 </script>
+
+<button id="horrorToggle" type="button" aria-label="Toggle horror theme" aria-pressed="false" title="Enter horror mode">◉</button>
+<div id="horrorOverlay" aria-hidden="true">
+<svg class="vineArt" viewBox="0 0 1000 800" preserveAspectRatio="none">
+<g fill="none" stroke="#263b29" stroke-width="7" stroke-linecap="round">
+<path d="M0 0 C90 80 20 140 110 220 S40 370 120 470 S40 650 90 800 M1000 0 C900 80 980 150 890 230 S970 390 880 490 S960 650 910 800"/>
+<path d="M0 180 Q130 130 160 270 T260 390 M1000 160 Q870 130 840 280 T740 410 M0 560 Q120 490 180 620 T280 760 M1000 550 Q880 490 820 620 T720 780" stroke-width="4"/>
+</g>
+<g fill="#17281a"><path d="M90 190q-65-55-74-2q44 9 74 2m20 75q-52-65-70-20q30 28 70 20m790-80q65-55 74-2q-44 9-74 2m-20 75q52-65 70-20q-30 28-70 20M150 650q-70-40-85 8q40 20 85-8m700 0q70-40 85 8q-40 20-85-8"/></g>
+</svg>
+<svg class="eyePair" viewBox="0 0 390 150" role="img" aria-label="A pair of eyes watching">
+<path class="vein" d="M35 75Q80 5 145 60Q195 0 245 60Q310 5 355 75M35 75Q80 145 145 90Q195 150 245 90Q310 145 355 75"/>
+<ellipse class="eyeball" cx="112" cy="75" rx="67" ry="39"/><ellipse class="eyeball" cx="278" cy="75" rx="67" ry="39"/>
+<circle class="iris" cx="112" cy="75" r="25"/><circle class="iris" cx="278" cy="75" r="25"/>
+<ellipse class="pupil" cx="112" cy="75" rx="10" ry="21"/><ellipse class="pupil" cx="278" cy="75" rx="10" ry="21"/>
+</svg>
+</div>
+
 </body></html>

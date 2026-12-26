@@ -307,7 +307,7 @@ body.horrorMode .modeIcon,body.horrorMode input,body.horrorMode select,body.horr
 body.horrorMode .logo,body.horrorMode .sectionTitle,body.horrorMode .playerName,body.horrorMode .hubHeading h3{color:#d9e0d8!important;text-shadow:0 0 9px #6a8b69}
 body.horrorMode .modeTier.ht,body.horrorMode .modeTier.mt,body.horrorMode .modeTier.lt,body.horrorMode .modeTier.st,body.horrorMode .score{color:#a9b9a6!important}
 body.horrorMode .action,body.horrorMode button,body.horrorMode .hubButton,body.horrorMode .compareRun{filter:grayscale(1);border-color:#29352a}
-#horrorToggle{position:fixed;z-index:10020;left:10px;bottom:10px;border:1px solid #202720;border-radius:50%;width:30px;height:30px;padding:0;background:#050705;color:#627064;font-size:14px;opacity:.22;box-shadow:0 2px 8px #0008;cursor:pointer;transition:opacity .25s,transform .25s,background .25s,border-color .25s}
+#horrorToggle{position:relative;display:inline-flex;align-items:center;justify-content:center;margin:8px 0 0 8px;z-index:2;border:1px solid #202720;border-radius:50%;width:30px;height:30px;padding:0;background:#050705;color:#627064;font-size:14px;opacity:.28;box-shadow:0 2px 8px #0008;cursor:pointer;transition:opacity .25s,transform .25s,background .25s,border-color .25s}
 #horrorToggle:hover,#horrorToggle:focus-visible{opacity:1;transform:scale(1.18);background:#101810;border-color:#536b54;outline:none}
 body.horrorMode #horrorToggle{opacity:1}
 #horrorOverlay{position:fixed;inset:0;z-index:10010;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
@@ -403,7 +403,23 @@ body.horrorMode #horrorOverlay{opacity:1;visibility:visible}
 
 </main>
 <button id="backToTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
-<footer><strong>ACRO TIERS</strong><br>BUILT FOR THE BEDROCK PvP COMMUNITY · CREATED BY ACROMINT<br><span style="display:inline-block;margin-top:7px;color:#91a1b5;font-size:10px;letter-spacing:.7px">LAST UPDATED: 25 DECEMBER 2026</span></footer>
+<footer><button id="horrorToggle" type="button" aria-label="Toggle horror theme" aria-pressed="false" title="Enter horror mode">◉</button>
+<div id="horrorOverlay" aria-hidden="true">
+<svg class="vineArt" viewBox="0 0 1000 800" preserveAspectRatio="none">
+<g fill="none" stroke="#263b29" stroke-width="7" stroke-linecap="round">
+<path d="M0 0 C90 80 20 140 110 220 S40 370 120 470 S40 650 90 800 M1000 0 C900 80 980 150 890 230 S970 390 880 490 S960 650 910 800"/>
+<path d="M0 180 Q130 130 160 270 T260 390 M1000 160 Q870 130 840 280 T740 410 M0 560 Q120 490 180 620 T280 760 M1000 550 Q880 490 820 620 T720 780" stroke-width="4"/>
+</g>
+<g fill="#17281a"><path d="M90 190q-65-55-74-2q44 9 74 2m20 75q-52-65-70-20q30 28 70 20m790-80q65-55 74-2q-44 9-74 2m-20 75q52-65 70-20q-30 28-70 20M150 650q-70-40-85 8q40 20 85-8m700 0q70-40 85 8q-40 20-85-8"/></g>
+</svg>
+<svg class="eyePair" viewBox="0 0 390 150" role="img" aria-label="A pair of eyes watching">
+<path class="vein" d="M35 75Q80 5 145 60Q195 0 245 60Q310 5 355 75M35 75Q80 145 145 90Q195 150 245 90Q310 145 355 75"/>
+<ellipse class="eyeball" cx="112" cy="75" rx="67" ry="39"/><ellipse class="eyeball" cx="278" cy="75" rx="67" ry="39"/>
+<circle class="iris" cx="112" cy="75" r="25"/><circle class="iris" cx="278" cy="75" r="25"/>
+<ellipse class="pupil" cx="112" cy="75" rx="10" ry="21"/><ellipse class="pupil" cx="278" cy="75" rx="10" ry="21"/>
+</svg>
+</div>
+<strong>ACRO TIERS</strong><br>BUILT FOR THE BEDROCK PvP COMMUNITY · CREATED BY ACROMINT<br><span style="display:inline-block;margin-top:7px;color:#91a1b5;font-size:10px;letter-spacing:.7px">LAST UPDATED: 25 DECEMBER 2026</span></footer>
 <script>
 const tierPoints={HT1:200,HT2:190,HT3:180,HT4:170,HT5:160,MT1:150,MT2:140,MT3:130,MT4:120,MT5:110,LT1:100,LT2:90,LT3:80,LT4:70,LT5:60,ST1:50,ST2:40,ST3:30,ST4:20,ST5:10};
 const iconShapes={
@@ -724,32 +740,21 @@ function stopHorrorSound(){
  horrorOscillators.forEach(x=>{try{x.gain.gain.setTargetAtTime(.0001,horrorAudio.currentTime,.12);x.osc.stop(horrorAudio.currentTime+.5)}catch(e){}});
  horrorOscillators=[]; 
 }
-horrorToggle.addEventListener("click",()=>{
+document.addEventListener("DOMContentLoaded",()=>{
+ const horrorToggle=document.getElementById("horrorToggle");
+ if(!horrorToggle)return;
+ horrorToggle.addEventListener("click",()=>{
  const active=!document.body.classList.contains("horrorMode");
  document.body.classList.toggle("horrorMode",active);
  horrorToggle.setAttribute("aria-pressed",String(active));
  horrorToggle.title=active?"Exit horror mode":"Enter horror mode";
  horrorToggle.textContent=active?"✕":"◉";
  if(active){startHorrorSound();}else{stopHorrorSound();}
+ });
 });
 
 </script>
 
-<button id="horrorToggle" type="button" aria-label="Toggle horror theme" aria-pressed="false" title="Enter horror mode">◉</button>
-<div id="horrorOverlay" aria-hidden="true">
-<svg class="vineArt" viewBox="0 0 1000 800" preserveAspectRatio="none">
-<g fill="none" stroke="#263b29" stroke-width="7" stroke-linecap="round">
-<path d="M0 0 C90 80 20 140 110 220 S40 370 120 470 S40 650 90 800 M1000 0 C900 80 980 150 890 230 S970 390 880 490 S960 650 910 800"/>
-<path d="M0 180 Q130 130 160 270 T260 390 M1000 160 Q870 130 840 280 T740 410 M0 560 Q120 490 180 620 T280 760 M1000 550 Q880 490 820 620 T720 780" stroke-width="4"/>
-</g>
-<g fill="#17281a"><path d="M90 190q-65-55-74-2q44 9 74 2m20 75q-52-65-70-20q30 28 70 20m790-80q65-55 74-2q-44 9-74 2m-20 75q52-65 70-20q-30 28-70 20M150 650q-70-40-85 8q40 20 85-8m700 0q70-40 85 8q-40 20-85-8"/></g>
-</svg>
-<svg class="eyePair" viewBox="0 0 390 150" role="img" aria-label="A pair of eyes watching">
-<path class="vein" d="M35 75Q80 5 145 60Q195 0 245 60Q310 5 355 75M35 75Q80 145 145 90Q195 150 245 90Q310 145 355 75"/>
-<ellipse class="eyeball" cx="112" cy="75" rx="67" ry="39"/><ellipse class="eyeball" cx="278" cy="75" rx="67" ry="39"/>
-<circle class="iris" cx="112" cy="75" r="25"/><circle class="iris" cx="278" cy="75" r="25"/>
-<ellipse class="pupil" cx="112" cy="75" rx="10" ry="21"/><ellipse class="pupil" cx="278" cy="75" rx="10" ry="21"/>
-</svg>
-</div>
+
 
 </body></html>

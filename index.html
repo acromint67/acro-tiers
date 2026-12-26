@@ -321,6 +321,26 @@ body.horrorMode #horrorOverlay{opacity:1;visibility:visible}
 @keyframes eyeScan{0%,15%{transform:translateX(-12px)}48%,60%{transform:translateX(12px)}100%{transform:translateX(-8px)}}
 @keyframes pupilScan{0%,15%{transform:translateX(-17px)}48%,60%{transform:translateX(17px)}100%{transform:translateX(-12px)}}
 @media(prefers-reduced-motion:reduce){#horrorOverlay .iris,#horrorOverlay .pupil{animation:none!important}#horrorToggle{transition:none}}
+/* Deep-archive nightmare layer */
+body.horrorMode{animation:horrorPulse 7s steps(1,end) infinite}
+body.horrorMode::before{content:"";position:fixed;inset:0;z-index:10008;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 3px,#b9d0b20b 4px 5px),radial-gradient(ellipse at center,#0000 18%,#000d 100%);opacity:.85}
+body.horrorMode::after{content:"⟁ ᚷ 𖤐 ᛉ  ⟟ 𐌗 ᚦ  ⟁ ᛟ 𖤐 ᚷ  ⟟ ᛉ 𐌗 ᚦ";position:fixed;z-index:10009;left:0;right:0;top:8%;text-align:center;letter-spacing:.55em;font:700 clamp(12px,2vw,22px) monospace;color:#a8c09b;text-shadow:0 0 14px #a4c39a;pointer-events:none;animation:runeFlicker 5s steps(1,end) infinite}
+#horrorOverlay{background:radial-gradient(ellipse at center,#10191022 0%,#000e 78%);overflow:hidden}
+#horrorOverlay .eyePair{width:min(560px,90vw);height:auto;top:47%;filter:drop-shadow(0 0 25px #a9c39a99);animation:watcherFloat 6s ease-in-out infinite}
+#horrorOverlay .eyeball{fill:#dce5d7;stroke:#263b29;stroke-width:8}
+#horrorOverlay .iris{fill:#a9c79b}#horrorOverlay .pupil{fill:#020302}
+#horrorOverlay .vineArt{opacity:1;filter:drop-shadow(0 0 8px #37533b);animation:vinesBreathe 8s ease-in-out infinite alternate}
+#horrorOverlay .runeField{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;justify-items:center;color:#a7b99c;font:700 clamp(20px,5vw,54px) monospace;letter-spacing:.2em;text-shadow:0 0 14px #91b58b;opacity:.16;animation:runeDrift 13s linear infinite}
+#horrorOverlay .warningText{position:absolute;left:0;right:0;bottom:9%;text-align:center;color:#c5d2bd;font:700 clamp(11px,2.6vw,18px) monospace;letter-spacing:.32em;text-shadow:0 0 12px #9dbb91;opacity:.75;animation:warningFlicker 4s steps(1,end) infinite}
+#horrorOverlay .warningText span{display:block;margin-top:12px;font-size:.8em;letter-spacing:.55em;opacity:.65}
+@keyframes horrorPulse{0%,94%,100%{background-color:#030504}95%{background-color:#11180f}96%{background-color:#010201}}
+@keyframes watcherFloat{0%,100%{transform:translate(-50%,-50%) scale(.96)}50%{transform:translate(-50%,-52%) scale(1.04)}}
+@keyframes vinesBreathe{from{transform:scale(1);opacity:.72}to{transform:scale(1.035);opacity:1}}
+@keyframes runeDrift{0%{transform:translateY(-2%) rotate(-2deg)}50%{transform:translateY(2%) rotate(2deg)}100%{transform:translateY(-2%) rotate(-2deg)}}
+@keyframes runeFlicker{0%,70%,100%{opacity:.22}72%{opacity:.02}75%{opacity:.7}77%{opacity:.08}}
+@keyframes warningFlicker{0%,88%,100%{opacity:.75}89%{opacity:.08}91%{opacity:.9}93%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){body.horrorMode,#horrorOverlay .eyePair,#horrorOverlay .vineArt,#horrorOverlay .runeField,#horrorOverlay .warningText{animation:none!important}}
+
 
 </style>
 </head>
@@ -418,6 +438,8 @@ body.horrorMode #horrorOverlay{opacity:1;visibility:visible}
 <circle class="iris" cx="112" cy="75" r="25"/><circle class="iris" cx="278" cy="75" r="25"/>
 <ellipse class="pupil" cx="112" cy="75" rx="10" ry="21"/><ellipse class="pupil" cx="278" cy="75" rx="10" ry="21"/>
 </svg>
+<div class="runeField" aria-hidden="true"><span>ᚷ 𖤐 ᛉ</span><span>⟁ ᚦ 𐌗</span><span>𖤐 ⟟ ᛟ</span><span>ᛉ ᚷ ⟁</span><span>𐌗 𖤐 ᚦ</span><span>⟟ ᛟ ᛉ</span></div>
+<div class="warningText">ᚷ̷  DO NOT LOOK AWAY  ᚷ̷ <span>𖤐 ᛉ  THE WATCHER IS AWAKE  ᛉ 𖤐</span></div>
 </div>
 <strong>ACRO TIERS</strong><br>BUILT FOR THE BEDROCK PvP COMMUNITY · CREATED BY ACROMINT<br><span style="display:inline-block;margin-top:7px;color:#91a1b5;font-size:10px;letter-spacing:.7px">LAST UPDATED: 25 DECEMBER 2026</span></footer>
 <script>

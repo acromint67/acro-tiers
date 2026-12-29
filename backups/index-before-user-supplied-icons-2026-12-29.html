@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="google-site-verification" content="j-pFgd0i3S0oxB6KysiFxilyok2N8vbanvPOE3wKHdA" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ACROTIERS is a Minecraft Bedrock PvP rankings website featuring player tiers, mode rankings, comparisons, profiles and community tools.">
+<meta name="theme-color" content="#111722">
+<title>ACROTIERS – Minecraft Bedrock PvP Rankings | ACRO TIERS</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:#101620;color:#edf2f8;font-family:Arial,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
+header{padding:22px 18px 18px;background:linear-gradient(135deg,#1a2533,#121923);border-bottom:1px solid #293648}
+.headerInner,main{width:min(900px,100%);margin:auto}
+.logo{font-size:29px;font-weight:950;letter-spacing:2px;color:#f5f7fb}.tagline{margin:4px 0 0;color:#94a2b4;font-size:11px;letter-spacing:2px}
+.hero{padding:25px 0 8px}.eyebrow{color:#91a4bd;font-size:11px;font-weight:800;letter-spacing:1.5px}.hero h1{font-size:clamp(27px,6vw,43px);line-height:1.08;margin:8px 0 10px;letter-spacing:-1px}.hero p{color:#aeb9c8;max-width:610px;margin:0 0 18px;font-size:15px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:19px;max-width:570px}.stat{padding:11px 13px;background:#202c3d;border:1px solid #344459;border-radius:12px}.stat strong{display:block;font-size:21px;color:#f3c956}.stat span{font-size:10px;color:#aebbd0;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.action{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:13px;text-decoration:none;font-weight:800;font-size:16px}.primary{background:#f0f2f6;color:#141b26}.secondary{background:#202e40;color:#edf3fa}
+main{padding:22px 14px 45px}.sectionHead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 2px 13px}.sectionTitle{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900;color:#dce3ed}.trophy{font-size:22px}.sectionHead a{color:#aeb9c8;text-decoration:none;font-size:14px}
+#search{width:100%;padding:13px 15px;margin:0 0 13px;background:#151e2a;border:1px solid #293648;border-radius:12px;color:white;font-size:15px;outline:none}
+#search:focus{border-color:#6f91b8}
+.tools{display:grid;grid-template-columns:1fr 190px;gap:9px;margin-bottom:13px}#search{margin:0}#modeFilter{min-width:0;padding:0 12px;background:#151e2a;border:1px solid #293648;border-radius:12px;color:#edf2f8;font-size:14px}
+.playerMeta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:11px;border-top:1px solid #293648;color:#93a2b6;font-size:12px}.score{color:#f3c956;font-weight:900}.testedCount{color:#b8c6d8}
+
+.playerList{display:grid;gap:14px}.playerCard{background:#171f2c;border:1px solid #263344;border-radius:18px;padding:13px;overflow:hidden}
+.playerHead{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,.8fr);align-items:center;gap:13px}
+.rankBanner{height:112px;position:relative;display:flex;align-items:center;overflow:hidden;border-radius:8px 8px 8px 8px;background:linear-gradient(115deg,#f4c64f,#eaa92d 75%,#d99522);clip-path:polygon(0 0,100% 0,83% 100%,0 100%)}
+.rankBanner.silver{background:linear-gradient(115deg,#b7c6cc,#7f969f 75%,#617983)}.rankBanner.bronze{background:linear-gradient(115deg,#c98b5a,#895333 75%,#613a27)}.rankBanner.rank4{background:linear-gradient(115deg,#6b9ee8,#315bb8 75%,#203b7a)}.rankBanner.rank5{background:linear-gradient(115deg,#9b78d8,#6742a5 75%,#432b72)}.rankBanner.rank6{background:linear-gradient(115deg,#42bca7,#187e70 75%,#10584f)}.rankBanner.rank7{background:linear-gradient(115deg,#e77ca8,#b83d70 75%,#81294d)}
+.rankNumber{position:relative;z-index:3;font-size:clamp(36px,8vw,58px);font-weight:1000;font-style:italic;color:white;text-shadow:0 3px 4px #0008;padding-left:16px}
+.bannerShade{position:absolute;z-index:2;left:62px;top:0;bottom:0;width:48%;background:linear-gradient(110deg,#ffffff35,#ffffff12 65%,transparent);border-left:1px solid #ffffff55;border-right:1px solid #ffffff22;pointer-events:none}.bannerPfp{position:absolute;z-index:3;left:76px;top:50%;transform:translateY(-50%);width:62px;height:62px;object-fit:cover;border-radius:8px;border:2px solid #fff8;box-shadow:0 3px 12px #0006;background:#263343}.skin{display:none}
+.playerInfo{min-width:0}.nameLine{display:flex;align-items:center;gap:9px;min-width:0}.profilePfp{width:42px;height:42px;flex:0 0 42px;border-radius:50%;object-fit:cover;background:#202c3d;border:2px solid #f0c44c;box-shadow:0 0 0 2px #101722}.playerName{font-size:clamp(19px,4.6vw,30px);font-weight:950;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.playerTitle{display:flex;align-items:center;gap:8px;margin-top:7px;color:#aebbd0;font-size:14px;line-height:1.2}
+.titleIcon{font-size:25px;color:#ffcf4a}.titleText{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modeGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:13px}
+.mode{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.modeName{max-width:100%;color:#aebbd0;font-size:11px;font-weight:800;text-align:center;line-height:1.15;white-space:normal;overflow-wrap:anywhere;min-height:25px;display:flex;align-items:center;justify-content:center}
+.modeIcon{width:58px;height:58px;flex:0 0 58px;border-radius:50%;background:linear-gradient(145deg,#182536,#0d1520);border:3px solid #26364a;box-shadow:0 2px 7px #0005, inset 0 1px 3px #ffffff12;display:grid;place-items:center;padding:5px;overflow:visible}
+.modeIcon img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;image-rendering:auto;background:transparent}.modeIcon.failed img{display:none}
+.modeTier{min-width:53px;text-align:center;padding:3px 5px;border-radius:8px;background:#202c3d;color:#f5cb51;font-size:16px;font-weight:950}
+.modeTier.ht{color:#f5c94b}
+.playerMeta .score{font-variant-numeric:tabular-nums}
+@media(max-width:540px){.tools{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:9px}.stat strong{font-size:18px}.stat span{font-size:9px}}
+.modeTier.ht{color:#f5c94b}.modeTier.mt{color:#f08a32}.modeTier.lt{color:#c2d0df}.modeTier.st{color:#8b5a2b}.modeTier.na{color:#8794a6}
+.empty{padding:25px;text-align:center;color:#9eacbe;background:#171f2c;border:1px dashed #344459;border-radius:14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;color:#9eacbe;font-size:12px}
+.legend span{background:#1a2432;border:1px solid #2c3a4d;padding:6px 9px;border-radius:20px}
+footer{text-align:center;padding:25px;color:#77869a;font-size:11px;letter-spacing:1.5px}
+.pvpCompare{margin:14px 0 0;max-width:620px;background:#172231;border:1px solid #344459;border-radius:13px;overflow:hidden}
+.pvpCompare summary{padding:13px 15px;cursor:pointer;list-style:none;font-weight:900;color:#f2c956}
+.pvpCompare summary::-webkit-details-marker{display:none}
+.pvpCompare summary:after{content:"＋";float:right;color:#cbd6e4}
+.pvpCompare[open] summary:after{content:"－"}
+.compareBody{padding:0 14px 14px;border-top:1px solid #2c3a4d}
+.compareGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.compareGrid label{display:block;color:#aebbd0;font-size:11px;font-weight:800;margin-bottom:5px}
+.compareGrid select{width:100%;min-width:0;padding:12px;background:#101722;border:1px solid #344459;border-radius:9px;color:#edf2f8;font-size:14px}
+.compareMode{margin-top:10px}
+.compareMode label{display:block;color:#aebbd0;font-size:11px;font-weight:800;margin-bottom:5px}
+.compareMode select{width:100%;padding:12px;background:#101722;border:1px solid #344459;border-radius:9px;color:#edf2f8;font-size:14px}
+.compareRun{margin-top:12px;padding:11px 16px;border:0;border-radius:9px;background:#f0c34f;color:#18202b;font-weight:950;font-size:14px;cursor:pointer}
+.compareResult{margin-top:12px;padding:13px;background:#101722;border:1px solid #344459;border-radius:10px;color:#dce5f0;font-size:14px;min-height:48px}
+.compareWinner{color:#f5c94b;font-weight:950;font-size:17px}
+.compareNote{display:block;color:#91a1b5;font-size:11px;margin-top:5px}
+.liveRun{background:#294b67;color:#edf6ff;margin-left:7px}.liveArena{margin-top:12px;padding:13px;background:linear-gradient(145deg,#101a29,#172638);border:1px solid #3b536c;border-radius:12px}.liveTop{display:flex;justify-content:space-between;gap:8px;color:#f4cb62;font-size:11px;letter-spacing:1px}
+.liveControls{display:flex;align-items:center;gap:10px}.liveClose{border:1px solid #53677d;border-radius:7px;padding:5px 9px;background:#26384b;color:#e8f0f8;font-size:10px;font-weight:900;letter-spacing:.5px;cursor:pointer}.liveClose:hover{background:#354b63}.liveTop span{color:#9fb3ca}.liveFighters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}.fighter{min-width:0}.fighter b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#edf2f8;font-size:13px}.healthTrack{height:9px;margin:7px 0 4px;background:#303b4a;border-radius:20px;overflow:hidden}.healthTrack i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#54d68b,#a2ed8b);transition:width .45s ease}.fighter small{color:#9eafc3;font-size:11px}.liveFeed{margin-top:12px;min-height:74px;padding:11px;background:#0c1420;border:1px solid #293b50;border-radius:9px;color:#d9e5f2;font-size:13px;line-height:1.55}.liveFeed strong{color:#f4cb62}.liveArena[hidden]{display:none!important}@media(max-width:420px){.liveRun{margin-left:0;margin-top:8px;width:100%}}
+@media(max-width:420px){.compareGrid{grid-template-columns:1fr}}
+
+@media(max-width:540px){header{padding:18px 15px}.logo{font-size:26px}.hero{padding-top:22px}.hero p{font-size:14px}.action{min-height:50px;padding:0 17px}.playerCard{padding:10px;border-radius:16px}.playerHead{grid-template-columns:minmax(0,1fr) minmax(105px,.78fr);gap:8px}.rankBanner{height:96px}.skin{height:105px;width:105px;right:10%;bottom:-8px}.bannerPfp{left:68px;width:52px;height:52px}.rankNumber{padding-left:12px}.playerTitle{font-size:12px;gap:5px}.profilePfp{width:36px;height:36px;flex-basis:36px}.titleIcon{font-size:21px}.modeGrid{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:10px}.modeIcon{width:49px;height:49px}.modeTier{font-size:15px;min-width:49px}}
+
+/* Demo profile is only a compact top-right avatar menu. */
+.socialAction{display:inline-flex;align-items:center;justify-content:center;gap:9px}.socialIcon{width:19px;height:19px;flex:0 0 19px}.discordIcon{color:#9aa8ff}.youtubeIcon{color:#ff4545}
+
+.headerInner{position:relative}
+.demoProfile[hidden]{display:none!important}
+.demoIdentity strong{display:block;font-size:16px}.demoIdentity span{font-size:11px;color:#94a2b4}
+
+.playerSubtitle{margin-top:2px;color:#91a1b5;font-size:12px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.unlistedBox{margin-left:16px;padding:9px 11px;background:#69717d;color:#f5f7fa;border:1px solid #aeb5bf;border-radius:7px;font-size:11px;font-weight:950;letter-spacing:1.5px;box-shadow:0 2px 8px #0004}.playerDescription{margin-top:13px;border:1px solid #2c3a4d;border-radius:10px;background:#121a26;overflow:hidden}.playerDescription summary{padding:10px 12px;color:#cbd6e4;font-size:12px;font-weight:900;cursor:pointer;list-style:none}.playerDescription summary::-webkit-details-marker{display:none}.playerDescription summary:after{content:"+";float:right;color:#f3c956;font-size:16px}.playerDescription[open] summary:after{content:"−"}.descriptionText{padding:0 12px 12px;color:#9eacbe;font-size:13px}
+
+
+.authStatus{min-height:20px;color:#aebbd0;font-size:12px;margin:10px 0 0}.ownerPanel{margin:24px 0;padding:15px;background:#141d29;border:1px solid #344459;border-radius:14px}.ownerPanel summary{font-weight:900;cursor:pointer;color:#cbd6e4}.ownerPanel button{border:0;cursor:pointer;border-radius:9px;padding:10px 14px;background:#e9bd4c;color:#18202b;font-weight:900}.ownerPanel button:disabled{opacity:.55;cursor:wait}.ownerStatus{min-height:20px;margin:9px 0 0;color:#aebbd0;font-size:12px}.inboxSection[hidden]{display:none!important}.requestItem{padding:13px;margin:10px 0;background:#101722;border:1px solid #344459;border-radius:12px}.requestItem strong{color:#f3c956}.requestItem p{margin:4px 0;color:#cbd6e4;font-size:13px;overflow-wrap:anywhere}.requestItem small{color:#91a1b5}.inboxActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.inboxActions button{padding:8px 11px;border-radius:8px;background:#26364a;color:#edf2f8;font-weight:700}@media(max-width:540px){.authGrid{grid-template-columns:1fr}}
+
+/* ACRO TIERS visual refresh */
+:root{--accent:#f5c94b;--panel:#172333;--line:#34465c}
+body{background:radial-gradient(ellipse at 50% -15%,#263c58 0,#111a27 42%,#0b111a 100%);background-attachment:fixed}
+header{position:relative;isolation:isolate;background:linear-gradient(125deg,#1b2b40ee,#111a28f2 68%,#17253aee);border-bottom:1px solid #3a506a;box-shadow:0 18px 55px #0005}
+header:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background-image:linear-gradient(#9bb9d51c 1px,transparent 1px),linear-gradient(90deg,#9bb9d51c 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(to bottom,black,transparent)}
+.logo{letter-spacing:3px;text-shadow:0 0 24px #f5c94b30}
+.hero{padding-top:32px}
+.hero h1{background:linear-gradient(100deg,#fff 5%,#d9e7f7 55%,#f5c94b 100%);background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:none}
+.eyebrow{display:inline-flex;padding:6px 10px;border:1px solid #58708b;border-radius:30px;background:#203149;color:#c5d8ee}
+.action{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;border:1px solid #ffffff18;box-shadow:0 5px 16px #0003}
+.action:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 10px 24px #0005}
+.primary{background:linear-gradient(135deg,#ffe18a,#e8b63e);color:#18202b}
+.secondary{background:linear-gradient(135deg,#2a3e56,#1b2a3d);border-color:#49617d}
+.soundToggle{cursor:pointer;background:#1c3544;color:#c9f7e8;border:1px solid #3a786b;font-size:13px;padding:0 15px}
+.soundToggle[aria-pressed="false"]{color:#aebbd0;border-color:#435267;background:#202a38}
+.stats{max-width:650px}
+.stat{background:linear-gradient(145deg,#25364a,#192536);border-color:#40546d;box-shadow:0 8px 20px #0002;transition:transform .2s ease}
+.stat:hover{transform:translateY(-3px)}
+.stat strong{font-size:24px;text-shadow:0 0 18px #f3c95635}
+main{padding-top:30px}
+.sectionTitle{letter-spacing:.5px}
+#search,#modeFilter,.compareGrid select,.compareMode select{transition:border-color .2s,box-shadow .2s}
+#search:focus,#modeFilter:focus,.compareGrid select:focus,.compareMode select:focus{border-color:#e4bd58;box-shadow:0 0 0 3px #e4bd5825}
+.playerList{gap:17px}
+.playerCard{position:relative;background:linear-gradient(145deg,#1a2636,#131d2a 75%);border:1px solid #34465b;box-shadow:0 10px 28px #0003;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.playerCard:after{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#f5c94b88,transparent);opacity:.55;pointer-events:none}
+.playerCard:hover{transform:translateY(-3px);border-color:#607b99;box-shadow:0 16px 34px #0005}
+.rankBanner{box-shadow:inset 0 0 24px #ffffff20,0 5px 15px #0003}
+.modeIcon{transition:transform .18s ease,box-shadow .18s ease;background:linear-gradient(145deg,#182536,#0b121d)}
+.mode:hover .modeIcon{transform:translateY(-3px) scale(1.06);box-shadow:0 0 0 2px #f5c94b66,0 8px 18px #0005}
+.modeTier{border:1px solid #ffffff0c;box-shadow:inset 0 1px #ffffff0a}
+.playerDescription{border-color:#3b4e65}
+.playerDescription summary:hover{color:#f5d77c}
+.pvpCompare{max-width:100%;background:linear-gradient(145deg,#1b2a3c,#121c2a);border-color:#49617b;box-shadow:0 12px 30px #0003}
+.compareRun{transition:transform .16s,filter .16s,box-shadow .16s;box-shadow:0 5px 14px #0003}
+.compareRun:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 8px 18px #0004}
+.liveArena{box-shadow:inset 0 0 30px #5aa4df0b}
+.liveFeed{border-color:#3a5069}
+footer{border-top:1px solid #243449;background:#0b121c;letter-spacing:2px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f5c94b;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}\n.reduceMotion *, .reduceMotion *:before, .reduceMotion *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+
+.topControls{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:20;margin:0 0 16px}
+.topControl{min-height:39px;padding:0 13px;border-radius:10px;font-size:12px;font-weight:900;letter-spacing:.5px;cursor:pointer;transition:filter .18s,transform .18s}
+.topControl:hover{filter:brightness(1.13);transform:translateY(-1px)}
+.settingsToggle{background:#26384d;color:#e8f0fa;border:1px solid #526b87}
+.topControls .soundToggle{background:#1c3544;color:#c9f7e8;border:1px solid #3a786b}
+.topControls .soundToggle[aria-pressed="false"]{color:#aebbd0;border-color:#435267;background:#202a38}
+.settingsPanel{position:absolute;z-index:30;top:47px;left:0;width:min(260px,calc(100vw - 40px));padding:14px;background:#172536;border:1px solid #506781;border-radius:13px;box-shadow:0 16px 36px #0008}
+.settingsPanel[hidden]{display:none!important}
+.settingsHeading{font-size:12px;font-weight:950;letter-spacing:1px;color:#f5c94b;margin-bottom:11px}
+.settingOption{display:flex;align-items:center;gap:9px;color:#e3ebf5;font-size:13px;font-weight:700;cursor:pointer}
+.settingOption input{accent-color:#f5c94b;width:16px;height:16px}
+.settingsPanel p{margin:10px 0 0;color:#91a1b5;font-size:11px}
+
+.siteInfo{margin-top:13px;padding-top:11px;border-top:1px solid #34465c}
+.siteInfo summary{cursor:pointer;color:#f5d77c;font-size:11px;font-weight:950;letter-spacing:.55px;list-style:none}
+.siteInfo summary::-webkit-details-marker{display:none}
+.siteInfo summary:after{content:"＋";float:right;color:#cbd6e4}
+.siteInfo[open] summary:after{content:"－"}
+.siteInfoBody{padding-top:8px;color:#c2cedd;font-size:11px;line-height:1.5}
+.siteInfoBody h3{margin:9px 0 5px;color:#f5c94b;font-size:12px;letter-spacing:.35px}
+.siteInfoBody p{margin:5px 0;color:#b6c4d5;font-size:11px}
+.siteInfoBody strong{color:#edf3fa}
+.siteInfoBody .siteDisclaimer{margin-top:9px;padding:8px;background:#101a27;border-left:2px solid #71849b;border-radius:4px;color:#91a1b5}
+
+@media(max-width:540px){.topControls{margin-bottom:13px}.topControl{min-height:37px;padding:0 11px;font-size:11px}}
+
+/* PREMIUM LEADERBOARD POLISH */
+html{scroll-padding-top:18px}
+::selection{background:#f5c94b55;color:#fff}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.05px}
+header{padding-top:18px}
+.headerInner,main{width:min(1040px,100%)}
+.logo{font-size:clamp(28px,4vw,38px);letter-spacing:4px}
+.tagline{font-size:10px;letter-spacing:2.4px}
+.hero{padding-top:38px;padding-bottom:12px}
+.hero h1{font-size:clamp(36px,7vw,62px);letter-spacing:-2px;line-height:1.01;margin:15px 0}
+.hero p{font-size:clamp(14px,2vw,17px);line-height:1.65;max-width:660px}
+.eyebrow{font-size:10px;letter-spacing:1.8px}
+.topControls{margin-bottom:20px}
+.topControl{backdrop-filter:blur(12px);box-shadow:0 5px 18px #0003}
+.stats{gap:12px;margin-top:26px}
+.stat{padding:15px 17px;border-radius:15px}
+.stat strong{font-size:29px}
+.stat span{font-size:10px;letter-spacing:1.4px}
+main{padding-top:36px}
+.sectionHead{margin-bottom:16px}
+.sectionTitle{font-size:21px;letter-spacing:.4px}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,230px);gap:11px;margin:0 0 9px}
+.searchWrap{display:flex;align-items:center;gap:10px;min-width:0;padding:0 12px;background:#111c2a;border:1px solid #354a63;border-radius:13px;box-shadow:inset 0 1px #ffffff08;transition:border-color .2s,box-shadow .2s}
+.searchWrap:focus-within{border-color:#e4bd58;box-shadow:0 0 0 3px #e4bd5820}
+.searchWrap>span{font-size:24px;color:#91a9c3;line-height:1}
+#search{min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;padding:14px 0!important;margin:0!important}
+#clearSearch{width:30px;height:30px;flex:0 0 30px;border:0;border-radius:8px;background:#29394d;color:#dce6f2;font-size:20px;cursor:pointer}
+#clearSearch:hover{background:#405775}
+#modeFilter{min-height:50px;border-color:#354a63;border-radius:13px;background:#111c2a;padding:0 14px}
+.resultsBar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 2px 15px;color:#91a1b5;font-size:11px}
+#resultsCount{font-weight:700}
+#activeFilterLabel{color:#f3cb66;font-size:9px;font-weight:950;letter-spacing:1.5px}
+.playerList{gap:18px}
+.playerCard{padding:16px;border-radius:20px;background:linear-gradient(145deg,#1c2a3c 0%,#121c2a 78%);border-color:#344b65;box-shadow:0 12px 30px #0003}
+.playerCard:hover{transform:translateY(-4px);border-color:#6a829e;box-shadow:0 18px 38px #0005}
+.rankBanner{height:124px;border-radius:12px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+.rankNumber{font-size:clamp(43px,8vw,65px)}
+.playerName{font-size:clamp(20px,4vw,32px)}
+.playerSubtitle{font-size:11px}
+.playerTitle{margin-top:9px}
+.modeGrid{gap:10px;margin-top:17px}
+.modeIcon{width:58px;height:58px;padding:10px}
+.modeName{font-size:11px;letter-spacing:.2px}
+.modeTier{min-width:58px;padding:5px 7px;border-radius:9px;font-size:16px}
+.playerMeta{margin-top:15px;padding-top:13px}
+.playerDescription{margin-top:15px;border-radius:12px}
+.playerDescription summary{padding:12px 14px}
+.descriptionText{padding:0 14px 14px;line-height:1.65}
+.legend{margin:18px 0 4px;gap:9px}
+.legend span{padding:8px 12px;border-radius:10px}
+.pvpCompare{border-radius:16px}
+.pvpCompare summary{padding:16px}
+.compareBody{padding:0 16px 16px}
+.compareRun{min-height:43px;border-radius:11px}
+.liveArena{border-radius:14px}
+footer{padding:28px 16px;line-height:1.8}
+.action,.topControl,button,select{ -webkit-tap-highlight-color:transparent}
+button:active,.action:active{transform:scale(.98)}
+#scrollProgress{position:fixed;z-index:1000;left:0;top:0;width:0;height:3px;background:linear-gradient(90deg,#6bb8ff,#f5c94b);box-shadow:0 0 12px #f5c94b88}
+#backToTop{position:fixed;z-index:80;right:18px;bottom:18px;width:46px;height:46px;border:1px solid #647c98;border-radius:14px;background:#1b2b40eF;color:#f6d477;font-size:20px;font-weight:900;box-shadow:0 10px 28px #0007;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s}
+#backToTop.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.empty{padding:36px 20px;border-radius:17px}
+@media(max-width:640px){
+ .hero{padding-top:27px}.hero h1{font-size:clamp(34px,10vw,48px)}
+ .tools{grid-template-columns:1fr}
+ .playerCard{padding:12px}
+ .rankBanner{height:104px}
+ .modeGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 7px}
+ .modeIcon{width:52px;height:52px}
+ .resultsBar{font-size:10px}
+ #backToTop{right:12px;bottom:12px}
+}
+@media(min-width:900px){.playerCard{padding:18px}.playerHead{grid-template-columns:minmax(0,1fr) minmax(180px,.8fr)}}
+@media(prefers-reduced-motion:reduce){.playerCard:hover,.action:hover,.topControl:hover{transform:none}}
+
+
+/* UPGRADE: leaderboard controls + player quick actions */
+.tools{grid-template-columns:minmax(0,1fr) minmax(155px,200px) minmax(155px,190px)}
+#sortFilter{min-width:0;width:100%;padding:0 12px;background:#151e2a;border:1px solid #293648;border-radius:12px;color:#edf2f8;font-size:13px}
+#sortFilter:focus{border-color:#e4bd58;box-shadow:0 0 0 3px #e4bd5825;outline:none}
+.cardActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cardAction{min-height:37px;padding:0 12px;border:1px solid #3b5068;border-radius:9px;background:#1d2c3e;color:#dce8f6;font-size:11px;font-weight:900;letter-spacing:.35px;cursor:pointer;transition:transform .16s,border-color .16s,background .16s}
+.cardAction:hover{transform:translateY(-2px);border-color:#e2bd5a;background:#263b53}
+.cardAction.comparePlayerBtn{background:linear-gradient(135deg,#f8d978,#dba936);border-color:#f5d77c;color:#172131}
+.cardAction:focus-visible{outline:2px solid #f5c94b;outline-offset:3px}
+@media(max-width:700px){.tools{grid-template-columns:1fr 1fr} .searchWrap{grid-column:1/-1}}
+@media(max-width:420px){.tools{grid-template-columns:1fr 1fr}#modeFilter,#sortFilter{min-height:44px;font-size:12px}.cardAction{flex:1}}
+
+
+/* COMMUNITY HUB */
+.hubNav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px;padding:10px 0;border-top:1px solid #34465c}
+.hubNav a{color:#dce7f5;text-decoration:none;font-size:10px;font-weight:950;letter-spacing:.8px;padding:8px 10px;border:1px solid #3b5068;border-radius:9px;background:#1a2a3d}
+.hubNav a:hover{border-color:#f5c94b;color:#f5d77c}
+.communityHub{margin-top:42px;display:grid;gap:18px;scroll-margin-top:18px}
+.hubIntro{padding:24px;border:1px solid #465d78;border-radius:18px;background:linear-gradient(130deg,#233c56,#142337 70%,#19283a);box-shadow:0 14px 34px #0004}
+.hubIntro h2{margin:10px 0 6px;font-size:clamp(25px,5vw,38px);letter-spacing:1px;color:#fff}
+.hubIntro p,.hubHeading p{margin:0;color:#aebed1;font-size:13px;line-height:1.6}
+.hubPanel{padding:18px;border:1px solid #344a63;border-radius:16px;background:linear-gradient(145deg,#19283a,#111c2a);scroll-margin-top:18px;box-shadow:0 10px 28px #0003}
+.hubHeading{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.hubHeading>span{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#263a52;font-size:22px}
+.hubHeading h3{margin:0 0 3px;color:#f5d77c;font-size:16px;letter-spacing:.7px}
+.hubProfileGrid,.hubAchievementGrid,.hubNewsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hubMiniProfile,.hubAchievement,.hubNews{padding:13px;border:1px solid #34465c;border-radius:12px;background:#111c2a;min-width:0}
+.hubMiniProfile strong,.hubAchievement strong,.hubNews h4{display:block;color:#f2f6fb;font-size:14px;margin:0 0 5px}
+.hubMiniProfile p,.hubAchievement p,.hubNews p{margin:0;color:#9eafc3;font-size:12px;line-height:1.5}
+.hubMiniProfile button{margin-top:10px;border:1px solid #526a86;border-radius:8px;background:#263b54;color:#edf4fc;padding:8px 10px;font-weight:850;font-size:11px;cursor:pointer}
+.hubControls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hubControls label,.hubFullLabel{display:block;color:#aebed1;font-size:10px;font-weight:900;letter-spacing:.8px}
+.hubControls select,.hubFullLabel select{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #40566f;border-radius:9px;background:#0e1825;color:#f2f6fb;font-size:13px}
+.hubFullLabel{max-width:420px}
+.hubButton{margin-top:12px;border:1px solid #f5d77c;border-radius:9px;padding:11px 16px;background:linear-gradient(135deg,#ffe18a,#e6b33a);color:#172131;font-weight:950;cursor:pointer}
+.hubResults{margin-top:12px;padding:13px;border:1px solid #34465c;border-radius:11px;background:#0d1723;color:#cbd7e5;font-size:13px;line-height:1.6}
+.hubMatch{padding:9px 0;border-bottom:1px solid #26384c}.hubMatch:last-child{border:0}.hubMatch strong{color:#f5d77c}
+.hubDisclaimer{display:block;margin-top:9px;color:#8395aa;font-size:10px;line-height:1.5}
+.hubNews .hubTag{display:inline-block;margin-bottom:8px;padding:4px 7px;border-radius:6px;background:#2a4059;color:#f5d77c;font-size:9px;font-weight:950;letter-spacing:1px}
+.hubNews small{display:block;margin-top:10px;color:#8395aa;font-size:9px;letter-spacing:.8px}
+.hubNews a{display:inline-block;margin-top:10px;color:#f5d77c;font-size:11px;font-weight:950;text-decoration:none}
+.hubAchievement{position:relative;padding-left:42px}.hubAchievement:before{content:"✦";position:absolute;left:13px;top:13px;color:#f5c94b;font-size:20px}
+.hubFootnote{padding:10px 12px;border-left:2px solid #617b98;background:#101b29;border-radius:5px}
+@media(max-width:560px){.hubProfileGrid,.hubAchievementGrid,.hubNewsGrid{grid-template-columns:1fr}.hubControls{grid-template-columns:1fr}.hubPanel{padding:14px}.hubNav{gap:6px}.hubNav a{font-size:9px;padding:7px}}
+
+.profileSong{margin:0 12px 12px;padding:12px;background:linear-gradient(145deg,#202f43,#131e2d);border:1px solid #465d79;border-radius:12px}.profileSongTitle{margin-bottom:9px;color:#f5d77c;font-size:11px;font-weight:950;letter-spacing:1px}.profileSongFrame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:9px;background:#080e17}.profileSongFrame iframe{width:100%;height:100%;border:0}.profileSong small{display:block;margin-top:8px;color:#9eacbe;font-size:11px}
+
+/* Smooth open/close motion for settings, expandable panels and profile boxes */
+.settingsPanel{
+ opacity:1;visibility:visible;transform:translateY(0) scale(1);
+ transform-origin:top left;
+ transition:opacity .24s ease,transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s linear 0s;
+ will-change:opacity,transform;
+}
+.settingsPanel[hidden]{
+ display:block!important;opacity:0;visibility:hidden;
+ transform:translateY(-9px) scale(.97);pointer-events:none;
+ transition:opacity .2s ease,transform .24s cubic-bezier(.4,0,.2,1),visibility 0s linear .24s;
+}
+.liveArena{opacity:1;transform:translateY(0);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.liveArena[hidden]{display:block!important;opacity:0;transform:translateY(-8px);visibility:hidden;pointer-events:none;position:absolute;left:-100000px}
+details::details-content{
+ display:block;content-visibility:hidden;opacity:0;transform:translateY(-5px);
+ transition:content-visibility .28s allow-discrete,opacity .24s ease,transform .28s cubic-bezier(.2,.8,.2,1);
+}
+details[open]::details-content{content-visibility:visible;opacity:1;transform:translateY(0)}
+@supports not selector(details::details-content){
+ details[open] .compareBody,details[open] .descriptionText,details[open] .siteInfoBody{animation:acroPanelIn .24s ease both}
+}
+@keyframes acroPanelIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+ .settingsPanel,.settingsPanel[hidden],.liveArena,.liveArena[hidden],details::details-content{transition:none!important;animation:none!important;transform:none!important}
+}
+
+
+/* ACRO TIERS: optional horror theme */
+body.horrorMode{background:#030504!important;color:#d6d9d5!important;filter:none}
+body.horrorMode header,body.horrorMode .playerCard,body.horrorMode .stat,body.horrorMode .pvpCompare,body.horrorMode .hubPanel,body.horrorMode .hubNews,body.horrorMode .hubAchievement,body.horrorMode .empty,body.horrorMode .compareResult,body.horrorMode .liveArena{background:#080b09!important;border-color:#18251b!important;box-shadow:0 0 18px #000!important}
+body.horrorMode .rankBanner,body.horrorMode .rankBanner.silver,body.horrorMode .rankBanner.bronze,body.horrorMode .rankBanner.rank4,body.horrorMode .rankBanner.rank5,body.horrorMode .rankBanner.rank6,body.horrorMode .rankBanner.rank7{background:linear-gradient(120deg,#080b09,#151b16)!important;filter:grayscale(1)}
+body.horrorMode .modeIcon,body.horrorMode input,body.horrorMode select,body.horrorMode .modeTier,body.horrorMode .hubResults{background:#050705!important;border-color:#202a21!important;color:#c8d0c8!important}
+body.horrorMode .logo,body.horrorMode .sectionTitle,body.horrorMode .playerName,body.horrorMode .hubHeading h3{color:#d9e0d8!important;text-shadow:0 0 9px #6a8b69}
+body.horrorMode .modeTier.ht,body.horrorMode .modeTier.mt,body.horrorMode .modeTier.lt,body.horrorMode .modeTier.st,body.horrorMode .score{color:#a9b9a6!important}
+body.horrorMode .action,body.horrorMode button,body.horrorMode .hubButton,body.horrorMode .compareRun{filter:grayscale(1);border-color:#29352a}
+#horrorToggle{position:relative;display:inline-flex;align-items:center;justify-content:center;margin:8px 0 0 8px;z-index:2;border:1px solid #202720;border-radius:50%;width:30px;height:30px;padding:0;background:#050705;color:#627064;font-size:14px;opacity:.28;box-shadow:0 2px 8px #0008;cursor:pointer;transition:opacity .25s,transform .25s,background .25s,border-color .25s}
+#horrorToggle:hover,#horrorToggle:focus-visible{opacity:1;transform:scale(1.18);background:#101810;border-color:#536b54;outline:none}
+body.horrorMode #horrorToggle{opacity:1}
+#horrorOverlay{position:fixed;inset:0;z-index:10010;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
+body.horrorMode #horrorOverlay{opacity:1;visibility:visible}
+#horrorOverlay .vineArt{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
+#horrorOverlay .eyePair{position:absolute;left:50%;top:48%;width:min(390px,78vw);height:150px;transform:translate(-50%,-50%);filter:drop-shadow(0 0 18px #77927766)}
+#horrorOverlay .eyeball{fill:#d9e0d7;stroke:#536653;stroke-width:5}
+#horrorOverlay .iris{fill:#748d72;transform-box:fill-box;transform-origin:center;animation:eyeScan 5.5s ease-in-out infinite alternate}
+#horrorOverlay .pupil{fill:#050705;transform-box:fill-box;transform-origin:center;animation:pupilScan 5.5s ease-in-out infinite alternate}
+#horrorOverlay .vein{fill:none;stroke:#3d593e;stroke-width:3;stroke-linecap:round;opacity:.9}
+@keyframes eyeScan{0%,15%{transform:translateX(-12px)}48%,60%{transform:translateX(12px)}100%{transform:translateX(-8px)}}
+@keyframes pupilScan{0%,15%{transform:translateX(-17px)}48%,60%{transform:translateX(17px)}100%{transform:translateX(-12px)}}
+@media(prefers-reduced-motion:reduce){#horrorOverlay .iris,#horrorOverlay .pupil{animation:none!important}#horrorToggle{transition:none}}
+/* Deep-archive nightmare layer */
+body.horrorMode{animation:horrorPulse 7s steps(1,end) infinite}
+body.horrorMode::before{content:"";position:fixed;inset:0;z-index:10008;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 3px,#b9d0b20b 4px 5px),radial-gradient(ellipse at center,#0000 18%,#000d 100%);opacity:.85}
+body.horrorMode::after{content:"⟁ ᚷ 𖤐 ᛉ  ⟟ 𐌗 ᚦ  ⟁ ᛟ 𖤐 ᚷ  ⟟ ᛉ 𐌗 ᚦ";position:fixed;z-index:10009;left:0;right:0;top:8%;text-align:center;letter-spacing:.55em;font:700 clamp(12px,2vw,22px) monospace;color:#a8c09b;text-shadow:0 0 14px #a4c39a;pointer-events:none;animation:runeFlicker 5s steps(1,end) infinite}
+#horrorOverlay{background:radial-gradient(ellipse at center,#10191022 0%,#000e 78%);overflow:hidden}
+#horrorOverlay .eyePair{width:min(560px,90vw);height:auto;top:47%;filter:drop-shadow(0 0 25px #a9c39a99);animation:watcherFloat 6s ease-in-out infinite}
+#horrorOverlay .eyeball{fill:#dce5d7;stroke:#263b29;stroke-width:8}
+#horrorOverlay .iris{fill:#a9c79b}#horrorOverlay .pupil{fill:#020302}
+#horrorOverlay .vineArt{opacity:1;filter:drop-shadow(0 0 8px #37533b);animation:vinesBreathe 8s ease-in-out infinite alternate}
+#horrorOverlay .runeField{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;justify-items:center;color:#a7b99c;font:700 clamp(20px,5vw,54px) monospace;letter-spacing:.2em;text-shadow:0 0 14px #91b58b;opacity:.16;animation:runeDrift 13s linear infinite}
+#horrorOverlay .warningText{position:absolute;left:0;right:0;bottom:9%;text-align:center;color:#c5d2bd;font:700 clamp(11px,2.6vw,18px) monospace;letter-spacing:.32em;text-shadow:0 0 12px #9dbb91;opacity:.75;animation:warningFlicker 4s steps(1,end) infinite}
+#horrorOverlay .warningText span{display:block;margin-top:12px;font-size:.8em;letter-spacing:.55em;opacity:.65}
+@keyframes horrorPulse{0%,94%,100%{background-color:#030504}95%{background-color:#11180f}96%{background-color:#010201}}
+@keyframes watcherFloat{0%,100%{transform:translate(-50%,-50%) scale(.96)}50%{transform:translate(-50%,-52%) scale(1.04)}}
+@keyframes vinesBreathe{from{transform:scale(1);opacity:.72}to{transform:scale(1.035);opacity:1}}
+@keyframes runeDrift{0%{transform:translateY(-2%) rotate(-2deg)}50%{transform:translateY(2%) rotate(2deg)}100%{transform:translateY(-2%) rotate(-2deg)}}
+@keyframes runeFlicker{0%,70%,100%{opacity:.22}72%{opacity:.02}75%{opacity:.7}77%{opacity:.08}}
+@keyframes warningFlicker{0%,88%,100%{opacity:.75}89%{opacity:.08}91%{opacity:.9}93%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){body.horrorMode,#horrorOverlay .eyePair,#horrorOverlay .vineArt,#horrorOverlay .runeField,#horrorOverlay .warningText{animation:none!important}}
+#horrorOverlay .photoEyes{position:absolute;inset:0;pointer-events:none}
+#horrorOverlay .photoEye{position:absolute;width:clamp(100px,17vw,230px);height:clamp(62px,10vw,135px);object-fit:cover;object-position:50% 48%;border-radius:48%;filter:grayscale(.8) brightness(.48) contrast(1.35);box-shadow:0 0 28px #9eb69a44;animation:photoWatch 8s ease-in-out infinite}
+#horrorOverlay .eye1{left:6%;top:13%;opacity:.76;--dx:25px;--dy:-18px;--rot:-8deg;animation-delay:-1s}
+#horrorOverlay .eye2{right:7%;top:18%;opacity:.68;--dx:-22px;--dy:16px;--rot:9deg;animation-delay:-4s}
+#horrorOverlay .eye3{left:13%;top:43%;opacity:.78;--dx:16px;--dy:19px;--rot:4deg;animation-delay:-2s}
+#horrorOverlay .eye4{right:12%;top:47%;opacity:.72;--dx:-18px;--dy:-20px;--rot:-5deg;animation-delay:-6s}
+#horrorOverlay .eye5{left:4%;bottom:12%;opacity:.62;--dx:24px;--dy:-12px;--rot:12deg;animation-delay:-3s}
+#horrorOverlay .eye6{right:4%;bottom:10%;opacity:.7;--dx:-24px;--dy:14px;--rot:-10deg;animation-delay:-5s}
+#horrorOverlay .eye7{left:42%;top:5%;opacity:.65;--dx:0px;--dy:18px;--rot:3deg;animation-delay:-2.5s}
+#horrorOverlay .eye8{left:40%;bottom:5%;opacity:.6;--dx:0px;--dy:-16px;--rot:-4deg;animation-delay:-7s}
+#horrorOverlay .eye9{left:43%;top:70%;opacity:.52;--dx:12px;--dy:-10px;--rot:7deg;animation-delay:-3.5s}
+@keyframes photoWatch{0%,100%{transform:translate(0,0) rotate(0) scale(1)}25%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(1.06)}55%{transform:translate(calc(var(--dx)*-1),calc(var(--dy)*-.5)) rotate(calc(var(--rot)*-1)) scale(.96)}80%{transform:translate(calc(var(--dx)*.3),calc(var(--dy)*-1)) rotate(0) scale(1.03)}}
+@media(max-width:600px){#horrorOverlay .photoEye{width:clamp(74px,22vw,120px);height:clamp(48px,14vw,78px)}}
+@media(prefers-reduced-motion:reduce){#horrorOverlay .photoEye{animation:none!important}}
+
+
+
+
+/* CORRUPTION EVENT — stylised, non-graphic horror */
+body.horrorMode{background:#080102!important;color:#d8caca!important;animation:corruptPage 5.7s steps(1,end) infinite}
+body.horrorMode header,body.horrorMode .playerCard,body.horrorMode .stat,body.horrorMode .pvpCompare,body.horrorMode .hubPanel,body.horrorMode .hubNews,body.horrorMode .hubAchievement,body.horrorMode .empty,body.horrorMode .compareResult,body.horrorMode .liveArena{
+ background:linear-gradient(145deg,#100406 0%,#080203 58%,#210509 100%)!important;
+ border-color:#57121b!important;box-shadow:0 0 2px #b20d26,0 0 22px #5d071c66!important;
+ animation:cardCorrupt 9s steps(1,end) infinite
+}
+body.horrorMode .logo,body.horrorMode .sectionTitle,body.horrorMode .playerName,body.horrorMode .hubHeading h3{
+ color:#e6c8ca!important;text-shadow:2px 0 #9d0925,-2px 0 #27000a,0 0 16px #c0002d!important
+}
+body.horrorMode button,body.horrorMode .action,body.horrorMode .hubButton,body.horrorMode .compareRun{
+ color:#f0dadd!important;border-color:#7b1a2a!important;background:#18050a!important
+}
+body.horrorMode::before{
+ background:repeating-linear-gradient(0deg,#0000 0 2px,#e7b4bc0d 3px 4px),linear-gradient(90deg,#2a000b16 0 48%,#f0002410 49% 51%,#0000 52%),radial-gradient(ellipse at center,#21030b11 0%,#000e 90%)!important;
+ animation:scanCorrupt 1.8s steps(2,end) infinite
+}
+body.horrorMode::after{color:#bd263d!important;text-shadow:0 0 8px #f00035,0 0 24px #850018!important;animation:runeFlicker 2.7s steps(1,end) infinite!important}
+#horrorOverlay{background:radial-gradient(ellipse at center,#29030a22 0%,#080003dd 78%,#000 100%)!important}
+#horrorOverlay .vineArt{filter:sepia(1) saturate(4) hue-rotate(300deg) brightness(.55);opacity:.95}
+#horrorOverlay .photoEye{filter:grayscale(1) sepia(.28) hue-rotate(300deg) brightness(.58) contrast(1.55)!important;box-shadow:0 0 25px #a4002a88!important}
+#horrorOverlay .runeField span,#horrorOverlay .warningText{color:#e04459!important;text-shadow:0 0 8px #a00020,0 0 25px #8d001d!important}
+#horrorOverlay .warningText{animation:warningFlicker 2.4s steps(1,end) infinite!important}
+#horrorOverlay .creatureLayer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#horrorOverlay .creature{position:absolute;width:clamp(105px,18vw,245px);height:clamp(190px,36vh,390px);opacity:.68;filter:drop-shadow(0 0 22px #9b001f);animation:creatureDrift 11s ease-in-out infinite}
+#horrorOverlay .creature::before{content:"";position:absolute;left:25%;top:8%;width:50%;height:35%;border-radius:48% 48% 38% 38%;background:radial-gradient(ellipse at 30% 55%,#b7a5a1 0 3%,transparent 5%),radial-gradient(ellipse at 70% 55%,#b7a5a1 0 3%,transparent 5%),linear-gradient(90deg,#050204,#211016 45%,#050204);box-shadow:0 0 30px #500011}
+#horrorOverlay .creature::after{content:"";position:absolute;left:5%;top:35%;width:90%;height:63%;background:linear-gradient(90deg,transparent 0 12%,#090307 13% 25%,#251018 48%,#090307 78% 88%,transparent 89%),linear-gradient(#18070d,#030204);clip-path:polygon(38% 0,62% 0,75% 18%,100% 100%,72% 80%,60% 100%,50% 60%,38% 100%,25% 80%,0 100%,25% 18%);opacity:.95}
+#horrorOverlay .creature i,#horrorOverlay .creature b{position:absolute;z-index:2;top:26%;width:9%;height:4%;background:#d9c8c3;box-shadow:0 0 13px #f6e6e6,0 0 24px #c0002b}
+#horrorOverlay .creature i{left:38%}#horrorOverlay .creature b{right:38%}
+#horrorOverlay .creatureA{left:1%;top:23%;animation-delay:-3s}
+#horrorOverlay .creatureB{right:1%;top:31%;transform:scale(.8);animation-delay:-7s}
+#horrorOverlay .creatureC{left:43%;bottom:-12%;transform:scale(.65);opacity:.42;animation-delay:-5s}
+#horrorOverlay .redMarks{position:absolute;inset:0;opacity:.28;background:
+ radial-gradient(ellipse at 8% 22%,#870019 0 1.2%,transparent 2.2%),
+ radial-gradient(ellipse at 92% 32%,#9d001f 0 1.6%,transparent 2.5%),
+ radial-gradient(ellipse at 18% 82%,#740018 0 1%,transparent 2%),
+ radial-gradient(ellipse at 78% 76%,#9b001f 0 1.4%,transparent 2.3%),
+ linear-gradient(117deg,transparent 0 18%,#75001744 18.2% 18.7%,transparent 19% 72%,#7d001b33 72.2% 72.8%,transparent 73%)}
+@keyframes corruptPage{0%,91%,100%{filter:none}92%{filter:contrast(1.35) saturate(1.5) hue-rotate(-12deg)}93%{filter:invert(.08) contrast(1.5)}94%{filter:none}}
+@keyframes scanCorrupt{0%,100%{transform:translateX(0)}30%{transform:translateX(1px)}31%{transform:translateX(-3px)}32%{transform:translateX(0)}}
+@keyframes cardCorrupt{0%,94%,100%{transform:translate(0)}95%{transform:translate(2px,-1px)}96%{transform:translate(-2px,1px)}}
+@keyframes creatureDrift{0%,100%{translate:0 0;scale:1}35%{translate:12px -13px;scale:1.04}68%{translate:-9px 9px;scale:.97}}
+@media(prefers-reduced-motion:reduce){body.horrorMode,body.horrorMode::before,body.horrorMode::after,#horrorOverlay .creature,#horrorOverlay .warningText{animation:none!important}}
+
+
+/* Deep-space dread: looming shadows, crawling shapes and aggressive signal corruption */
+#horrorOverlay .creatureLayer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#horrorOverlay .lurker{position:absolute;top:7%;width:clamp(125px,22vw,300px);height:82%;opacity:0;filter:blur(1px) drop-shadow(0 0 28px #850018);background:
+ radial-gradient(ellipse at 50% 20%,#030103 0 13%,transparent 14%),
+ linear-gradient(78deg,transparent 0 25%,#030103 26% 31%,transparent 32% 68%,#030103 69% 74%,transparent 75%),
+ linear-gradient(90deg,transparent 0 35%,#080207 36% 64%,transparent 65%);
+ clip-path:polygon(42% 0,58% 0,69% 13%,65% 27%,82% 43%,100% 82%,78% 71%,67% 100%,52% 73%,38% 100%,26% 72%,0 87%,22% 42%,35% 27%,31% 13%);
+ animation:lurkerReveal 13s steps(1,end) infinite}
+#horrorOverlay .lurkerLeft{left:-4%;animation-delay:-5s}
+#horrorOverlay .lurkerRight{right:-4%;transform:scaleX(-1);animation-delay:-10s}
+#horrorOverlay .crawlShadow{position:absolute;left:0;right:0;bottom:-4%;height:25%;opacity:.85;background:repeating-linear-gradient(165deg,transparent 0 9%,#050105 9.5% 11%,transparent 11.5% 17%),linear-gradient(0deg,#030103 0%,transparent 100%);filter:blur(5px);animation:crawlPulse 6s ease-in-out infinite}
+@keyframes lurkerReveal{0%,9%,14%,56%,60%,100%{opacity:0}10%,12%,57%{opacity:.76}11%,13%,58%{opacity:.16}59%{opacity:.9}}
+@keyframes crawlPulse{0%,100%{transform:translateY(8%) scaleX(.94)}50%{transform:translateY(-9%) scaleX(1.04)}}
+body.horrorMode{animation:signalBreak 3.1s steps(1,end) infinite!important}
+body.horrorMode::before{background:repeating-linear-gradient(0deg,#0000 0 1px,#ffb7c20c 2px 3px),repeating-linear-gradient(90deg,transparent 0 11%,#ed00220a 11.2% 11.5%),radial-gradient(ellipse at center,#4c001322 0%,#000e 88%)!important;animation:hardGlitch 2.2s steps(1,end) infinite!important}
+body.horrorMode::after{content:"⟁ ᚷ̷ 𖤐 ᛉ";letter-spacing:.8em;animation:signalText 4s steps(1,end) infinite!important}
+body.horrorMode header,body.horrorMode .playerCard,body.horrorMode .hubPanel,body.horrorMode .pvpCompare{animation:cardSignal 5s steps(1,end) infinite!important}
+@keyframes hardGlitch{0%,83%,100%{transform:none;clip-path:none;filter:none}84%{transform:translateX(7px);clip-path:inset(12% 0 70% 0);filter:contrast(2)}85%{transform:translateX(-9px);clip-path:inset(61% 0 20% 0);filter:hue-rotate(90deg)}86%{transform:none;clip-path:inset(0 0 0 0)}91%{transform:translateX(2px);filter:invert(.18)}92%{transform:none;filter:none}}
+@keyframes signalBreak{0%,88%,100%{filter:none}89%{filter:contrast(1.6) saturate(1.8)}90%{filter:brightness(.55) contrast(2)}91%{filter:none}}
+@keyframes cardSignal{0%,94%,100%{transform:none}95%{transform:translateX(3px) skewX(1deg)}96%{transform:translateX(-3px) skewX(-1deg)}}
+@keyframes signalText{0%,85%,100%{opacity:.12}86%{opacity:.85}87%{opacity:.05}88%{opacity:.65}}
+@media(prefers-reduced-motion:reduce){#horrorOverlay .lurker,#horrorOverlay .crawlShadow,body.horrorMode,body.horrorMode::before,body.horrorMode::after,body.horrorMode header,body.horrorMode .playerCard{animation:none!important}}
+
+
+/* Natural human-eye easter-egg button */
+#horrorToggle{width:48px;height:34px;border:1px solid #53605c;border-radius:50%;margin:8px 0 0 8px;padding:0;background:radial-gradient(ellipse at 50% 50%,#222a28 0 56%,#080b0a 75%);box-shadow:0 2px 8px #0009;opacity:.42;overflow:hidden;position:relative}
+#horrorToggle .holoEye{position:absolute;inset:4px 3px;display:block;border-radius:50% / 58%;background:radial-gradient(ellipse at 50% 48%,#fffdf0 0 36%,#d4d1c4 62%,#777b72 82%,#252a27 100%);box-shadow:inset 0 1px 3px #fff9,inset 0 -3px 5px #0008;clip-path:ellipse(50% 48% at 50% 50%)}
+#horrorToggle .holoEye:before,#horrorToggle .holoEye:after{content:"";position:absolute;left:-5%;width:110%;height:15px;border-radius:50%;pointer-events:none}
+#horrorToggle .holoEye:before{top:-9px;border-bottom:3px solid #777d75;box-shadow:0 3px 3px #0007}
+#horrorToggle .holoEye:after{bottom:-10px;border-top:2px solid #a5a397}
+#horrorToggle .holoEyeIris{position:absolute;width:17px;height:17px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#090b0a 0 19%,#34271e 20% 25%,#80634b 27% 36%,#b08b62 40% 47%,#4d665b 50% 66%,#172d27 72% 100%);box-shadow:0 0 0 1px #293a31,inset 0 0 3px #000}
+#horrorToggle .holoEyePupil{position:absolute;left:50%;top:50%;width:6px;height:11px;transform:translate(-50%,-50%);border-radius:50%;background:#050605;box-shadow:0 0 2px #000}
+#horrorToggle .holoEyeGlint{position:absolute;left:25%;top:19%;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 2px 1px #fff9}
+#horrorToggle .holoEyeVein{position:absolute;inset:0;border-radius:50%;background:linear-gradient(105deg,transparent 17%,#a85d5d33 18% 19%,transparent 20% 78%,#a85d5d22 79% 80%,transparent 81%);pointer-events:none}
+#horrorToggle:hover,#horrorToggle:focus-visible{opacity:1;transform:scale(1.18);border-color:#aeb8ad;box-shadow:0 0 9px #d5ddd477;outline:none}
+body.horrorMode #horrorToggle{opacity:1;border-color:#8d3038;background:#16080a;box-shadow:0 0 10px #a3132b88}
+body.horrorMode #horrorToggle .holoEye{filter:sepia(.25) saturate(.85)}
+body.horrorMode #horrorToggle .holoEyePupil{height:13px;width:7px;box-shadow:0 0 4px #8e1423}
+@media(prefers-reduced-motion:reduce){#horrorToggle{transition:none}}
+
+
+/* Opposite light-theme button, placed to the right of the horror eye. */
+#goodnessToggle{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin:8px 0 0 8px;width:48px;height:34px;padding:0;border:1px solid #fff;border-radius:50%;background:radial-gradient(ellipse at 50% 42%,#fff 0 48%,#e9edf5 72%,#c8d2e2 100%);color:#e0a92f;font-size:23px;line-height:1;box-shadow:0 2px 9px #0006;opacity:.48;cursor:pointer;transition:opacity .25s,transform .25s,box-shadow .25s}
+#goodnessToggle:hover,#goodnessToggle:focus-visible,#goodnessToggle[aria-pressed="true"]{opacity:1;transform:scale(1.12);box-shadow:0 0 16px #fff9,0 0 28px #f5d77c55;outline:none}
+body.goodnessMode{background:radial-gradient(ellipse at 50% -15%,#fff8df 0,#f1f4fb 48%,#dce6f3 100%)!important;color:#253247!important}
+body.goodnessMode header{background:linear-gradient(125deg,#fff,#e8f0fb)!important;border-color:#cbd8e8!important;box-shadow:0 12px 35px #53698722}
+body.goodnessMode .logo,body.goodnessMode .sectionTitle,body.goodnessMode .playerName,body.goodnessMode .hero h1{color:#344766!important;text-shadow:none!important}
+body.goodnessMode .tagline,body.goodnessMode .hero p,body.goodnessMode .playerTitle,body.goodnessMode .modeName{color:#61728b!important}
+body.goodnessMode .playerCard,body.goodnessMode .stat,body.goodnessMode .pvpCompare,body.goodnessMode .hubPanel,body.goodnessMode .hubNews,body.goodnessMode .hubAchievement,body.goodnessMode .empty{background:linear-gradient(145deg,#fff,#edf3fb)!important;border-color:#cbd8e8!important;box-shadow:0 8px 24px #53698718}
+body.goodnessMode .modeIcon,body.goodnessMode input,body.goodnessMode select,body.goodnessMode .compareResult{background:#f4f7fc!important;border-color:#d4deeb!important;color:#344766!important}
+body.goodnessMode .playerDescription,body.goodnessMode .siteInfo{background:#f5f8fd!important;border-color:#d4deeb!important}
+body.goodnessMode .descriptionText,body.goodnessMode .siteInfoBody,body.goodnessMode footer{color:#61728b!important}
+body.goodnessMode footer{background:#eaf0f8!important;border-color:#d4deeb!important}
+body.goodnessMode #goodnessToggle{opacity:1}
+
+/* Expandable community announcements and achievements */
+.hubCollapsible{padding:0;overflow:hidden}
+.hubCollapseSummary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;cursor:pointer;list-style:none;user-select:none}
+.hubCollapseSummary::-webkit-details-marker{display:none}
+.hubCollapseSummary::marker{content:""}
+.hubCollapseSummary .hubHeading{margin:0;min-width:0}
+.hubChevron{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border:1px solid #6b819c;border-radius:12px;background:#263b54;color:#ffe18a;font-size:38px;line-height:1;font-weight:1000;transition:transform .2s ease,background .2s ease;box-shadow:0 4px 12px #0004}
+.hubCollapsible[open] .hubChevron{transform:rotate(180deg);background:#354d69}
+.hubCollapsibleBody{padding:0 18px 18px}
+.hubCollapsible:not([open]) .hubCollapsibleBody{display:none}
+@media(max-width:560px){.hubCollapseSummary{padding:14px}.hubCollapsibleBody{padding:0 14px 14px}.hubChevron{flex-basis:48px;width:48px;height:48px;font-size:38px}}
+
+
+
+/* NEW YEAR 2027 — limited festive edition */
+body{background:radial-gradient(ellipse at 50% -18%,#45306f 0,#18213b 34%,#0a1222 78%);background-attachment:fixed}
+header{background:radial-gradient(ellipse at 82% 0%,#7652a044,transparent 38%),linear-gradient(125deg,#172746f5,#101a31f5 62%,#282044f2);border-bottom:1px solid #6b5a9b}
+header:before{opacity:.28;background-image:radial-gradient(circle,#f7d98a 1px,transparent 1.7px),radial-gradient(circle,#9bdcff 1px,transparent 1.7px);background-size:43px 43px,67px 67px;background-position:0 0,19px 23px;mask-image:linear-gradient(to bottom,black,transparent)}
+.logo{color:#fff4d4;text-shadow:0 0 18px #f4c75b55,0 0 36px #9e78e344}
+.newYearBadge{display:inline-block;vertical-align:middle;margin-left:5px;padding:4px 8px;border:1px solid #f7d98a99;border-radius:8px;background:linear-gradient(135deg,#f8dc91,#b98535);color:#201a31;font-size:12px;letter-spacing:1px;box-shadow:0 0 18px #f5cf6a44}
+.tagline{color:#b8c8e8}
+.hero h1{background:linear-gradient(100deg,#fff8e8 4%,#c9dcff 48%,#f7d477 82%,#d9b5ff 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.eyebrow{background:linear-gradient(100deg,#25375a,#49366d);border-color:#8b78b9;color:#f5dfaa;box-shadow:0 0 22px #a98ce522}
+.primary{background:linear-gradient(135deg,#ffe7a2,#d6a647);color:#211a2b;border-color:#fff0c5}
+.secondary{background:linear-gradient(135deg,#30476e,#392b59);border-color:#6d6a9e;color:#f2f3ff}
+.stat{background:linear-gradient(145deg,#2a3152,#1a2440);border-color:#5b5686}
+.stat strong,.score{color:#ffdc83}
+.playerCard{background:linear-gradient(145deg,#202b49,#141e35 75%);border-color:#4a5078}
+.playerCard:after{background:linear-gradient(90deg,transparent,#f7d477,#a98ce5,transparent);opacity:.8}
+.playerCard:hover{border-color:#9b8acb}
+.rankBanner{box-shadow:inset 0 0 25px #fff3,0 5px 16px #05081688}
+.modeIcon{background:linear-gradient(145deg,#263657,#111b31);box-shadow:0 0 0 1px #59628b}
+.mode:hover .modeIcon{box-shadow:0 0 0 2px #f7d477aa,0 0 22px #a98ce544}
+.modeTier{background:#293453;border-color:#ffffff18}
+.pvpCompare{background:linear-gradient(145deg,#242e4d,#151e35);border-color:#655b91}
+.pvpCompare summary,.settingsHeading,.playerDescription summary:after{color:#ffdc83}
+.settingsPanel{background:#202b49;border-color:#7769a6}
+.compareRun{background:linear-gradient(135deg,#ffe7a2,#d6a647);color:#211a2b}
+.liveArena{background:linear-gradient(145deg,#172542,#292044);border-color:#625b91}
+.liveFeed{background:#101a30;border-color:#4a527a}
+footer{background:#0b1224;border-color:#34345a;color:#aeb8d5}
+.settingsToggle{background:#2c3c61;border-color:#6877a2}
+.topControls .soundToggle{background:#1d3a4a;border-color:#4d8b86}
+@media(prefers-reduced-motion:no-preference){
+ .newYearBadge{animation:newYearGlow 3.5s ease-in-out infinite}
+ @keyframes newYearGlow{0%,100%{box-shadow:0 0 12px #f5cf6a33}50%{box-shadow:0 0 24px #f5cf6a88}}
+}
+@media(prefers-reduced-motion:reduce){.newYearBadge{animation:none!important}}
+
+/* Subtle winter snowfall — decorative only */
+#acroSnowfall{position:fixed;inset:0;z-index:999;overflow:hidden;pointer-events:none;contain:strict}
+#acroSnowfall .snowflake{position:absolute;top:-12vh;left:var(--snow-left);color:#f4f8ff;opacity:var(--snow-opacity);font-size:var(--snow-size);line-height:1;text-shadow:0 0 8px #c9e5ff99;animation:snowFall var(--snow-duration) linear var(--snow-delay) infinite}
+@keyframes snowFall{0%{transform:translate3d(0,-5vh,0) rotate(0deg)}100%{transform:translate3d(var(--snow-drift),115vh,0) rotate(300deg)}}
+@media(prefers-reduced-motion:reduce){#acroSnowfall{display:none!important}}
+</style>
+</head>
+<body>
+<div id="scrollProgress" aria-hidden="true"></div>
+<header><div class="headerInner">
+<div class="topControls">
+ <button class="topControl settingsToggle" id="settingsToggle" type="button" aria-expanded="false" aria-controls="settingsPanel">⚙ SETTINGS</button>
+ <button class="topControl soundToggle" id="soundToggle" type="button" aria-pressed="true">🔊 SOUND: ON</button>
+</div>
+<div class="settingsPanel" id="settingsPanel" hidden>
+ <div class="settingsHeading">SITE SETTINGS</div>
+ <label class="settingOption"><input type="checkbox" id="reducedMotion"> Reduce animations</label>
+ <p>Changes apply only to this browser session.</p>
+ <details class="siteInfo">
+  <summary>ⓘ WEBSITE INFO & CREDITS</summary>
+  <div class="siteInfoBody">
+   <h3>About ACRO TIERS</h3>
+   <p>ACRO TIERS is a community PvP ranking website that organizes player tiers across different combat modes. Each player has individual mode rankings, and the overall leaderboard uses Ranking Points (RP) to calculate placement.</p>
+   <p><strong>Supported gameplay:</strong> These rankings are for <strong>Minecraft Bedrock Edition using the Cubane Java PvP mod</strong>. They are not rankings for Minecraft Java Edition.</p>
+   <p><strong>How to read it:</strong> HT = High Tier, MT = Mid Tier, LT = Low Tier, ST = Starter Tier, and N/A = not tested in that mode. Rankings can change as players are tested and results are updated.</p>
+   <p><strong>Comparison:</strong> The live comparison is a fun tier-based simulation using listed ranks and profile playstyles. It is not a real Minecraft match or an official test result.</p>
+   <p class="siteDisclaimer">ACRO TIERS is a community project and is not affiliated with or endorsed by Mojang or Microsoft.</p>
+   <h3>Credits</h3>
+   <p><strong>Acromint</strong> — Creator, owner and ranking project lead.</p>
+   <p><strong>ChatGPT (OpenAI)</strong> — AI assistant that helped with website coding, features and written content.</p>
+  </div>
+ </details>
+</div>
+<div class="logo">ACRO TIERS <span class="newYearBadge">2027</span></div><p class="tagline">MINECRAFT BEDROCK • Cubane Java PVP MOD</p>
+<section class="hero"><div class="eyebrow">BEDROCK + Cubane Java MOD RANKINGS</div><h1>Prove your skill.<br>Earn your place.</h1><p>Players are ranked across every PvP mode, with individual tiers and one overall leaderboard.</p><div class="actions"><a class="action primary" href="#rankings">View rankings&nbsp; →</a><a class="action secondary socialAction" href="https://discord.gg/nAhzHMUph" target="_blank" rel="noopener noreferrer"><svg class="socialIcon discordIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.3a18 18 0 0 0-4.4-1.4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.4C1.5 9.4.8 13.4 1.2 17.4a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.2 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.6-.8-8.5-3.1-12.1ZM8.8 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg><span>Get tier tested</span></a><a class="action secondary youtubeAction socialAction" href="https://m.youtube.com/@AcromintStudios" target="_blank" rel="noopener noreferrer"><svg class="socialIcon youtubeIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12s0-3.9-.5-5.8ZM9.6 15.7V8.3l6.3 3.7-6.3 3.7Z"/></svg><span>View Official YouTube Channel</span></a></div>
+<details class="pvpCompare">
+<summary>PvP PLAYER COMPARISON</summary>
+<div class="compareBody">
+<p style="margin:12px 0 0;color:#aebbd0;font-size:13px">Choose two leaderboard players and a PvP mode to compare their listed tiers.</p>
+<div class="compareGrid">
+<div><label for="comparePlayerA">PLAYER 1</label><select id="comparePlayerA"></select></div>
+<div><label for="comparePlayerB">PLAYER 2</label><select id="comparePlayerB"></select></div>
+</div>
+<div class="compareMode"><label for="compareMode">PVP MODE</label><select id="compareMode"></select></div>
+<button class="compareRun" id="runCompare" type="button">RUN COMPARISON</button>
+<button class="compareRun liveRun" id="liveCompare" type="button">▶ SHOW LIVE COMPARISON</button>
+<div class="compareResult" id="compareResult" aria-live="polite">Select two players and a mode, then run the comparison.</div>
+<div class="liveArena" id="liveArena" hidden aria-live="polite"><div class="liveTop"><b>LIVE MATCH SIMULATION</b><div class="liveControls"><span id="liveRound">READY</span><button type="button" class="liveClose" id="closeLive">CLOSE ×</button></div></div><div class="liveFighters"><div class="fighter"><b id="liveNameA">PLAYER 1</b><div class="healthTrack"><i id="healthA"></i></div><small id="liveTierA"></small></div><div class="fighter"><b id="liveNameB">PLAYER 2</b><div class="healthTrack"><i id="healthB"></i></div><small id="liveTierB"></small></div></div><div class="liveFeed" id="liveFeed">Press SHOW LIVE COMPARISON to begin.</div></div>
+</div>
+</details>
+
+<nav class="hubNav" aria-label="Community navigation">
+ <a href="#rankings">RANKINGS</a><a href="#communityProfiles">PROFILES</a><a href="#opponentFinder">FIND OPPONENTS</a><a href="#communityNews">NEWS</a><a href="#achievements">ACHIEVEMENTS</a>
+</nav>
+<div class="stats"><div class="stat"><strong id="statPlayers">0</strong><span>Ranked players</span></div><div class="stat"><strong id="statModes">7</strong><span>PvP modes</span></div><div class="stat"><strong id="statTests">0</strong><span>Tests recorded</span></div></div>
+
+
+</div></header>
+<main id="rankings">
+<p class="topThreeNote" style="margin:0 0 12px;padding:11px 14px;border:1px solid rgba(245,201,75,.35);border-radius:10px;background:rgba(245,201,75,.07);color:#f5d77c;font-size:13px;font-weight:800;text-align:center">🏆 The Top 3 players get to choose their own profile theme songs!</p>
+<div class="sectionHead"><div class="sectionTitle"><span class="trophy">🏆</span> TOP PLAYERS</div><a href="#rankings">Full leaderboard&nbsp; →</a></div>
+<div class="tools">
+ <div class="searchWrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search player or gamertag..." aria-label="Search players"><button id="clearSearch" type="button" aria-label="Clear search" title="Clear search">×</button></div>
+ <select id="modeFilter" aria-label="Filter by PvP mode"><option value="">All PvP modes</option></select>
+ <select id="sortFilter" aria-label="Sort leaderboard"><option value="rp">Sort: Overall RP</option><option value="tested">Sort: Most tested</option><option value="name">Sort: Name A–Z</option></select>
+</div>
+<div class="resultsBar"><span id="resultsCount" aria-live="polite">Showing all players</span><span id="activeFilterLabel">OVERALL RANKING</span></div>
+<div id="players" class="playerList"></div>
+<div class="legend"><span><b style="color:#f5c94b">HT</b> High Tier</span><span><b style="color:#f0a45c">MT</b> Mid Tier</span><span><b style="color:#c2d0df">LT</b> Low Tier</span><span><b style="color:#b28bdc">ST</b> Starter Tier</span><span>N/A Not tested</span></div>
+
+<section class="communityHub" id="communityHub">
+ <div class="hubIntro"><div class="eyebrow">ACRO TIERS COMMUNITY</div><h2>MORE THAN A TIER LIST.</h2><p>Meet ranked players, find practice matchups, follow community updates.</p></div>
+ <section class="hubPanel" id="communityProfiles"><div class="hubHeading"><span>👥</span><div><h3>PLAYER PROFILES</h3><p>Explore ranked players and their strongest modes.</p></div></div><div class="hubProfileGrid" id="hubProfileGrid"></div></section>
+ <section class="hubPanel" id="opponentFinder"><div class="hubHeading"><span>⚔️</span><div><h3>FIND OPPONENTS</h3><p>Find players with a similar listed tier to practice against.</p></div></div><div class="hubControls"><label>PvP MODE<select id="opponentMode"></select></label><label>YOUR TIER<select id="opponentTier"></select></label></div><button class="hubButton" id="findOpponents" type="button">FIND MATCHUPS</button><div id="opponentResults" class="hubResults">Choose a mode and tier to find potential practice matchups.</div><small class="hubDisclaimer">Match suggestions use listed tiers only. Contact players through your own community channels to arrange a match.</small></section>
+ <details class="hubPanel hubCollapsible" id="communityNews"><summary class="hubCollapseSummary"><div class="hubHeading"><span>📢</span><div><h3>COMMUNITY ANNOUNCEMENTS</h3><p>Updates from the ACRO TIERS community.</p></div></div><span class="hubChevron" aria-hidden="true">⌄</span></summary><div class="hubCollapsibleBody"><div class="hubNewsGrid">
+  <article class="hubNews"><span class="hubTag">WEBSITE</span><h4>ACRO TIERS Community Hub</h4><p>The community hub is here! Explore player profiles, find practice matchups, discover achievements.</p><small>26 DECEMBER 2026</small></article>
+  <article class="hubNews"><span class="hubTag">RANKINGS</span><h4>Keep rankings accurate</h4><p>Player tiers should reflect actual testing. Assigned or untested placements should be clearly identified in the relevant profile.</p><small>COMMUNITY REMINDER</small></article>
+  <article class="hubNews"><span class="hubTag">DISCORD</span><h4>Join the ACRO TIERS Discord</h4><p>Connect with the community and discuss rankings and PvP.</p><a href="https://discord.gg/nAhzHMUph" target="_blank" rel="noopener">JOIN DISCORD ↗</a></article>
+ </div></div></details>
+
+ <details class="hubPanel hubCollapsible" id="achievements"><summary class="hubCollapseSummary"><div class="hubHeading"><span>🎖️</span><div><h3>PLAYER ACHIEVEMENTS</h3><p>Milestones calculated from the current published tier data.</p></div></div><span class="hubChevron" aria-hidden="true">⌄</span></summary><div class="hubCollapsibleBody"><div class="hubAchievementGrid" id="hubAchievements"></div></div></details>
+ <p class="hubDisclaimer hubFootnote">Community hub preview: profiles and suggestions use the published leaderboard. Public accounts, live messaging and announcement posting require a connected community backend.</p>
+</section>
+
+</main>
+<button id="backToTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
+<footer>
+<div id="horrorOverlay" aria-hidden="true">
+<svg class="vineArt" viewBox="0 0 1000 800" preserveAspectRatio="none">
+<g fill="none" stroke="#263b29" stroke-width="7" stroke-linecap="round">
+<path d="M0 0 C90 80 20 140 110 220 S40 370 120 470 S40 650 90 800 M1000 0 C900 80 980 150 890 230 S970 390 880 490 S960 650 910 800"/>
+<path d="M0 180 Q130 130 160 270 T260 390 M1000 160 Q870 130 840 280 T740 410 M0 560 Q120 490 180 620 T280 760 M1000 550 Q880 490 820 620 T720 780" stroke-width="4"/>
+</g>
+<g fill="#17281a"><path d="M90 190q-65-55-74-2q44 9 74 2m20 75q-52-65-70-20q30 28 70 20m790-80q65-55 74-2q-44 9-74 2m-20 75q52-65 70-20q-30 28-70 20M150 650q-70-40-85 8q40 20 85-8m700 0q70-40 85 8q-40 20-85-8"/></g>
+</svg>
+<div class="photoEyes" aria-hidden="true"><img class="photoEye eye1" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye2" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye3" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye4" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye5" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye6" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye7" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye8" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""><img class="photoEye eye9" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Human_eye_close_up.jpg" alt=""></div>
+<div class="runeField" aria-hidden="true"><span>ᚷ 𖤐 ᛉ</span><span>⟁ ᚦ 𐌗</span><span>𖤐 ⟟ ᛟ</span><span>ᛉ ᚷ ⟁</span><span>𐌗 𖤐 ᚦ</span><span>⟟ ᛟ ᛉ</span></div>
+<div class="creatureLayer" aria-hidden="true"><div class="lurker lurkerLeft"></div><div class="lurker lurkerRight"></div><div class="crawlShadow"></div></div>
+<div class="warningText">ᚷ̷  DO NOT LOOK AWAY  ᚷ̷ <span>𖤐 ᛉ  THE WATCHER IS AWAKE  ᛉ 𖤐</span></div>
+</div>
+<strong>ACRO TIERS</strong><br>BUILT FOR THE BEDROCK PvP COMMUNITY · CREATED BY ACROMINT<br><span style="display:inline-block;margin-top:7px;color:#91a1b5;font-size:10px;letter-spacing:.7px">LAST UPDATED: 25 DECEMBER 2026</span></footer>
+<script>
+const tierPoints={HT1:200,HT2:190,HT3:180,HT4:170,HT5:160,MT1:150,MT2:140,MT3:130,MT4:120,MT5:110,LT1:100,LT2:90,LT3:80,LT4:70,LT5:60,ST1:50,ST2:40,ST3:30,ST4:20,ST5:10};
+const iconShapes={"Sword":"<defs><linearGradient id=\"sblade\" x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\"><stop stop-color=\"#7c70ff\"/><stop offset=\".48\" stop-color=\"#d9f5ff\"/><stop offset=\"1\" stop-color=\"#6be2ff\"/></linearGradient><linearGradient id=\"sgrip\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#8053d8\"/><stop offset=\"1\" stop-color=\"#38206e\"/></linearGradient></defs><path d=\"M13 48 45 10 58 4 53 18 18 51Z\" fill=\"url(#sblade)\" stroke=\"#24234e\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"m45 10 8-6-5 13-30 34 8-17Z\" fill=\"#fff\" opacity=\".32\"/><path d=\"m11 39 15 13-5 7L5 45Z\" fill=\"#b4a8ff\" stroke=\"#29234f\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"m10 42 12 10\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".55\"/><path d=\"m7 45 12 11-5 5L2 50Z\" fill=\"url(#sgrip)\" stroke=\"#29234f\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"m8 47 8 7M12 43l8 7\" stroke=\"#d6caff\" stroke-width=\"1.8\" opacity=\".75\"/><circle cx=\"5\" cy=\"53\" r=\"4\" fill=\"#d2c9ff\" stroke=\"#29234f\" stroke-width=\"2\"/>","Mace":"<defs><linearGradient id=\"mhead\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#f0f3ff\"/><stop offset=\".45\" stop-color=\"#9daac5\"/><stop offset=\"1\" stop-color=\"#414c68\"/></linearGradient><linearGradient id=\"mshaft\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#c7b7ff\"/><stop offset=\"1\" stop-color=\"#4f3a9d\"/></linearGradient></defs><path d=\"m29 57 7-29 7 2-8 29Z\" fill=\"url(#mshaft)\" stroke=\"#252344\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"m30 51 9 2m-7-10 9 2\" stroke=\"#e0d9ff\" stroke-width=\"2\" opacity=\".75\"/><path d=\"m26 28-6-7 5-5-1-8 9 3 7-7 5 8 9 1-2 9 6 7-9 4-2 9-9-4-8 4-1-9Z\" fill=\"url(#mhead)\" stroke=\"#242b42\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"m25 17 7-7 3 9 9-5 1 9 10 2-8 7 3 8-10-3-6 7-3-9-9-2 7-7Z\" fill=\"#edf1ff\" opacity=\".35\"/><circle cx=\"37\" cy=\"24\" r=\"7\" fill=\"#75839e\" opacity=\".55\"/><path d=\"m34 57 7 2-2 4-8-2Z\" fill=\"#d5caff\" stroke=\"#252344\" stroke-width=\"2\"/>","Crystal":"<defs><linearGradient id=\"cgem\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#e3fffc\"/><stop offset=\".38\" stop-color=\"#62e4d2\"/><stop offset=\"1\" stop-color=\"#2874a9\"/></linearGradient></defs><path d=\"m32 4 18 12 8 20-26 24L6 35l8-20Z\" fill=\"url(#cgem)\" stroke=\"#143d5c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"m32 4 3 31-3 25L14 15Z\" fill=\"#ddfffb\" opacity=\".78\"/><path d=\"m32 4 18 12-15 19Z\" fill=\"#f4ffff\" opacity=\".58\"/><path d=\"m35 35 23 1-26 24Z\" fill=\"#237cae\" opacity=\".75\"/><path d=\"m14 15 21 20-29 0Z\" fill=\"#a5fff0\" opacity=\".72\"/><path d=\"m50 16 8 20-23-1Z\" fill=\"#70e5df\" opacity=\".7\"/>","TNT Cart":"<defs><linearGradient id=\"tntbox\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop stop-color=\"#ff7969\"/><stop offset=\"1\" stop-color=\"#a91f2e\"/></linearGradient><linearGradient id=\"cartmetal\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop stop-color=\"#dbe5ee\"/><stop offset=\".5\" stop-color=\"#7f93aa\"/><stop offset=\"1\" stop-color=\"#3c4a5b\"/></linearGradient></defs><path d=\"M8 47h48\" stroke=\"#64778b\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M13 51h38\" stroke=\"#aebdca\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M12 31h40l-4 15H17Z\" fill=\"url(#cartmetal)\" stroke=\"#263748\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M16 34h32l-2 7H18Z\" fill=\"#26394b\" opacity=\".8\"/><circle cx=\"22\" cy=\"48\" r=\"5.5\" fill=\"#27313f\" stroke=\"#b5c2d0\" stroke-width=\"2.5\"/><circle cx=\"43\" cy=\"48\" r=\"5.5\" fill=\"#27313f\" stroke=\"#b5c2d0\" stroke-width=\"2.5\"/><circle cx=\"22\" cy=\"48\" r=\"1.8\" fill=\"#dce5ef\"/><circle cx=\"43\" cy=\"48\" r=\"1.8\" fill=\"#dce5ef\"/><path d=\"M17 30V13q0-3 3-3h24q3 0 3 3v17Z\" fill=\"url(#tntbox)\" stroke=\"#70202a\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M18 16h28M18 26h28\" stroke=\"#f8d36e\" stroke-width=\"4\"/><rect x=\"22\" y=\"17\" width=\"20\" height=\"8\" rx=\"1.5\" fill=\"#fff0d0\"/><text x=\"32\" y=\"23.2\" font-size=\"6.5\" font-family=\"Arial,sans-serif\" font-weight=\"900\" text-anchor=\"middle\" fill=\"#ad2b34\">TNT</text><path d=\"M20 10 22 6h20l2 4\" fill=\"#f29b82\" stroke=\"#70202a\" stroke-width=\"2\" stroke-linejoin=\"round\"/>","Spear Mace":"<defs><linearGradient id=\"spstaff\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#d6c8ff\"/><stop offset=\".5\" stop-color=\"#6a58bd\"/><stop offset=\"1\" stop-color=\"#242f60\"/></linearGradient><linearGradient id=\"sptip\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#b6fff0\"/><stop offset=\"1\" stop-color=\"#119b91\"/></linearGradient><linearGradient id=\"sphead\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#edf3ff\"/><stop offset=\"1\" stop-color=\"#46546c\"/></linearGradient></defs><path d=\"m9 53 42-42\" stroke=\"#302c61\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"m9 53 42-42\" stroke=\"url(#spstaff)\" stroke-width=\"3.8\" stroke-linecap=\"round\"/><path d=\"m7 16 9-13 7 14-8 8Z\" fill=\"url(#sptip)\" stroke=\"#164e59\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"m9 16 7-10 1 13-3 3Z\" fill=\"#e1fff7\" opacity=\".72\"/><path d=\"m17 23-5 3-4-4 7-6Z\" fill=\"#148c83\" stroke=\"#164e59\" stroke-width=\"1.8\"/><path d=\"m42 12 4-8 7 4 7 8-6 8-10 2-7-7Z\" fill=\"url(#sphead)\" stroke=\"#273148\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"m46 8 6 2 4 7-7 2-5-5Z\" fill=\"#fff\" opacity=\".45\"/><path d=\"m43 27 8 2-3 7-8-3Z\" fill=\"#4b5872\" stroke=\"#273148\" stroke-width=\"2\"/><path d=\"m8 52 5 5-5 5-5-5Z\" fill=\"#4c4a83\" stroke=\"#26264f\" stroke-width=\"2\"/>","Nether Pot":"<defs><linearGradient id=\"potbody\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#e6a5ff\"/><stop offset=\".5\" stop-color=\"#9b45d4\"/><stop offset=\"1\" stop-color=\"#4b1c83\"/></linearGradient></defs><path d=\"M19 8h26v8l5 8v23q0 5-5 5H19q-5 0-5-5V24l5-8Z\" fill=\"url(#potbody)\" stroke=\"#3b1c60\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M19 8h26v8H19Z\" fill=\"#f0c4ff\" stroke=\"#542376\" stroke-width=\"2.5\"/><path d=\"M23 20h18l7 8v18H16V28Z\" fill=\"#60208f\" opacity=\".65\"/><path d=\"M20 30q7-7 14 0t14 0v10q-7 6-14 0t-14 0Z\" fill=\"#d98aff\" opacity=\".9\"/><path d=\"M24 23h5v12h-5z\" fill=\"#fff\" opacity=\".25\"/><path d=\"M11 27h5M48 27h5\" stroke=\"#e8baff\" stroke-width=\"4\" stroke-linecap=\"round\"/>","Axe":"<defs><linearGradient id=\"axeblade\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#f0f6ff\"/><stop offset=\".45\" stop-color=\"#a9bdd2\"/><stop offset=\"1\" stop-color=\"#536b88\"/></linearGradient><linearGradient id=\"axeshaft\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#d9a66b\"/><stop offset=\"1\" stop-color=\"#754322\"/></linearGradient></defs><path d=\"m15 54 31-37\" stroke=\"#382a26\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"m15 54 31-37\" stroke=\"url(#axeshaft)\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M37 13 42 6q3-4 8-2l10 5-3 18q-2 9-12 10l-9-8 6-7Z\" fill=\"url(#axeblade)\" stroke=\"#35495e\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"m43 8 7-2 6 5-3 11-8 7-5-5 6-9Z\" fill=\"#fff\" opacity=\".5\"/><path d=\"m13 52 5 5-5 5-5-5Z\" fill=\"#704126\" stroke=\"#382a26\" stroke-width=\"2\"/>"};
+function iconImage(name){return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+iconShapes[name]+'</svg>');}
+const modes=["Sword","Mace","Crystal","TNT Cart","Spear Mace","Nether Pot","Axe"].map(name=>({name,icon:iconImage(name)}));
+const modeFilter=document.getElementById("modeFilter");
+modes.forEach(m=>{const o=document.createElement("option");o.value=m.name;o.textContent=m.name;modeFilter.appendChild(o);});
+const players=[
+{name:"E3llisrowan",minecraft:"E3llisrowan",title:"RANKED PLAYER",description:"Player profile for E3llisrowan. Listed results: TNT Cart LT4, Axe LT4, Sword LT5, Crystal LT4 and Spear Mace LT3. Mace LT2 was assigned rather than tested. Nether Pot has no rank recorded yet.",tiers:{Sword:"LT5",Mace:"LT2",Crystal:"LT4","TNT Cart":"LT4","Spear Mace":"LT3","Nether Pot":"N/A",Axe:"LT4"}},
+
+{name:"Acromint",minecraft:"Waleed Khan4182",skin:"Waleed Khan4182",title:"COMBAT PRO",songVideoId:"tDiihkM8fxo",songTitle:"The Trident Massacre — gamersworstnightmare",description:"Independently tested PvP profile — All listed tier placements are based on actual gameplay testing and have been checked by multiple players; they are not estimates or self-reported ranks. Strengths observed: combos, consistency, movement, aim and reaction speed. Areas to keep developing: tactical patience, spacing, timing and resource management. Fighting style: aggressive and combo-focused, with evasive repositioning, cobweb pressure and adjustments when countered.",tiers:{Sword:"LT2",Mace:"MT2",Crystal:"MT5","TNT Cart":"HT5","Spear Mace":"LT3","Nether Pot":"LT3",Axe:"LT3"}},
+{name:"Kyoraku",minecraft:"RHWgaming421",title:"COMBAT STRATEGIST",songVideoId:"Ty9-kvNhbsA",songTitle:"Full Moon 2.0 — RJ Pasin",description:"Independently tested PvP profile — Kyoraku’s listed tier placements across Sword, Mace, Crystal, TNT Cart, Spear Mace, Nether Pot and Axe come from actual gameplay tests and have been checked by multiple players. These are tested results, not estimates or self-reported ranks. Strengths: a solid foundation across several modes, with consistency still developing. Acromint’s claim about winning while wearing half armor is player banter, separate from Kyoraku’s tested tier results.",tiers:{Sword:"LT4",Mace:"LT4",Crystal:"LT5","TNT Cart":"ST5","Spear Mace":"LT3","Nether Pot":"LT3",Axe:"LT3"}},
+{name:"Ukku005",minecraft:"Ukku005",title:"ALL-ROUND FIGHTER",songVideoId:"btAgNS3Zb_U",songTitle:"CHAOS CONSTRUCT — AZALI",description:"Independently tested PvP profile — Ukku005’s listed tier placements are actual results from gameplay testing and have been checked by multiple players; they are not estimated or self-reported ranks. Tested placements: Sword LT4, Mace MT4, Crystal ST1, TNT Cart ST3, Spear Mace LT4, Nether Pot LT3 and Axe LT4. Reported areas to improve: regeneration, attacking and defending.",tiers:{Sword:"LT4",Mace:"MT4",Crystal:"ST1","TNT Cart":"ST3","Spear Mace":"LT4","Nether Pot":"LT3",Axe:"LT4"}},
+{name:"Vexlori",minecraft:"Vexlori_7",title:"RISING FIGHTER",description:"Independently tested PvP profile — All listed tier placements are based on actual gameplay testing and have been checked by multiple players; they are not estimates or self-reported ranks. Playstyle: aggressive, with quick engagements, constant pressure and mid-fight adaptation.",tiers:{Sword:"LT5",Mace:"ST4",Crystal:"ST5","TNT Cart":"ST5","Spear Mace":"LT5","Nether Pot":"ST5",Axe:"ST4"}},
+{name:"Nyxora",minecraft:"NyxoraMC",title:"NEW CHALLENGER",description:"Independently tested PvP profile — All listed tier placements are based on actual gameplay testing and have been checked by multiple players; they are not estimates or self-reported ranks. Playstyle: patient, watches for openings, manages distance and prefers calculated attacks.",tiers:{Sword:"LT4",Mace:"LT5",Crystal:"ST5","TNT Cart":"ST5","Spear Mace":"LT4","Nether Pot":"ST5",Axe:"ST5"}},
+{name:"Qubrix",minecraft:"Qubrixx",title:"DEVELOPING PLAYER",description:"Independently tested PvP profile — All listed tier placements are based on actual gameplay testing and have been checked by multiple players; they are not estimates or self-reported ranks. Playstyle: flexible, experiments with different strategies and keeps developing across modes.",tiers:{Sword:"LT5",Mace:"LT4",Crystal:"ST5","TNT Cart":"ST5","Spear Mace":"ST5","Nether Pot":"ST5",Axe:"LT5"}},
+{name:"Zerunox",minecraft:"Zerunox_",title:"STARTER FIGHTER",description:"Independently tested PvP profile — All listed tier placements are based on actual gameplay testing and have been checked by multiple players; they are not estimates or self-reported ranks. Playstyle: defensive-minded, focusing on timing, positioning and punishing mistakes.",tiers:{Sword:"ST5",Mace:"LT5",Crystal:"LT4","TNT Cart":"ST5","Spear Mace":"ST5","Nether Pot":"ST5",Axe:"LT5"}},
+{name:"Dravik",minecraft:"DravikMC",title:"ROOKIE",description:"Independently tested PvP profile — All listed tier placements are based on actual gameplay testing and have been checked by multiple players; they are not estimates or self-reported ranks. Playstyle: adaptable, enjoys learning techniques and building consistency across matchups.",tiers:{Sword:"LT5",Mace:"ST5",Crystal:"ST5","TNT Cart":"ST5","Spear Mace":"LT4","Nether Pot":"ST4",Axe:"ST5"}},
+{name:"Sochivikin",minecraft:"Sochivikin",title:"MACE DEMON",songVideoId:"0B9gzAYCK50",songTitle:"PLAYING WITH FIRE — AZALI",description:"Independently tested PvP profile — Listed tier placements are based on gameplay testing. Current strengths and playstyle can be added as more details are provided.",tiers:{Sword:"LT1",Mace:"HT5",Crystal:"LT4","TNT Cart":"LT3","Spear Mace":"LT2","Nether Pot":"LT3",Axe:"LT3"}}
+];
+function escapeHTML(v){return String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
+// Render the leaderboard immediately after its data is defined, before optional community UI setup.
+render();
+const comparePlayerA=document.getElementById("comparePlayerA");
+const comparePlayerB=document.getElementById("comparePlayerB");
+const compareMode=document.getElementById("compareMode");
+const compareResult=document.getElementById("compareResult");
+players.forEach((p,i)=>{
+ const a=document.createElement("option");a.value=p.name;a.textContent=p.name;comparePlayerA.appendChild(a);
+ const b=document.createElement("option");b.value=p.name;b.textContent=p.name;comparePlayerB.appendChild(b);
+});
+comparePlayerB.selectedIndex=players.length>1?1:0;
+modes.forEach(m=>{const o=document.createElement("option");o.value=m.name;o.textContent=m.name;compareMode.appendChild(o);});
+document.getElementById("runCompare").addEventListener("click",()=>{
+ const a=players.find(p=>p.name===comparePlayerA.value);
+ const b=players.find(p=>p.name===comparePlayerB.value);
+ const mode=compareMode.value;
+ if(!a||!b){compareResult.textContent="Choose two players first.";return;}
+ if(a.name===b.name){compareResult.textContent="Choose two different players to compare.";return;}
+ const ta=a.tiers[mode]||"N/A",tb=b.tiers[mode]||"N/A";
+ const pa=tierPoints[ta]||0,pb=tierPoints[tb]||0;
+ if(!pa||!pb){
+  compareResult.innerHTML='<strong>Cannot determine a winner</strong><span class="compareNote">'+escapeHTML(a.name)+' ('+escapeHTML(ta)+') vs '+escapeHTML(b.name)+' ('+escapeHTML(tb)+'). One or both players have no tested tier in '+escapeHTML(mode)+'.</span>';
+ }else if(pa===pb){
+  compareResult.innerHTML='<strong>It’s a tie!</strong><span class="compareNote">'+escapeHTML(a.name)+' and '+escapeHTML(b.name)+' are both '+escapeHTML(ta)+' in '+escapeHTML(mode)+'.</span>';
+ }else{
+  const winner=pa>pb?a:b,loser=pa>pb?b:a;
+  compareResult.innerHTML='<div class="compareWinner">'+escapeHTML(winner.name)+' wins on tier ranking!</div><span class="compareNote">'+escapeHTML(winner.name)+' ('+escapeHTML(winner.tiers[mode])+') vs '+escapeHTML(loser.name)+' ('+escapeHTML(loser.tiers[mode])+') in '+escapeHTML(mode)+'.</span>';
+ }
+});
+
+
+const liveArena=document.getElementById("liveArena");
+let liveTimer=null;
+function tierLevel(t){return tierPoints[t]||0;}
+function fighterStyle(p,mode){
+ const d=String(p.description||"").toLowerCase();
+ if(mode==="TNT Cart" && /cart|tnt|trap|explosive/.test(d)) return "cart specialist";
+ if(/strateg|patient|waits|opening|calculated|position|defensive|punish/.test(d)) return "patient tactician";
+ if(/aggress|pressure|combo|quick|evasive/.test(d)) return "pressure fighter";
+ if(/adapt|flexib|experiment|learn/.test(d)) return "adaptive fighter";
+ return "all-round fighter";
+}
+function liveBeat(p,opponent,mode,round,scoreLead){
+ const style=fighterStyle(p,mode), tier=p.tiers[mode]||"N/A";
+ const tierPower=tierLevel(tier);
+ const actions={
+  "cart specialist":[p.name+" reads the arena and sets up a TNT-cart play.","The cart rolls into the fight — "+p.name+" forces "+opponent.name+" to reposition.",""+p.name+" follows up while the opponent tries to recover space."],
+  "patient tactician":[p.name+" studies the movement and holds a safe position.","An opening appears. "+p.name+" waits for the right moment instead of rushing.",""+p.name+" uses timing and positioning to challenge the opponent's next move."],
+  "pressure fighter":[p.name+" pushes forward and tries to control the pace.",""+p.name+" keeps the pressure on with quick engagements.",""+p.name+" changes angle and looks for another opening."],
+  "adaptive fighter":[p.name+" tests the opponent's approach.",""+p.name+" adjusts strategy after reading the exchange.",""+p.name+" switches tactics to keep the matchup unpredictable."],
+  "all-round fighter":[p.name+" enters carefully and tests the distance.",""+p.name+" looks for a clean opening in the exchange.",""+p.name+" adjusts position and prepares another approach."]
+ };
+ const lines=actions[style];
+ return {line:lines[(round-1)%lines.length],power:Math.max(1,Math.round(tierPower/200*18)+(scoreLead?2:0)),tier:tier,style:style};
+}
+document.getElementById("closeLive").addEventListener("click",()=>{if(liveTimer){clearInterval(liveTimer);liveTimer=null;}liveArena.hidden=true;});
+document.getElementById("liveCompare").addEventListener("click",()=>{
+ const a=players.find(p=>p.name===comparePlayerA.value),b=players.find(p=>p.name===comparePlayerB.value),mode=compareMode.value;
+ if(!a||!b||a.name===b.name){liveArena.hidden=false;document.getElementById("liveFeed").textContent="Choose two different players before starting the live match.";return;}
+ if(liveTimer)clearInterval(liveTimer);
+ liveArena.hidden=false;
+ let hpA=100,hpB=100,round=0;
+ const tierA=a.tiers[mode]||"N/A",tierB=b.tiers[mode]||"N/A";
+ const powerA=tierLevel(tierA),powerB=tierLevel(tierB);
+ document.getElementById("liveNameA").textContent=a.name;
+ document.getElementById("liveNameB").textContent=b.name;
+ document.getElementById("liveTierA").textContent=mode+" • "+tierA+" • "+fighterStyle(a,mode);
+ document.getElementById("liveTierB").textContent=mode+" • "+tierB+" • "+fighterStyle(b,mode);
+ document.getElementById("healthA").style.width="100%";
+ document.getElementById("healthB").style.width="100%";
+ document.getElementById("liveRound").textContent="ROUND 0 / 5";
+ document.getElementById("liveFeed").innerHTML="<strong>"+escapeHTML(a.name)+" vs "+escapeHTML(b.name)+"</strong><br>Simulation starting. The playstyles come from their profile descriptions; tier strength influences the match outcome.";
+ liveTimer=setInterval(()=>{
+  round++;
+  const turnA=liveBeat(a,b,mode,round,powerA>=powerB),turnB=liveBeat(b,a,mode,round,powerB>powerA);
+  const edgeA=Math.max(0,powerA-powerB),edgeB=Math.max(0,powerB-powerA);
+  const damageToB=Math.max(5,Math.round(8+edgeA/18+(round%2?2:0)));
+  const damageToA=Math.max(5,Math.round(8+edgeB/18+(round%2?0:2)));
+  hpA=Math.max(0,hpA-damageToA);hpB=Math.max(0,hpB-damageToB);
+  document.getElementById("healthA").style.width=hpA+"%";
+  document.getElementById("healthB").style.width=hpB+"%";
+  document.getElementById("liveRound").textContent="ROUND "+round+" / 5";
+  sfx("hit");
+  document.getElementById("liveFeed").innerHTML="<strong>Round "+round+"</strong><br>"+escapeHTML(turnA.line)+"<br>"+escapeHTML(turnB.line)+"<br><span style='color:#9fb3ca'>Tier edge this round: "+(powerA===powerB?"Even":powerA>powerB?a.name+" ("+tierA+")":b.name+" ("+tierB+")")+".</span>";
+  if(round>=5){
+   clearInterval(liveTimer);liveTimer=null;
+   const winner=powerA===powerB?"Even matchup":powerA>powerB?a.name:b.name;
+   document.getElementById("liveRound").textContent="MATCH COMPLETE";
+   sfx("win");
+   document.getElementById("liveFeed").innerHTML+="<br><br><strong>"+escapeHTML(winner)+"</strong>"+(winner==="Even matchup"?" — the listed tiers are equal.":" takes the simulated win based on the higher listed "+escapeHTML(mode)+" tier.")+"<br><small style='color:#91a1b5'>This is a playful tier-based simulation, not a real-time Minecraft battle or verified match result.</small>";
+  }
+ },3000);
+});
+
+/* Player card quick actions */
+document.getElementById("players").addEventListener("click",async e=>{
+ const compareButton=e.target.closest(".comparePlayerBtn");
+ const copyButton=e.target.closest(".copyPlayerBtn");
+ if(!compareButton&&!copyButton)return;
+ const name=(compareButton||copyButton).dataset.player;
+ const player=players.find(p=>p.name===name);
+ if(!player)return;
+ if(compareButton){
+  comparePlayerA.value=name;
+  const other=players.find(p=>p.name!==name);
+  if(other)comparePlayerB.value=other.name;
+  document.querySelector(".pvpCompare").open=true;
+  document.querySelector(".pvpCompare").scrollIntoView({behavior:document.documentElement.classList.contains("reduceMotion")?"auto":"smooth",block:"center"});
+  compareResult.textContent="Ready to compare "+name+". Choose a second player and PvP mode.";
+  sfx("open");
+  return;
+ }
+ const lines=["ACRO TIERS PLAYER PROFILE",player.name+" ("+(player.minecraft||"Gamertag not listed")+")","Title: "+(player.title||"Ranked player"),"Overall RP: "+Object.values(player.tiers).reduce((n,t)=>n+(tierPoints[t]||0),0),...modes.map(m=>m.name+": "+(player.tiers[m.name]||"N/A")),"Website: https://acromint67.github.io/acro-tiers/"];
+ const textToCopy=lines.join("\n");
+ try{
+  if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(textToCopy);
+  else{
+   const area=document.createElement("textarea");area.value=textToCopy;area.style.position="fixed";area.style.opacity="0";document.body.appendChild(area);area.select();document.execCommand("copy");area.remove();
+  }
+  copyButton.textContent="✓ Copied!";
+  sfx("compare");
+  setTimeout(()=>{if(copyButton.isConnected)copyButton.textContent="↗ Copy profile";},1600);
+ }catch(err){copyButton.textContent="Copy unavailable";}
+});
+
+function render(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const selectedMode=modeFilter.value;
+ const sortBy=document.getElementById("sortFilter").value;
+ const rankedAll=players.map(p=>({...p,points:Object.values(p.tiers).reduce((n,t)=>n+(tierPoints[t]||0),0),tested:modes.filter(m=>tierPoints[p.tiers[m.name]]).length}))
+ .sort((a,b)=>{
+  if(selectedMode)return (tierPoints[b.tiers[selectedMode]]||0)-(tierPoints[a.tiers[selectedMode]]||0)||a.name.localeCompare(b.name);
+  if(sortBy==="name")return a.name.localeCompare(b.name);
+  if(sortBy==="tested")return b.tested-a.tested||b.points-a.points||a.name.localeCompare(b.name);
+  return b.points-a.points||a.name.localeCompare(b.name);
+ });
+ const ranked=rankedAll.filter(p=>(p.name.toLowerCase().includes(q)||p.minecraft.toLowerCase().includes(q))&&(!selectedMode||tierPoints[p.tiers[selectedMode]]));
+ document.getElementById("statPlayers").textContent=players.length;
+ document.getElementById("statModes").textContent=modes.length;
+ document.getElementById("statTests").textContent=rankedAll.reduce((n,p)=>n+p.tested,0);
+ document.getElementById("resultsCount").textContent="Showing "+ranked.length+" of "+rankedAll.length+" players";
+ document.getElementById("activeFilterLabel").textContent=selectedMode?selectedMode.toUpperCase()+" RANKING":"OVERALL RANKING";
+ const host=document.getElementById("players");
+ if(!ranked.length){host.innerHTML='<div class="empty">No players found.</div>';return;}
+ host.innerHTML=ranked.map((p,i)=>{
+  const rank=rankedAll.findIndex(x=>x.name===p.name)+1,designation=p.title||"RANKED PLAYER";
+  const modeHTML=modes.map(m=>{const t=p.tiers[m.name]||"N/A",cls=t==="N/A"?"na":t.slice(0,2).toLowerCase();return '<div class="mode"><div class="modeIcon"><img src="'+m.icon+'" alt="'+escapeHTML(m.name)+'"></div><div class="modeName">'+escapeHTML(m.name)+'</div><div class="modeTier '+cls+'">'+escapeHTML(t)+'</div></div>';}).join("");
+  const bannerExtra=p.name==="Acromint"?'<div class="bannerShade" aria-hidden="true"></div><img class="bannerPfp" src="data:image/webp;base64,UklGRvgDAABXRUJQVlA4IOwDAACwLACdASoAAeAAPpVKnEwlpSYoJHjJuQASiWkJIqsKrzIBPcoztuoEbRQsNB0xU+eQpzCtqqqqDA1Ynl7aH1XXKHbHI5QvFSOjQOe7yhKjQ4Krpz7QJC5JoBJtkeQMrJIDmGGBLmsMZktHwf6HIQ/TCVOxMb2i9uHW3V4+SsYLwFYcHczpVjNHP5UQw0Ut0Pste4AgiLgcC5N1k4bTzD2uZ+9YL85FPJ7YpeYzHM+EI8XOQbtY+GyzOgr/+8ZjxA4KH5ipw2j9AUI6YtvaEp23i8u82MwVzZjZKbaoRm+A/qiWOLdQpwDzPWKKFdETOdvXTu44l+vNHc38SovDzbVc4IkBLYZt4tXKUc05X8E824/t1Nb9y47KLd0HUng8QvQX1XIzqkno9GaF3G3KoTamhH7K5yGfg46T7E3KrtP91jGaCyTQAsruUZBI3STTSrpsEFR4QXVPs8BpSzBOLOpKVMKA/goyMqMdtXqluAAA/t1wSfVi0HtHVOpix8H9+dwYyShSP8D8xw34KA6EOdpKk4V2+YGNTk0h7coJZ7WmT0wQqxbqKhBxvksCg5F0Ax6GQFFI7oygxHGUF61YU6UqA1mEnc/cE4yKvtETosBNZUIv3lyRwCa1SgqCnugOOhfSQYShzpvF4S2CZkbBWyJoOH8SfhNx9YxM6xx27O2M8NDDtzbCuTWcZziS1iKBJ9EBz4twfqsuYGqN6NRuYFRLkhjYTIUorVTpebDGvgszOJS/6YEt4y292VXjZGusus4ZJcLhHN6lOhv7ZfxbJdlusAScUdYmWNUQUxIMxjPFAL6jvQZRDbpepdkK5Mwq1C3aNjyUlBmJojuDxZhdUt9dyMsK+2i7riC30ZCvYSBjtsVRNJ4TLeRYW8FmpLcXKGhOv9OQJGROIzzy2I8AJuXgdesXeZtdj6gaE9/SG8pYkUXEQc2dvEvC8F01eBNS/xJzYOVZsSIXeEVHQBESjBmI/9AZyJF5dFYUqeOmGrcyYC+AKNXf1tm6ngslgpVMyeUhZXYWQjfr+HNbnWsZcNz5wfuyU9pC47lvAwiblUoVQbRb+1ttIxOTlWxmkeLcbSv5F635UU6KznzbCRgx2xHs14vOoVRFlAEiC4h6gNEvsbRp9RwfBmC9ccKjoQ5joQQx98SGjNUMKV7L4XqqvIc9Li5T6lKErm3A3ETlkSHCWDEEh25dhrb+tT9/EldeU8P3fzEHQc4a0I4QpEDdgDcUbPtIj7onunq/FRISdEj2x9XaXN8Z8iNxFIYgadTdX/MkmE/C7RiNEO1I1UD36giEVeN077yfy5pOzPlqvDkhFzGZ8gSjQBwiysAAAA==" alt="Acromint Minecraft character face">':p.name==="Kyoraku"?'<img class="bannerPfp" src="data:image/jpeg;base64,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" alt="Kyoraku profile picture">':p.name==="E3llisrowan"?'<img class="bannerPfp" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%23000%22 d=%22M3 0h10v1h2v14h-2v1H3v-1H1V1h2z%22/%3E%3Cpath fill=%22%23fff%22 d=%22M3 6h3v3H3zM10 6h3v3h-3z%22/%3E%3C/svg%3E" alt="E3llisrowan Minecraft-style pixel face profile picture">':p.name==="Sochivikin"?'<img class="bannerPfp" src="data:image/jpeg;base64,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" alt="Sochivikin profile picture">' :p.name==="Ukku005"?'<img class="bannerPfp" src="https://mc-heads.net/avatar/Steve/100" alt="Ukku005 profile picture">':'<img class="bannerPfp" src="https://mc-heads.net/avatar/'+(["Alex","Notch","Herobrine","jeb_","Dinnerbone"][Math.max(0,players.findIndex(x=>x.name===p.name)-3)%5])+'/100" alt="'+escapeHTML(p.name)+' profile picture" onerror="this.remove()">';
+  const description=String(p.description||"").trim()||"N/A";
+  return '<article class="playerCard"><div class="playerHead"><div class="rankBanner '+(rank===2?'silver':rank===3?'bronze':rank===4?'rank4':rank===5?'rank5':rank===6?'rank6':rank===7?'rank7':'')+'"><span class="rankNumber">'+rank+'.</span>'+bannerExtra+'</div><div class="playerInfo"><div class="nameLine">'+(p.name==="Acromint"?'<img class="profilePfp" src="data:image/webp;base64,UklGRvgDAABXRUJQVlA4IOwDAACwLACdASoAAeAAPpVKnEwlpSYoJHjJuQASiWkJIqsKrzIBPcoztuoEbRQsNB0xU+eQpzCtqqqqDA1Ynl7aH1XXKHbHI5QvFSOjQOe7yhKjQ4Krpz7QJC5JoBJtkeQMrJIDmGGBLmsMZktHwf6HIQ/TCVOxMb2i9uHW3V4+SsYLwFYcHczpVjNHP5UQw0Ut0Pste4AgiLgcC5N1k4bTzD2uZ+9YL85FPJ7YpeYzHM+EI8XOQbtY+GyzOgr/+8ZjxA4KH5ipw2j9AUI6YtvaEp23i8u82MwVzZjZKbaoRm+A/qiWOLdQpwDzPWKKFdETOdvXTu44l+vNHc38SovDzbVc4IkBLYZt4tXKUc05X8E824/t1Nb9y47KLd0HUng8QvQX1XIzqkno9GaF3G3KoTamhH7K5yGfg46T7E3KrtP91jGaCyTQAsruUZBI3STTSrpsEFR4QXVPs8BpSzBOLOpKVMKA/goyMqMdtXqluAAA/t1wSfVi0HtHVOpix8H9+dwYyShSP8D8xw34KA6EOdpKk4V2+YGNTk0h7coJZ7WmT0wQqxbqKhBxvksCg5F0Ax6GQFFI7oygxHGUF61YU6UqA1mEnc/cE4yKvtETosBNZUIv3lyRwCa1SgqCnugOOhfSQYShzpvF4S2CZkbBWyJoOH8SfhNx9YxM6xx27O2M8NDDtzbCuTWcZziS1iKBJ9EBz4twfqsuYGqN6NRuYFRLkhjYTIUorVTpebDGvgszOJS/6YEt4y292VXjZGusus4ZJcLhHN6lOhv7ZfxbJdlusAScUdYmWNUQUxIMxjPFAL6jvQZRDbpepdkK5Mwq1C3aNjyUlBmJojuDxZhdUt9dyMsK+2i7riC30ZCvYSBjtsVRNJ4TLeRYW8FmpLcXKGhOv9OQJGROIzzy2I8AJuXgdesXeZtdj6gaE9/SG8pYkUXEQc2dvEvC8F01eBNS/xJzYOVZsSIXeEVHQBESjBmI/9AZyJF5dFYUqeOmGrcyYC+AKNXf1tm6ngslgpVMyeUhZXYWQjfr+HNbnWsZcNz5wfuyU9pC47lvAwiblUoVQbRb+1ttIxOTlWxmkeLcbSv5F635UU6KznzbCRgx2xHs14vOoVRFlAEiC4h6gNEvsbRp9RwfBmC9ccKjoQ5joQQx98SGjNUMKV7L4XqqvIc9Li5T6lKErm3A3ETlkSHCWDEEh25dhrb+tT9/EldeU8P3fzEHQc4a0I4QpEDdgDcUbPtIj7onunq/FRISdEj2x9XaXN8Z8iNxFIYgadTdX/MkmE/C7RiNEO1I1UD36giEVeN077yfy5pOzPlqvDkhFzGZ8gSjQBwiysAAAA==" alt="Acromint character face">':'')+'<div class="playerName">'+escapeHTML(p.name)+'</div><div class="playerSubtitle">('+escapeHTML(p.minecraft)+')</div></div><div class="playerTitle"><span class="titleIcon">♛</span><span class="titleText">'+escapeHTML(designation)+'</span></div></div></div><div class="modeGrid">'+modeHTML+'</div><div class="playerMeta"><span class="testedCount">'+p.tested+' / '+modes.length+' modes tested</span><span class="score">'+(selectedMode?(tierPoints[p.tiers[selectedMode]]||0):p.points).toLocaleString()+' '+(selectedMode?'MODE RP':'RP')+'</span></div><div class="cardActions"><button type="button" class="cardAction comparePlayerBtn" data-player="'+escapeHTML(p.name)+'">⚔ Compare player</button><button type="button" class="cardAction copyPlayerBtn" data-player="'+escapeHTML(p.name)+'">↗ Copy profile</button></div><details class="playerDescription"><summary>PLAYER DESCRIPTION</summary><div class="descriptionText">'+escapeHTML(description)+'</div>'+ (p.songVideoId?'<div class="profileSong"><div class="profileSongTitle">♫ PROFILE THEME · '+escapeHTML(p.songTitle||"Custom song")+'</div><div class="profileSongFrame"><iframe title="Profile theme song" data-song-id="'+escapeHTML(p.songVideoId)+'" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><small>Open this profile description to load the song. If playback does not start automatically, press play.</small></div>':'')+'</details></article>';
+ }).join("");
+}
+
+// Leaderboard already rendered immediately after player data initialization.
+document.getElementById("players").addEventListener("toggle",e=>{
+ if(!e.target.matches(".playerDescription"))return;
+ const frame=e.target.querySelector("iframe[data-song-id]");
+ if(!frame)return;
+ if(e.target.open){const id=frame.dataset.songId;frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1&playsinline=1&rel=0";}
+ else if(frame.src){frame.src="";}
+},true);
+
+document.getElementById("search").addEventListener("input",render);
+modeFilter.addEventListener("change",render);
+document.getElementById("sortFilter").addEventListener("change",render);
+document.getElementById("clearSearch").addEventListener("click",()=>{document.getElementById("search").value="";modeFilter.value="";render();document.getElementById("search").focus();sfx("click");});
+
+
+
+
+
+/* ACRO TIERS COMMUNITY HUB — client-side tools based on published leaderboard data */
+const hubProfileGrid=document.getElementById("hubProfileGrid");
+const hubAchievements=document.getElementById("hubAchievements");
+const opponentMode=document.getElementById("opponentMode");
+const tierOptions=["HT1","HT2","HT3","HT4","HT5","MT1","MT2","MT3","MT4","MT5","LT1","LT2","LT3","LT4","LT5","ST1","ST2","ST3","ST4","ST5"];
+modes.forEach(m=>{const o=document.createElement("option");o.value=m.name;o.textContent=m.name;opponentMode.appendChild(o);});
+tierOptions.forEach(t=>{const o=document.createElement("option");o.value=t;o.textContent=t;document.getElementById("opponentTier").appendChild(o);});
+function playerPoints(p){return Object.values(p.tiers).reduce((n,t)=>n+(tierPoints[t]||0),0);}
+function strongestMode(p){return modes.filter(m=>tierPoints[p.tiers[m.name]]).sort((a,b)=>tierPoints[p.tiers[b.name]]-tierPoints[p.tiers[a.name]])[0];}
+function playerAwards(p){
+ const ranks=Object.values(p.tiers).filter(t=>tierPoints[t]),best=Math.max(0,...ranks.map(t=>tierPoints[t]));
+ const awards=[];
+ if(ranks.some(t=>t.startsWith("HT")))awards.push("High Tier");
+ if(ranks.length===modes.length)awards.push("Fully Tested");
+ if(ranks.length>=5)awards.push("Versatile Fighter");
+ if(best>=tierPoints.MT1)awards.push("Mode Specialist");
+ if(playerPoints(p)===Math.max(...players.map(playerPoints)))awards.push("Top RP");
+ return awards.length?awards:["Ranked Player"];
+}
+hubProfileGrid.innerHTML=players.map(p=>{const best=strongestMode(p),awards=playerAwards(p);return '<article class="hubMiniProfile"><strong>'+escapeHTML(p.name)+'</strong><p>'+escapeHTML(p.title||"RANKED PLAYER")+' · '+playerPoints(p)+' RP<br>Strongest listed mode: '+(best?escapeHTML(best.name)+" ("+escapeHTML(p.tiers[best.name])+")":"No tested modes")+'</p><button type="button" data-hub-player="'+escapeHTML(p.name)+'">VIEW PROFILE DETAILS</button></article>';}).join("");
+hubProfileGrid.addEventListener("click",e=>{const b=e.target.closest("[data-hub-player]");if(!b)return;const p=players.find(x=>x.name===b.dataset.hubPlayer);if(!p)return;const desc=p.description||"No description provided.";alert(p.name+" ("+(p.minecraft||"Gamertag not listed")+")\n"+(p.title||"RANKED PLAYER")+"\nOverall RP: "+playerPoints(p)+"\n"+modes.map(m=>m.name+": "+(p.tiers[m.name]||"N/A")).join("\n")+"\n\nAchievements: "+playerAwards(p).join(", ")+"\n\n"+desc);});
+document.getElementById("findOpponents").addEventListener("click",()=>{
+ const mode=opponentMode.value,tier=document.getElementById("opponentTier").value,base=tierPoints[tier];
+ const matches=players.filter(p=>tierPoints[p.tiers[mode]]&&p.tiers[mode]!==tier).map(p=>({p,diff:Math.abs(tierPoints[p.tiers[mode]]-base)})).sort((a,b)=>a.diff-b.diff||a.p.name.localeCompare(b.p.name)).slice(0,5);
+ document.getElementById("opponentResults").innerHTML=matches.length?matches.map(x=>'<div class="hubMatch"><strong>'+escapeHTML(x.p.name)+'</strong> · '+escapeHTML(x.p.tiers[mode])+' in '+escapeHTML(mode)+'<br><small>Tier distance: '+x.diff+' RP</small></div>').join(""):"No ranked players have a tested placement in this mode yet.";
+});
+const achievements=players.flatMap(p=>playerAwards(p).map(a=>({name:p.name,award:a})));
+hubAchievements.innerHTML=achievements.map(a=>'<article class="hubAchievement"><strong>'+escapeHTML(a.award)+'</strong><p>'+escapeHTML(a.name)+'</p></article>').join("");
+
+const progressBar=document.getElementById("scrollProgress");
+const backToTop=document.getElementById("backToTop");
+function updateScrollUI(){
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ progressBar.style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+"%";
+ backToTop.classList.toggle("visible",window.scrollY>420);
+}
+window.addEventListener("scroll",updateScrollUI,{passive:true});
+window.addEventListener("resize",updateScrollUI);
+backToTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:document.documentElement.classList.contains("reduceMotion")?"auto":"smooth"}));
+updateScrollUI();
+
+
+
+/* Lightweight synthesized UI sound effects; no external audio files required. */
+const soundToggle=document.getElementById("soundToggle");
+let soundEnabled=true,audioCtx=null;
+function tone(freq,duration=.075,type="sine",volume=.035,delay=0){
+ if(!soundEnabled)return;
+ try{
+  const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+  audioCtx=audioCtx||new Ctx();if(audioCtx.state==="suspended")audioCtx.resume();
+  const start=audioCtx.currentTime+delay,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type=type;osc.frequency.setValueAtTime(freq,start);
+  gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(volume,start+.012);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+  osc.connect(gain);gain.connect(audioCtx.destination);osc.start(start);osc.stop(start+duration+.02);
+ }catch(e){}
+}
+function sfx(name){
+ if(!soundEnabled)return;
+ const patterns={click:[[620,.045,"triangle",.022,0]],open:[[440,.06,"sine",.025,0],[660,.08,"sine",.025,.07]],compare:[[523,.07,"triangle",.03,0],[659,.07,"triangle",.03,.09],[784,.12,"triangle",.03,.18]],hit:[[180,.08,"sawtooth",.018,0],[110,.09,"triangle",.018,.05]],win:[[523,.09,"sine",.03,0],[659,.09,"sine",.03,.11],[784,.1,"sine",.03,.22],[1046,.18,"sine",.03,.34]]};
+ (patterns[name]||patterns.click).forEach(p=>tone(...p));
+}
+soundToggle.addEventListener("click",()=>{
+ soundEnabled=!soundEnabled;soundToggle.setAttribute("aria-pressed",String(soundEnabled));
+ soundToggle.textContent=soundEnabled?"🔊 Sound: ON":"🔇 Sound: OFF";
+ if(soundEnabled){sfx("open");if(document.body.classList.contains("horrorMode"))startHorrorSound();}else{stopHorrorSound();}
+});
+document.querySelectorAll(".action,summary,.compareRun,.liveClose").forEach(el=>el.addEventListener("click",()=>{if(el!==soundToggle)sfx("click");}));
+document.getElementById("runCompare").addEventListener("click",()=>sfx("compare"));
+document.getElementById("closeLive").addEventListener("click",()=>sfx("click"));
+
+
+const settingsToggle=document.getElementById("settingsToggle");
+const settingsPanel=document.getElementById("settingsPanel");
+settingsToggle.addEventListener("click",()=>{
+ const open=settingsPanel.hidden;
+ settingsPanel.hidden=!open;
+ settingsToggle.setAttribute("aria-expanded",String(open));
+ sfx("click");
+});
+document.addEventListener("click",e=>{
+ if(!settingsPanel.hidden&&!settingsPanel.contains(e.target)&&e.target!==settingsToggle){
+  settingsPanel.hidden=true;settingsToggle.setAttribute("aria-expanded","false");
+ }
+});
+const motionSetting=document.getElementById("reducedMotion");
+try{motionSetting.checked=localStorage.getItem("acroReduceMotion")==="true";}catch(e){}
+document.documentElement.classList.toggle("reduceMotion",motionSetting.checked);
+motionSetting.addEventListener("change",e=>{
+ document.documentElement.classList.toggle("reduceMotion",e.target.checked);
+ try{localStorage.setItem("acroReduceMotion",String(e.target.checked));}catch(err){}
+});
+
+const horrorToggle=document.getElementById("horrorToggle");
+let horrorAudio=null,horrorOscillators=[];
+async function startHorrorSound(){
+ try{
+  const Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx||!soundEnabled)return;
+  horrorAudio=horrorAudio||new Ctx();
+  if(horrorAudio.state!=="running")await horrorAudio.resume();
+  if(!soundEnabled||horrorOscillators.length)return;
+  const master=horrorAudio.createGain(),compressor=horrorAudio.createDynamicsCompressor();
+  master.gain.value=.72;
+  compressor.threshold.value=-16;compressor.knee.value=12;compressor.ratio.value=8;compressor.attack.value=.003;compressor.release.value=.2;
+  master.connect(compressor);compressor.connect(horrorAudio.destination);
+  // Audible mid-range drone rather than sub-bass rumble.
+  [92,138,184].forEach((freq,i)=>{
+   const osc=horrorAudio.createOscillator(),gain=horrorAudio.createGain(),filter=horrorAudio.createBiquadFilter();
+   osc.type=i===2?"sawtooth":"triangle";osc.frequency.value=freq;
+   filter.type="lowpass";filter.frequency.value=520+i*180;gain.gain.value=.055;
+   osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start();
+   horrorOscillators.push({osc,gain});
+  });
+  // Distinct rising/falling eerie wail, scheduled immediately after audio unlock.
+  const t=horrorAudio.currentTime+.08;
+  const wail=horrorAudio.createOscillator(),wg=horrorAudio.createGain(),wf=horrorAudio.createBiquadFilter();
+  wail.type="sawtooth";wail.frequency.setValueAtTime(330,t);wail.frequency.exponentialRampToValueAtTime(880,t+.38);wail.frequency.exponentialRampToValueAtTime(440,t+1.05);
+  wf.type="bandpass";wf.frequency.value=1250;wf.Q.value=.8;
+  wg.gain.setValueAtTime(.0001,t);wg.gain.exponentialRampToValueAtTime(.2,t+.12);wg.gain.setValueAtTime(.16,t+.65);wg.gain.exponentialRampToValueAtTime(.0001,t+1.18);
+  wail.connect(wf);wf.connect(wg);wg.connect(master);wail.start(t);wail.stop(t+1.2);
+  // Short, clearly audible cartoon splat pop.
+  const thump=horrorAudio.createOscillator(),tg=horrorAudio.createGain();
+  thump.type="sine";thump.frequency.setValueAtTime(155,t+1.22);thump.frequency.exponentialRampToValueAtTime(58,t+1.52);
+  tg.gain.setValueAtTime(.0001,t+1.22);tg.gain.exponentialRampToValueAtTime(.28,t+1.26);tg.gain.exponentialRampToValueAtTime(.0001,t+1.56);
+  thump.connect(tg);tg.connect(master);thump.start(t+1.22);thump.stop(t+1.58);
+ }catch(e){console.warn("Horror audio unavailable:",e);}
+}
+function stopHorrorSound(){
+ horrorOscillators.forEach(x=>{try{x.gain.gain.setTargetAtTime(.0001,horrorAudio.currentTime,.12);x.osc.stop(horrorAudio.currentTime+.5)}catch(e){}});
+ horrorOscillators=[]; 
+}
+function setCrypticLanguage(active){
+ const root=document.body;
+ if(active){
+  root.dataset.horrorTitle=document.title;document.title="ᚷ𖤐ᛉ ⟁ ᚦ𐌗";
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  const glyphs=["ᚷ","𖤐","ᛉ","⟁","ᚦ","𐌗","ᛟ","⟟","ᚱ","𖦹","ᛞ","ᚾ"];
+  nodes.forEach(node=>{
+   const p=node.parentElement;if(!p||p.closest("script,style,#horrorOverlay,#horrorToggle"))return;
+   if(!node.nodeValue.trim())return;
+   node.__acroOriginal=node.nodeValue;
+   node.nodeValue=node.nodeValue.replace(/[^\s]+/g,word=>Array.from(word).map((ch,i)=>/[.,:;!?·—–()]/.test(ch)?ch:glyphs[(word.charCodeAt(i%word.length)+i)%glyphs.length]).join(""));
+  });
+ }else{
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()){const n=walker.currentNode;if(n.__acroOriginal!==undefined){n.nodeValue=n.__acroOriginal;delete n.__acroOriginal;}}
+  if(root.dataset.horrorTitle){document.title=root.dataset.horrorTitle;delete root.dataset.horrorTitle;}
+ }
+}
+document.addEventListener("DOMContentLoaded",()=>{
+ const horrorToggle=document.getElementById("horrorToggle");
+ if(!horrorToggle)return;
+ horrorToggle.addEventListener("click",()=>{
+ const active=!document.body.classList.contains("horrorMode");
+ document.body.classList.toggle("horrorMode",active);
+ setCrypticLanguage(active);
+ horrorToggle.setAttribute("aria-pressed",String(active));
+ horrorToggle.title=active?"Exit horror mode":"Enter horror mode";
+ horrorToggle.setAttribute("aria-label",active?"Exit horror theme":"Toggle horror theme");
+ if(active){startHorrorSound();}else{stopHorrorSound();}
+ });
+
+});
+
+const goodnessToggle=document.getElementById("goodnessToggle");
+if(goodnessToggle){
+ goodnessToggle.addEventListener("click",()=>{
+  const active=!document.body.classList.contains("goodnessMode");
+  document.body.classList.toggle("goodnessMode",active);
+  goodnessToggle.setAttribute("aria-pressed",String(active));
+  goodnessToggle.title=active?"Exit goodness mode":"Enter goodness mode";
+  if(active&&document.body.classList.contains("horrorMode")){
+   document.body.classList.remove("horrorMode");
+   setCrypticLanguage(false);
+   horrorToggle.setAttribute("aria-pressed","false");
+   horrorToggle.title="Enter horror mode";
+   horrorToggle.setAttribute("aria-label","Toggle horror theme");
+   stopHorrorSound();
+  }
+  sfx("open");
+ });
+}
+
+
+
+
+</script>
+<div id="acroSnowfall" aria-hidden="true"></div>
+<script>
+(function(){
+ const layer=document.getElementById("acroSnowfall");
+ if(!layer||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const count=42;
+ for(let i=0;i<count;i++){
+  const flake=document.createElement("span");
+  flake.className="snowflake";
+  flake.textContent=i%4===0?"✧":"❄";
+  flake.style.setProperty("--snow-left",(Math.random()*100)+"%");
+  flake.style.setProperty("--snow-size",(8+Math.random()*12)+"px");
+  flake.style.setProperty("--snow-opacity",(0.3+Math.random()*0.55).toFixed(2));
+  flake.style.setProperty("--snow-duration",(9+Math.random()*15)+"s");
+  flake.style.setProperty("--snow-delay",(-Math.random()*24)+"s");
+  flake.style.setProperty("--snow-drift",(-35+Math.random()*70)+"px");
+  layer.appendChild(flake);
+ }
+})();
+</script>
+</body></html>

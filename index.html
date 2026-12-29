@@ -471,6 +471,41 @@ body.goodnessMode #goodnessToggle{opacity:1}
 @media(max-width:560px){.hubCollapseSummary{padding:14px}.hubCollapsibleBody{padding:0 14px 14px}.hubChevron{flex-basis:48px;width:48px;height:48px;font-size:38px}}
 
 
+
+/* NEW YEAR 2027 — limited festive edition */
+body{background:radial-gradient(ellipse at 50% -18%,#45306f 0,#18213b 34%,#0a1222 78%);background-attachment:fixed}
+header{background:radial-gradient(ellipse at 82% 0%,#7652a044,transparent 38%),linear-gradient(125deg,#172746f5,#101a31f5 62%,#282044f2);border-bottom:1px solid #6b5a9b}
+header:before{opacity:.28;background-image:radial-gradient(circle,#f7d98a 1px,transparent 1.7px),radial-gradient(circle,#9bdcff 1px,transparent 1.7px);background-size:43px 43px,67px 67px;background-position:0 0,19px 23px;mask-image:linear-gradient(to bottom,black,transparent)}
+.logo{color:#fff4d4;text-shadow:0 0 18px #f4c75b55,0 0 36px #9e78e344}
+.newYearBadge{display:inline-block;vertical-align:middle;margin-left:5px;padding:4px 8px;border:1px solid #f7d98a99;border-radius:8px;background:linear-gradient(135deg,#f8dc91,#b98535);color:#201a31;font-size:12px;letter-spacing:1px;box-shadow:0 0 18px #f5cf6a44}
+.tagline{color:#b8c8e8}
+.hero h1{background:linear-gradient(100deg,#fff8e8 4%,#c9dcff 48%,#f7d477 82%,#d9b5ff 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.eyebrow{background:linear-gradient(100deg,#25375a,#49366d);border-color:#8b78b9;color:#f5dfaa;box-shadow:0 0 22px #a98ce522}
+.primary{background:linear-gradient(135deg,#ffe7a2,#d6a647);color:#211a2b;border-color:#fff0c5}
+.secondary{background:linear-gradient(135deg,#30476e,#392b59);border-color:#6d6a9e;color:#f2f3ff}
+.stat{background:linear-gradient(145deg,#2a3152,#1a2440);border-color:#5b5686}
+.stat strong,.score{color:#ffdc83}
+.playerCard{background:linear-gradient(145deg,#202b49,#141e35 75%);border-color:#4a5078}
+.playerCard:after{background:linear-gradient(90deg,transparent,#f7d477,#a98ce5,transparent);opacity:.8}
+.playerCard:hover{border-color:#9b8acb}
+.rankBanner{box-shadow:inset 0 0 25px #fff3,0 5px 16px #05081688}
+.modeIcon{background:linear-gradient(145deg,#263657,#111b31);box-shadow:0 0 0 1px #59628b}
+.mode:hover .modeIcon{box-shadow:0 0 0 2px #f7d477aa,0 0 22px #a98ce544}
+.modeTier{background:#293453;border-color:#ffffff18}
+.pvpCompare{background:linear-gradient(145deg,#242e4d,#151e35);border-color:#655b91}
+.pvpCompare summary,.settingsHeading,.playerDescription summary:after{color:#ffdc83}
+.settingsPanel{background:#202b49;border-color:#7769a6}
+.compareRun{background:linear-gradient(135deg,#ffe7a2,#d6a647);color:#211a2b}
+.liveArena{background:linear-gradient(145deg,#172542,#292044);border-color:#625b91}
+.liveFeed{background:#101a30;border-color:#4a527a}
+footer{background:#0b1224;border-color:#34345a;color:#aeb8d5}
+.settingsToggle{background:#2c3c61;border-color:#6877a2}
+.topControls .soundToggle{background:#1d3a4a;border-color:#4d8b86}
+@media(prefers-reduced-motion:no-preference){
+ .newYearBadge{animation:newYearGlow 3.5s ease-in-out infinite}
+ @keyframes newYearGlow{0%,100%{box-shadow:0 0 12px #f5cf6a33}50%{box-shadow:0 0 24px #f5cf6a88}}
+}
+@media(prefers-reduced-motion:reduce){.newYearBadge{animation:none!important}}
 </style>
 </head>
 <body>
@@ -499,7 +534,7 @@ body.goodnessMode #goodnessToggle{opacity:1}
   </div>
  </details>
 </div>
-<div class="logo">ACRO TIERS</div><p class="tagline">MINECRAFT BEDROCK • Cubane Java PVP MOD</p>
+<div class="logo">ACRO TIERS <span class="newYearBadge">2027</span></div><p class="tagline">MINECRAFT BEDROCK • Cubane Java PVP MOD</p>
 <section class="hero"><div class="eyebrow">BEDROCK + Cubane Java MOD RANKINGS</div><h1>Prove your skill.<br>Earn your place.</h1><p>Players are ranked across every PvP mode, with individual tiers and one overall leaderboard.</p><div class="actions"><a class="action primary" href="#rankings">View rankings&nbsp; →</a><a class="action secondary socialAction" href="https://discord.gg/nAhzHMUph" target="_blank" rel="noopener noreferrer"><svg class="socialIcon discordIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.3a18 18 0 0 0-4.4-1.4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.4C1.5 9.4.8 13.4 1.2 17.4a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.2 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.6-.8-8.5-3.1-12.1ZM8.8 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg><span>Get tier tested</span></a><a class="action secondary youtubeAction socialAction" href="https://m.youtube.com/@AcromintStudios" target="_blank" rel="noopener noreferrer"><svg class="socialIcon youtubeIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12s0-3.9-.5-5.8ZM9.6 15.7V8.3l6.3 3.7-6.3 3.7Z"/></svg><span>View Official YouTube Channel</span></a></div>
 <details class="pvpCompare">
 <summary>PvP PLAYER COMPARISON</summary>

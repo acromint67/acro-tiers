@@ -506,6 +506,12 @@ footer{background:#0b1224;border-color:#34345a;color:#aeb8d5}
  @keyframes newYearGlow{0%,100%{box-shadow:0 0 12px #f5cf6a33}50%{box-shadow:0 0 24px #f5cf6a88}}
 }
 @media(prefers-reduced-motion:reduce){.newYearBadge{animation:none!important}}
+
+/* Subtle winter snowfall — decorative only */
+#acroSnowfall{position:fixed;inset:0;z-index:999;overflow:hidden;pointer-events:none;contain:strict}
+#acroSnowfall .snowflake{position:absolute;top:-12vh;left:var(--snow-left);color:#f4f8ff;opacity:var(--snow-opacity);font-size:var(--snow-size);line-height:1;text-shadow:0 0 8px #c9e5ff99;animation:snowFall var(--snow-duration) linear var(--snow-delay) infinite}
+@keyframes snowFall{0%{transform:translate3d(0,-5vh,0) rotate(0deg)}100%{transform:translate3d(var(--snow-drift),115vh,0) rotate(300deg)}}
+@media(prefers-reduced-motion:reduce){#acroSnowfall{display:none!important}}
 </style>
 </head>
 <body>
@@ -990,5 +996,25 @@ if(goodnessToggle){
 
 
 
+</script>
+<div id="acroSnowfall" aria-hidden="true"></div>
+<script>
+(function(){
+ const layer=document.getElementById("acroSnowfall");
+ if(!layer||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const count=42;
+ for(let i=0;i<count;i++){
+  const flake=document.createElement("span");
+  flake.className="snowflake";
+  flake.textContent=i%4===0?"✧":"❄";
+  flake.style.setProperty("--snow-left",(Math.random()*100)+"%");
+  flake.style.setProperty("--snow-size",(8+Math.random()*12)+"px");
+  flake.style.setProperty("--snow-opacity",(0.3+Math.random()*0.55).toFixed(2));
+  flake.style.setProperty("--snow-duration",(9+Math.random()*15)+"s");
+  flake.style.setProperty("--snow-delay",(-Math.random()*24)+"s");
+  flake.style.setProperty("--snow-drift",(-35+Math.random()*70)+"px");
+  layer.appendChild(flake);
+ }
+})();
 </script>
 </body></html>

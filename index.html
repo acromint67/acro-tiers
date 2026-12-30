@@ -603,6 +603,27 @@ footer{background:#0b1224;border-color:#34345a;color:#aeb8d5}
  <p class="hubDisclaimer hubFootnote">Community hub preview: profiles and suggestions use the published leaderboard. Public accounts, live messaging and announcement posting require a connected community backend.</p>
 </section>
 
+
+<section class="ownerPanel" id="tierRequestSection">
+ <h2 style="margin:0 0 7px;color:#f5c94b">REQUEST A TIER TEST</h2>
+ <p style="margin:0 0 13px;color:#aebbd0;font-size:13px">Send a request for an official ACRO TIERS test.</p>
+ <button type="button" id="tierGoogleSignIn">Sign in with Google to request / check status</button>
+ <p id="tierAuthStatus" class="ownerStatus" aria-live="polite">Sign in is required so only you can see your request updates.</p>
+ <form id="tierRequestForm" style="display:grid;gap:10px;margin-top:13px">
+  <label>MC Bedrock username<input id="tierBedrockName" required maxlength="32" autocomplete="off" placeholder="Your Minecraft gamertag" style="display:block;width:100%;margin-top:5px;padding:12px;background:#101722;border:1px solid #40536b;border-radius:9px;color:#fff"></label>
+  <label>ACRO TIERS website username<input id="tierSiteName" required maxlength="40" autocomplete="username" placeholder="Your website/player username" style="display:block;width:100%;margin-top:5px;padding:12px;background:#101722;border:1px solid #40536b;border-radius:9px;color:#fff"></label>
+  <label>Email address<input id="tierRequestEmail" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" style="display:block;width:100%;margin-top:5px;padding:12px;background:#101722;border:1px solid #40536b;border-radius:9px;color:#fff"></label>
+  <label>PvP mode<select id="tierRequestMode" required style="display:block;width:100%;margin-top:5px;padding:12px;background:#101722;border:1px solid #40536b;border-radius:9px;color:#fff"><option value="">Choose a mode</option><option>Sword</option><option>Mace</option><option>Crystal</option><option>TNT Cart</option><option>Spear Mace</option><option>Nether Pot</option><option>Axe</option></select></label>
+  <p style="margin:0;color:#aebbd0;font-size:12px">🔒 Your email is private. It will not appear on public profiles or the leaderboard; only ACRO TIERS staff handling requests can access it. We won't publish or share it publicly.</p>
+  <button type="submit" id="tierRequestSubmit">Submit test request</button>
+ </form>
+ <p id="tierRequestMessage" class="ownerStatus" aria-live="polite"></p>
+ <div id="myTierRequests" style="margin-top:15px"></div>
+ <section id="tierOwnerInbox" class="inboxSection" hidden style="margin-top:18px">
+  <h3 style="color:#f5c94b">OWNER INBOX</h3><div id="tierOwnerRequests"></div>
+ </section>
+</section>
+
 </main>
 <button id="backToTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
 <footer>
@@ -1088,4 +1109,68 @@ if(goodnessToggle){
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!backdrop.hidden)hide();});
 })();
 </script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, query, where, getDocs, doc, updateDoc, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const tierFirebaseConfig={apiKey:"AIzaSyDYukG...rbwxoU",authDomain:"acro-tiers.firebaseapp.com",projectId:"acro-tiers",storageBucket:"acro-tiers.firebasestorage.app",messagingSenderId:"826465388336",appId:"1:826465388336:web:7e090541e722b40d536af5"};
+const tierApp=initializeApp(tierFirebaseConfig,"acroTierRequests");
+const tierAuth=getAuth(tierApp),tierDb=getFirestore(tierApp),tierProvider=new GoogleAuthProvider();
+const tierOwnerEmail="acromint67@gmail.com";
+const tierLogin=document.getElementById("tierGoogleSignIn"),tierAuthStatus=document.getElementById("tierAuthStatus");
+const tierForm=document.getElementById("tierRequestForm"),tierMsg=document.getElementById("tierRequestMessage");
+const myRequests=document.getElementById("myTierRequests"),ownerInbox=document.getElementById("tierOwnerInbox"),ownerRequests=document.getElementById("tierOwnerRequests");
+let tierCurrentUser=null;
+const safeText=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+tierLogin.addEventListener("click",async()=>{try{await signInWithPopup(tierAuth,tierProvider);}catch(e){tierAuthStatus.textContent="Sign-in failed: "+e.message;}});
+function statusLabel(status){return status==="accepted"?"Accepted":status==="rejected"?"Rejected":"Pending";}
+async function loadMyTierRequests(){
+ if(!tierCurrentUser)return;
+ myRequests.innerHTML="<h3 style='color:#f5c94b'>MY REQUESTS</h3><p>Loading…</p>";
+ try{
+  const q=query(collection(tierDb,"tierRequests"),where("requesterUid","==",tierCurrentUser.uid));
+  const snap=await getDocs(q);
+  const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  myRequests.innerHTML="<h3 style='color:#f5c94b'>MY REQUESTS</h3>"+(rows.length?rows.map(r=>'<article class="requestItem"><strong>'+safeText(r.mode)+'</strong><p>Bedrock: '+safeText(r.bedrockUsername)+' · Website: '+safeText(r.siteUsername)+'</p><p>Status: <b>'+statusLabel(r.status)+'</b></p>'+(r.staffNote?'<p>Staff note: '+safeText(r.staffNote)+'</p>':'')+'</article>').join(""):"<p>No requests submitted yet.</p>");
+ }catch(e){myRequests.textContent="Could not load your requests. Check the Firestore rules are published.";console.error(e);}
+}
+async function loadOwnerInbox(){
+ if(!tierCurrentUser||tierCurrentUser.email?.toLowerCase()!==tierOwnerEmail)return;
+ ownerInbox.hidden=false;ownerRequests.innerHTML="<p>Loading requests…</p>";
+ try{
+  const snap=await getDocs(query(collection(tierDb,"tierRequests"),orderBy("createdAt","desc")));
+  ownerRequests.innerHTML=snap.empty?"<p>No test requests yet.</p>":snap.docs.map(d=>{
+   const r=d.data(),id=d.id;
+   return '<article class="requestItem" data-request="'+safeText(id)+'"><strong>'+safeText(r.mode)+' · '+safeText(r.status||"pending")+'</strong><p>Bedrock: '+safeText(r.bedrockUsername)+'</p><p>Website username: '+safeText(r.siteUsername)+'</p><p>Email (private): '+safeText(r.email)+'</p><small>Submitted by signed-in account '+safeText(r.requesterUid)+'</small><div class="inboxActions"><button type="button" data-status="accepted">Accept</button><button type="button" data-status="rejected">Reject</button><button type="button" data-status="pending">Set pending</button></div></article>';
+  }).join("");
+ }catch(e){ownerRequests.textContent="Could not load inbox. Check that the Firestore rules below have been published.";console.error(e);}
+}
+ownerRequests.addEventListener("click",async e=>{
+ const b=e.target.closest("button[data-status]");if(!b)return;
+ const card=b.closest("[data-request]");if(!card)return;
+ try{await updateDoc(doc(tierDb,"tierRequests",card.dataset.request),{status:b.dataset.status,updatedAt:serverTimestamp()});await loadOwnerInbox();}catch(err){alert("Status update failed. Check Firestore rules.");console.error(err);}
+});
+tierForm.addEventListener("submit",async e=>{
+ e.preventDefault();if(!tierCurrentUser){tierMsg.textContent="Please sign in with Google first.";return;}
+ const bedrockUsername=document.getElementById("tierBedrockName").value.trim();
+ const siteUsername=document.getElementById("tierSiteName").value.trim();
+ const email=document.getElementById("tierRequestEmail").value.trim();
+ const mode=document.getElementById("tierRequestMode").value;
+ if(!bedrockUsername||!siteUsername||!email||!mode)return;
+ const submit=document.getElementById("tierRequestSubmit");submit.disabled=true;tierMsg.textContent="Submitting…";
+ try{
+  await addDoc(collection(tierDb,"tierRequests"),{bedrockUsername,siteUsername,email,mode,requesterUid:tierCurrentUser.uid,status:"pending",staffNote:"",createdAt:serverTimestamp()});
+  tierForm.reset();tierMsg.textContent="Request submitted! You can check its status in MY REQUESTS below.";
+  await loadMyTierRequests();if(tierCurrentUser.email?.toLowerCase()===tierOwnerEmail)await loadOwnerInbox();
+ }catch(err){tierMsg.textContent="Could not submit. The Firestore security rules may need to be published.";console.error(err);}
+ finally{submit.disabled=false;}
+});
+onAuthStateChanged(tierAuth,async user=>{
+ tierCurrentUser=user;
+ if(user){tierAuthStatus.textContent="Signed in as "+user.email;tierLogin.textContent="Signed in with Google";document.getElementById("tierRequestEmail").value=user.email||"";await loadMyTierRequests();await loadOwnerInbox();}
+ else{tierAuthStatus.textContent="Sign in is required to submit requests and privately view their status.";tierLogin.textContent="Sign in with Google to request / check status";myRequests.innerHTML="";}
+});
+</script>
+
 </body></html>

@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner() {
+      return signedIn() && request.auth.token.email == "acromint67@gmail.com";
+    }
+    match /tierRequests/{requestId} {
+      allow create: if signedIn()
+        && request.resource.data.requesterUid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.status == "pending"
+        && request.resource.data.keys().hasAll([
+          "bedrockUsername", "siteUsername", "email", "mode",
+          "requesterUid", "status", "staffNote", "createdAt"
+        ]);
+      allow read: if signedIn()
+        && (isOwner() || resource.data.requesterUid == request.auth.uid);
+      allow update: if isOwner()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["status", "updatedAt"]);
+      allow delete: if isOwner();
+    }
+  }
+}

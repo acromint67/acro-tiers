@@ -50,7 +50,7 @@ header,.hero,.board-top,.board-footer,aside,footer{display:none!important}
 const pieceAsset=p=>"https://lichess1.org/assets/piece/cburnett/"+(p===p.toUpperCase()?"w":"b")+p.toUpperCase()+".svg";
 const initial=["r","n","b","q","k","b","n","r",..."pppppppp",...Array(32).fill(""),..."PPPPPPPP","R","N","B","Q","K","B","N","R"];
 const $=id=>document.getElementById(id);
-let state,history,selected=-1,lastMove=null,ended=false,cpuTimer=null;
+let state,history,selected=-1,lastMove=null,ended=false,cpuTimer=null,flipped=false;
 const clone=s=>({b:s.b.slice(),turn:s.turn,castle:s.castle,ep:s.ep,half:s.half,full:s.full});
 function fresh(){return {b:initial.slice(),turn:"w",castle:"KQkq",ep:-1,half:0,full:1}}
 const row=i=>Math.floor(i/8),col=i=>i%8,inside=(r,c)=>r>=0&&r<8&&c>=0&&c<8,white=p=>p!==""&&p===p.toUpperCase(),color=p=>p===""?null:white(p)?"w":"b",opposite=c=>c==="w"?"b":"w",sqName=i=>"abcdefgh"[col(i)]+(8-row(i));
@@ -113,7 +113,7 @@ function render(){
  }
  const moves=allLegal(state),stat=statusText(state,moves);
  
- if(stat==="CHECKMATE"||stat==="STALEMATE"){ended=true;$("wintext").textContent=stat;$("winsub").textContent=stat==="CHECKMATE"?(state.turn==="w"?"Black wins.":"White wins."):"A draw. Nobody takes the crown.";$("winveil").classList.add("show");if(stat==="CHECKMATE")sfx("mate")}
+ if(stat==="CHECKMATE"||stat==="STALEMATE"){ended=true;$("wintext").textContent=stat;$("winsub").textContent=stat==="CHECKMATE"?(state.turn==="w"?"Black wins.":"White wins."):"A draw. Nobody takes the crown.";$("winveil").classList.add("show")}
  else $("winveil").classList.remove("show");
 }
 function onSquare(i){

@@ -127,7 +127,7 @@ function render(){
  for(let visual=0;visual<64;visual++){const index=flipped?63-visual:visual,r=row(index),c=col(index),p=state.b[index],btn=document.createElement("button");btn.type="button";btn.className="square "+((r+c)%2?"dark":"light");btn.setAttribute("role","gridcell");btn.setAttribute("aria-label",sqName(index)+(p?" "+p:" empty"));
   if(selected===index)btn.classList.add("selected");if(lastMove&&(lastMove.from===index||lastMove.to===index))btn.classList.add("last");if(index===checkKing)btn.classList.add("check");
   if(p){const span=document.createElement("span");span.className="piece "+(white(p)?"white":"black");span.textContent=glyph[p];btn.appendChild(span)}
-  if(index===0||index===56){const a=document.createElement("span");a.className="coord rank";a.textContent=String(8-r);btn.appendChild(a)}if(r===7){const a=document.createElement("span");a.className="coord file";a.textContent="abcdefgh"[c];btn.appendChild(a)}
+  if(visual%8===0){const a=document.createElement("span");a.className="coord rank";a.textContent=String(8-r);btn.appendChild(a)}if(Math.floor(visual/8)===7){const a=document.createElement("span");a.className="coord file";a.textContent="abcdefgh"[c];btn.appendChild(a)}
   if(selected>=0&&currentLegal.some(m=>m.from===selected&&m.to===index)){const mark=document.createElement("span");mark.className=state.b[index]?"capture-ring":"dot";btn.appendChild(mark)}
   btn.addEventListener("click",()=>onSquare(index));board.appendChild(btn);
  }

@@ -145,7 +145,7 @@ function undo(){clearTimeout(cpuTimer);if(history.length<=1)return;history.pop()
 
 
 
-$("musicToggle").addEventListener("click",()=>{const dock=$("musicDock"),btn=$("musicToggle"),player=$("phonkPlayer");if(!player.src||player.src==="about:blank"){player.src="https://www.youtube-nocookie.com/embed/Jc1Sh9zNvzA?autoplay=1&controls=1&rel=0";dock.hidden=false;btn.classList.add("on");btn.textContent="♫ PLAYING"}else{dock.hidden=!dock.hidden;if(dock.hidden){player.src="";btn.classList.remove("on");btn.textContent="♫ PHONK"}}});
+$("musicToggle").addEventListener("click",()=>{const dock=$("musicDock"),btn=$("musicToggle"),player=$("phonkPlayer");if(!player.getAttribute("src")){player.src="https://www.youtube-nocookie.com/embed/Jc1Sh9zNvzA?autoplay=1&controls=1&rel=0";dock.hidden=false;btn.classList.add("on");btn.textContent="♫ PLAYING"}else{dock.hidden=!dock.hidden;if(dock.hidden){player.src="";btn.classList.remove("on");btn.textContent="♫ PHONK"}}});
 window.addEventListener("keydown",e=>{if(e.key.toLowerCase()==="r")reset();if(e.key.toLowerCase()==="u")undo()});
 reset();
 })();

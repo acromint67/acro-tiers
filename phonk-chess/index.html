@@ -7,23 +7,23 @@
 <title>PHONK CHESS — Play in the shadows</title>
 <style>
 :root{--bg:#302e2b;--panel:#262421;--panel2:#312e2b;--line:#45413c;--orange:#81b64c;--gold:#f0d9b5;--muted:#b8b3aa;--cream:#f0d9b5;--dark:#769656}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f7f3ed;background:linear-gradient(145deg,#302e2b,#262421 65%,#1e1d1b);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(90deg,transparent 49.8%,#ff8a3d 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#ff8a3d 50%,transparent 50.2%);background-size:72px 72px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
-.wrap{width:min(1500px,100%);margin:auto;padding:14px clamp(10px,2vw,26px) 30px;position:relative}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#262421;color:#f7f3ed;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}body{display:grid;place-items:center;min-height:100dvh}
+body:before{content:none}
+.wrap{width:100%;height:100dvh;display:grid;place-items:center;padding:0;position:relative}
+header,.hero,.board-top,.board-footer,aside,footer{display:none!important}
 .brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border:1px solid #8d4829;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#3a1c11,#151218);color:var(--orange);font-size:25px;box-shadow:0 0 25px #ff6b2420}
 .wordmark{font-weight:1000;letter-spacing:.12em;font-size:16px}.wordmark span{color:var(--orange)}.submark{font-size:10px;letter-spacing:.24em;color:var(--muted);margin-top:3px}
 .pill{border:1px solid #3d332d;background:#18130f;color:#e8b17f;padding:8px 12px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.15em}
 .hero{text-align:center;margin:4px 0 16px}.eyebrow{color:var(--orange);font-size:10px;font-weight:900;letter-spacing:.3em}.hero h1{font-size:clamp(32px,6vw,60px);line-height:.98;margin:10px 0 9px;font-weight:1000;letter-spacing:-.055em}.hero h1 span{color:var(--orange);text-shadow:0 0 30px #ff6b2450}.hero p{margin:0;color:#a9a5ad;font-size:13px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start;max-width:1120px;margin:0 auto}
-.board-card,.side-card{background:linear-gradient(145deg,#17171fdd,#101016f2);border:1px solid #302d35;border-radius:20px;box-shadow:0 18px 55px #0008;overflow:hidden}
+.layout{display:block;width:100%;height:100%;margin:0}
+.board-card{width:100%;height:100%;background:#262421;border:0;border-radius:0;box-shadow:none;overflow:hidden;display:grid;place-items:center}
 .board-top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);gap:10px}.board-tag{font-size:10px;letter-spacing:.2em;font-weight:900;color:#b9b5be}.live{font-size:9px;letter-spacing:.15em;color:#ff9a57;display:flex;align-items:center;gap:7px}.live:before{content:"";height:6px;width:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 12px var(--orange)}
-.board-wrap{padding:clamp(5px,1vw,12px);position:relative;display:flex;justify-content:center;background:#262421}.board{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,min(88vw,78vh,900px));aspect-ratio:1;overflow:hidden;border:3px solid #4c3430;border-radius:9px;box-shadow:0 18px 55px #000b,0 0 45px #ff762018;touch-action:manipulation;container-type:inline-size}
+.board-wrap{width:100%;height:100%;padding:0;position:relative;display:grid;place-items:center;background:#262421}.board{display:grid;grid-template-columns:repeat(8,1fr);width:min(100vw,100dvh);height:min(100vw,100dvh);aspect-ratio:1;overflow:hidden;border:0;border-radius:0;box-shadow:none;touch-action:manipulation;container-type:inline-size}
 .square{border:0;padding:0;position:relative;display:grid;place-items:center;min-width:0;aspect-ratio:1;cursor:pointer;font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;line-height:1}
 .square.light{background:#eeeed2}.square.dark{background:#769656}.square.selected{background:#d79a4f!important;box-shadow:inset 0 0 0 4px #ffe0a0}
 .square.last:after{content:"";position:absolute;inset:0;background:#ffad3d50;pointer-events:none}
 .square.check{box-shadow:inset 0 0 0 5px #ff3d3d, inset 0 0 26px #ff171780}
-.piece{position:relative;z-index:2;width:82%;height:82%;object-fit:contain;filter:drop-shadow(0 3px 2px #0008);pointer-events:none}.piece.move-in{animation:pieceMove .24s cubic-bezier(.2,.8,.25,1) both}@keyframes pieceMove{from{transform:translate(calc(var(--dx)*12.5cqw),calc(var(--dy)*12.5cqw)) scale(1.08)}to{transform:translate(0,0) scale(1)}}.square:active .piece{transform:scale(.88)}
+.piece{position:relative;z-index:2;width:82%;height:82%;object-fit:contain;filter:drop-shadow(0 3px 2px #0008);pointer-events:none}.square:active .piece{transform:scale(.88)}
 .piece.white{filter:drop-shadow(0 2px 1px #2a1b13)}.piece.black{filter:drop-shadow(0 2px 1px #f3d7ad80)}
 .coord{position:absolute;z-index:3;font:700 9px/1 system-ui;opacity:.7;pointer-events:none}.rank{top:4px;left:4px}.file{right:4px;bottom:3px}.light .coord{color:#554035}.dark .coord{color:#f3d9bb}
 .dot{position:absolute;width:24%;height:24%;border-radius:50%;background:#1b1619a8;z-index:1;pointer-events:none}.capture-ring{position:absolute;inset:7%;border:4px solid #ffcb75;border-radius:50%;z-index:1;pointer-events:none;box-shadow:0 0 12px #ff8a3d}
@@ -44,33 +44,13 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;ma
 @media(max-width:520px){.wrap{padding:10px 6px 20px}.side{grid-template-columns:1fr}.side-card.moves-card{grid-column:auto}.board-top{padding:10px 12px}.board-footer{padding:0 12px 12px}.hero h1{font-size:34px}.piece{width:88%;height:88%}}
 </style>
 </head>
-<body>
-<div class="wrap">
-<header><div class="brand"><div class="mark">♞</div><div><div class="wordmark">PHONK <span>CHESS</span></div><div class="submark">PLAY IN THE SHADOWS</div></div></div><div class="pill">BETA · 01</div></header>
-<section class="hero"><div class="eyebrow">NO MERCY. JUST CHECKMATE.</div><h1>MAKE YOUR <span>MOVE.</span></h1><p>Every capture hits different. Every checkmate leaves a mark.</p></section>
-<main class="layout">
-<section class="board-card">
-<div class="board-top"><div class="board-tag">CHESS BOARD / 8 × 8</div><div style="display:flex;align-items:center;gap:12px"><div class="live">LIVE MATCH</div><button class="fullscreen-btn" id="fullscreen">⛶ Full screen</button></div></div>
-<div class="board-wrap"><div id="board" class="board" role="grid" aria-label="Chess board"></div><div id="winveil" class="winveil"><div class="winbox"><small>THE GAME IS OVER</small><h2 id="wintext">CHECKMATE</h2><p id="winsub">A clean finish.</p><button class="btn primary" id="again">RUN IT BACK</button></div></div></div>
-<div class="board-footer"><span>♙ WHITE AT THE BOTTOM</span><span>SELECT A PIECE → PICK A SQUARE</span></div>
-</section>
-<aside class="side">
-<section class="side-card"><div class="side-title">MATCH STATUS</div><div class="turnline"><div class="turn-icon" id="turnIcon">♙</div><div><div class="turn-name" id="turnName">WHITE TO MOVE</div><div class="turn-sub" id="turnSub">Your move starts here.</div></div></div><div class="status" id="status">Choose a piece to begin.</div><div class="controls"><button class="btn primary" id="reset">↻ New game</button><button class="btn" id="undo">↶ Undo</button><button class="btn full" id="flip">⇅ Flip board</button></div></section>
-<section class="side-card"><div class="side-title">GAME MODE</div><div class="modebar"><button class="btn active" id="cpuMode">VS CPU</button><button class="btn" id="localMode">2 PLAYERS</button></div><div class="note">CPU mode lets you play White against a simple computer opponent. Two-player mode lets friends share the board.</div></section>
-<section class="side-card"><div class="side-title">REAL PHONK PLAYER</div><div class="note" style="margin:0 0 10px">Real tracks from phonk artists — played through YouTube, not generated by this game.</div><iframe class="music-frame" src="https://www.youtube-nocookie.com/embed/4M6Mfjz6noc?rel=0" title="Aggressive phonk playlist" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="note"><a class="music-link" href="https://www.youtube.com/watch?v=4M6Mfjz6noc" target="_blank" rel="noopener">Open playlist on YouTube ↗</a><br>Includes tracks by SHADXWBXRN, KUTE, MC ORSEN, KSLV Noh and more. YouTube controls playback and availability.</div></section>
-<section class="side-card moves-card"><div class="side-title">MOVE HISTORY</div><div id="moves" class="moves"><div class="note">Your moves will appear here.</div></div></section>
-</aside>
-</main>
-<footer>AN ORIGINAL CHESS MINI-GAME · <b>PHONK CHESS</b></footer>
-</div>
-<div id="toast" class="toast">BRUTAL CAPTURE</div>
-<script>
+<body><div class="wrap"><main class="layout"><section class="board-card"><div class="board-wrap"><div id="board" class="board" role="grid" aria-label="Chess board"></div><div id="winveil" class="winveil"><div class="winbox"><small>GAME OVER</small><h2 id="wintext">CHECKMATE</h2><p id="winsub">Black wins.</p><button class="btn primary" id="again">PLAY AGAIN</button></div></div></div></section></main><div id="toast" class="toast">CHECK</div></div><script>
 (function(){
 "use strict";
 const pieceAsset=p=>"https://lichess1.org/assets/piece/cburnett/"+(p===p.toUpperCase()?"w":"b")+p.toUpperCase()+".svg";
 const initial=["r","n","b","q","k","b","n","r",..."pppppppp",...Array(32).fill(""),..."PPPPPPPP","R","N","B","Q","K","B","N","R"];
 const $=id=>document.getElementById(id);
-let state,history,selected=-1,legal=[],lastMove=null,flipped=false,mode="cpu",ended=false,audioCtx=null,toastTimer=null;
+let state,history,selected=-1,lastMove=null,ended=false,cpuTimer=null;
 const clone=s=>({b:s.b.slice(),turn:s.turn,castle:s.castle,ep:s.ep,half:s.half,full:s.full});
 function fresh(){return {b:initial.slice(),turn:"w",castle:"KQkq",ep:-1,half:0,full:1}}
 const row=i=>Math.floor(i/8),col=i=>i%8,inside=(r,c)=>r>=0&&r<8&&c>=0&&c<8,white=p=>p!==""&&p===p.toUpperCase(),color=p=>p===""?null:white(p)?"w":"b",opposite=c=>c==="w"?"b":"w",sqName=i=>"abcdefgh"[col(i)]+(8-row(i));
@@ -125,58 +105,46 @@ function statusText(s,moves){if(!moves.length)return inCheck(s,s.turn)?"CHECKMAT
 function render(){
  const board=$("board");board.innerHTML="";const currentLegal=allLegal(state),checkKing=inCheck(state,state.turn)?kingSquare(state,state.turn):-1;
  for(let visual=0;visual<64;visual++){const index=flipped?63-visual:visual,r=row(index),c=col(index),p=state.b[index],btn=document.createElement("button");btn.type="button";btn.className="square "+((r+c)%2?"dark":"light");btn.setAttribute("role","gridcell");btn.setAttribute("aria-label",sqName(index)+(p?" "+p:" empty"));
-  if(selected===index)btn.classList.add("selected");if(lastMove&&(lastMove.from===index||lastMove.to===index))btn.classList.add("last");if(index===checkKing)btn.classList.add("check");
-  if(p){const span=document.createElement("img");span.className="piece "+(white(p)?"white":"black");span.alt=(white(p)?"White ":"Black ")+({k:"king",q:"queen",r:"rook",b:"bishop",n:"knight",p:"pawn"}[p.toLowerCase()]);span.draggable=false;span.src=pieceAsset(p);if(lastMove&&lastMove.to===index){span.classList.add("move-in");span.style.setProperty("--dx",String(col(lastMove.from)-col(lastMove.to)));span.style.setProperty("--dy",String(row(lastMove.from)-row(lastMove.to)))}btn.appendChild(span)}
+  if(selected===index)btn.classList.add("selected");if(index===checkKing)btn.classList.add("check");
+  if(p){const span=document.createElement("img");span.className="piece "+(white(p)?"white":"black");span.alt=(white(p)?"White ":"Black ")+({k:"king",q:"queen",r:"rook",b:"bishop",n:"knight",p:"pawn"}[p.toLowerCase()]);span.draggable=false;span.src=pieceAsset(p);btn.appendChild(span)}
   if(visual%8===0){const a=document.createElement("span");a.className="coord rank";a.textContent=String(8-r);btn.appendChild(a)}if(Math.floor(visual/8)===7){const a=document.createElement("span");a.className="coord file";a.textContent="abcdefgh"[c];btn.appendChild(a)}
   if(selected>=0&&currentLegal.some(m=>m.from===selected&&m.to===index)){const mark=document.createElement("span");mark.className=state.b[index]?"capture-ring":"dot";btn.appendChild(mark)}
   btn.addEventListener("click",()=>onSquare(index));board.appendChild(btn);
  }
- const moves=allLegal(state),stat=statusText(state,moves);$("turnIcon").textContent=state.turn==="w"?"♙":"♟";$("turnName").textContent=(state.turn==="w"?"WHITE":"BLACK")+" TO MOVE";$("turnSub").textContent=mode==="cpu"?(state.turn==="w"?"You are White · CPU is Black":"Computer is thinking..."):"Local two-player match";
- $("status").textContent=stat==="CHECK"?"King under pressure — find a safe move.":stat==="CHECKMATE"?"Checkmate. The match is finished.":stat==="STALEMATE"?"No legal moves. The game is a draw.":"Choose a piece, then its destination.";
- $("undo").disabled=history.length<=1;$("moves").innerHTML="";
- if(history.length<=1){$("moves").innerHTML='<div class="note">Your moves will appear here.</div>'}else{
-  const played=history.slice(1);for(let j=0;j<played.length;j+=2){const rowEl=document.createElement("div");rowEl.className="move-row";const num=document.createElement("span"),w=document.createElement("span"),b=document.createElement("span");num.className="move-num";num.textContent=(j/2+1)+".";w.textContent=played[j].label;b.textContent=played[j+1]?played[j+1].label:"";rowEl.append(num,w,b);$("moves").append(rowEl)}
- }
- $("moves").scrollTop=$("moves").scrollHeight;
+ const moves=allLegal(state),stat=statusText(state,moves);
+ 
  if(stat==="CHECKMATE"||stat==="STALEMATE"){ended=true;$("wintext").textContent=stat;$("winsub").textContent=stat==="CHECKMATE"?(state.turn==="w"?"Black wins.":"White wins."):"A draw. Nobody takes the crown.";$("winveil").classList.add("show");if(stat==="CHECKMATE")sfx("mate")}
  else $("winveil").classList.remove("show");
 }
 function onSquare(i){
- if(ended||mode==="cpu"&&state.turn==="b")return;
+ if(ended||state.turn==="b")return;
  const moves=allLegal(state);
  if(selected>=0){const choices=moves.filter(m=>m.from===selected&&m.to===i);if(choices.length){if(choices.length>1){choosePromotion(choices);return}makeMove(choices[0]);return}}
  if(color(state.b[i])===state.turn){selected=i;render();return}
  selected=-1;render();
 }
 function choosePromotion(choices){const pick=window.prompt("Promote pawn to: Q (queen), R (rook), B (bishop), N (knight)","Q");if(pick===null)return;const q=pick.toLowerCase();const move=choices.find(m=>m.promo===q)||choices.find(m=>m.promo==="q");makeMove(move)}
-function showToast(text){const t=$("toast");t.textContent=text;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),1050)}
+function showToast(text){const t=$("toast");t.textContent=text;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1050)}
 function makeMove(m,fromCpu){
  const old=state,piece=state.b[m.from],captured=state.b[m.to]||(m.ep?(state.turn==="w"?"p":"P"):""),label=san(state,m),next=apply(state,m),reply=allLegal(next),replyStatus=statusText(next,reply);
- state=next;history.push({state:clone(state),label});lastMove={from:m.from,to:m.to};selected=-1;
- if(captured){showToast("BRUTAL CAPTURE");sfx("capture");$("board").classList.remove("flash");void $("board").offsetWidth;$("board").classList.add("flash")}
- else if(replyStatus==="CHECK"||replyStatus==="CHECKMATE"){showToast(replyStatus==="CHECKMATE"?"CHECKMATE!":"KING UNDER PRESSURE");sfx(replyStatus==="CHECKMATE"?"mate":"check")}
- else if(m.promo){showToast("PROMOTION");sfx("capture")}else sfx("move");
- if(m.promo)showToast("PROMOTION");
+ state=next;history.push({state:clone(state),label});selected=-1;
+ if(captured)showToast("CAPTURE");
+ else if(replyStatus==="CHECK"||replyStatus==="CHECKMATE")showToast(replyStatus);
  render();
- if(!fromCpu&&mode==="cpu"&&!ended&&state.turn==="b")setTimeout(cpuMove,1000);
+ if(!fromCpu&&!ended&&state.turn==="b"){const expected=state;clearTimeout(cpuTimer);cpuTimer=setTimeout(()=>{if(state===expected&&!ended&&state.turn==="b")cpuMove()},1000)}
 }
 function cpuMove(){
  if(ended||mode!=="cpu"||state.turn!=="b")return;const moves=allLegal(state);if(!moves.length){render();return}
  const scored=moves.map(m=>{const target=state.b[m.to],n=apply(state,m),gives=inCheck(n,n.turn),values={p:10,n:30,b:32,r:50,q:90,k:900};return {m,score:(target?(values[target.toLowerCase()]||0)+8:0)+(m.promo?80:0)+(gives?14:0)+Math.random()*13}});
  scored.sort((a,b)=>b.score-a.score);makeMove(scored[0].m,true);
 }
-function reset(){state=fresh();history=[{state:clone(state),label:""}];selected=-1;lastMove=null;ended=false;$("winveil").classList.remove("show");render()}
-function undo(){if(history.length<=1)return;history.pop();if(mode==="cpu"&&history.length>1&&state.turn==="w")history.pop();state=clone(history[history.length-1].state);selected=-1;lastMove=null;ended=false;$("winveil").classList.remove("show");render()}
-function setMode(which){mode=which;$("cpuMode").classList.toggle("active",mode==="cpu");$("localMode").classList.toggle("active",mode==="local");reset()}
-async function audio(){if(!audioCtx){const C=window.AudioContext||window.webkitAudioContext;if(!C){showToast("AUDIO NOT SUPPORTED");return false}audioCtx=new C()}if(audioCtx.state==="suspended"){try{await audioCtx.resume()}catch(e){showToast("TAP TO ENABLE AUDIO");return false}}return audioCtx.state==="running"}
-function tone(freq,duration,type,volume,when){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,when);g.gain.setValueAtTime(volume,when);g.gain.exponentialRampToValueAtTime(.001,when+duration);o.connect(g);g.connect(audioCtx.destination);o.start(when);o.stop(when+duration+.02)}
-function kick(when){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.setValueAtTime(145,when);o.frequency.exponentialRampToValueAtTime(38,when+.19);g.gain.setValueAtTime(.95,when);g.gain.exponentialRampToValueAtTime(.001,when+.24);o.connect(g);g.connect(audioCtx.destination);o.start(when);o.stop(when+.26)}
-function noise(when,volume,duration){const n=Math.floor(audioCtx.sampleRate*duration),buf=audioCtx.createBuffer(1,n,audioCtx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<n;i++)data[i]=Math.random()*2-1;const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),g=audioCtx.createGain();src.buffer=buf;filter.type="highpass";filter.frequency.value=1200;g.gain.setValueAtTime(volume,when);g.gain.exponentialRampToValueAtTime(.001,when+duration);src.connect(filter);filter.connect(g);g.connect(audioCtx.destination);src.start(when);src.stop(when+duration)}
-function sfx(kind){if(!audioCtx)return;const t=audioCtx.currentTime;if(kind==="capture"){tone(110,.28,"sawtooth",.16,t);tone(55,.35,"sine",.5,t)}else if(kind==="check"){tone(660,.18,"square",.09,t);tone(880,.2,"triangle",.08,t+.12)}else if(kind==="mate"){tone(110,.5,"sawtooth",.16,t);tone(82,.7,"sine",.4,t+.08);tone(55,.9,"sine",.34,t+.2)}else tone(330,.08,"triangle",.06,t)}
+function reset(){clearTimeout(cpuTimer);state=fresh();history=[{state:clone(state),label:""}];selected=-1;lastMove=null;ended=false;$("winveil").classList.remove("show");render()}
+function undo(){clearTimeout(cpuTimer);if(history.length<=1)return;history.pop();if(history.length>1&&history[history.length-1].state.turn==="b")history.pop();state=clone(history[history.length-1].state);selected=-1;lastMove=null;ended=false;$("winveil").classList.remove("show");render()}
 
-$("reset").addEventListener("click",reset);$("again").addEventListener("click",reset);$("undo").addEventListener("click",undo);$("cpuMode").addEventListener("click",()=>setMode("cpu"));$("localMode").addEventListener("click",()=>setMode("local"));$("flip").addEventListener("click",()=>{flipped=!flipped;render()});$("fullscreen").addEventListener("click",async()=>{const card=document.querySelector(".board-card");try{if(!document.fullscreenElement){await card.requestFullscreen();$("fullscreen").textContent="⤢ Exit full screen"}else{await document.exitFullscreen();$("fullscreen").textContent="⛶ Full screen"}}catch(e){showToast("FULL SCREEN NOT AVAILABLE")}});document.addEventListener("fullscreenchange",()=>{$("fullscreen").textContent=document.fullscreenElement?"⤢ Exit full screen":"⛶ Full screen"});
+
+
+
+window.addEventListener("keydown",e=>{if(e.key.toLowerCase()==="r")reset();if(e.key.toLowerCase()==="u")undo()});
 reset();
 })();
-</script>
-</body>
-</html>
+</script></body></html>

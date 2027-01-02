@@ -1173,4 +1173,33 @@ onAuthStateChanged(tierAuth,async user=>{
 });
 </script>
 
+
+<style>
+#acroSecretSignal{position:fixed;left:5px;bottom:5px;z-index:9998;width:17px;height:17px;padding:0;border:1px solid #737b85;border-radius:4px;background:#626a73;opacity:.72;cursor:pointer}
+#acroSecretSignal:hover{opacity:1;background:#7b8490}
+#acroEntityScreen{position:fixed;inset:0;z-index:99999;display:none;place-items:center;background:#000;color:#e8e8e8;font-family:Consolas,monospace;padding:24px;text-align:center}
+#acroEntityScreen.active{display:grid}
+#acroEntityScreen .signalWrap{width:min(850px,100%)}
+#acroEntityScreen .signalLabel{color:#777;font-size:10px;letter-spacing:5px;margin-bottom:30px}
+#acroEntityScreen .morseLine{font-size:clamp(15px,3vw,25px);line-height:2.1;letter-spacing:3px;overflow-wrap:anywhere;text-shadow:0 0 12px #aaa}
+#acroEntityScreen .decoded{margin-top:34px;color:#aaa;font-size:clamp(13px,2.6vw,19px);letter-spacing:3px;line-height:1.8}
+#acroEntityScreen .entityBack{margin-top:45px;background:transparent;border:1px solid #444;color:#888;padding:9px 16px;border-radius:4px;font:inherit;font-size:11px;letter-spacing:2px;cursor:pointer}
+#acroEntityScreen .entityBack:hover{border-color:#aaa;color:#fff}
+@keyframes entityBlink{0%,46%,54%,100%{opacity:1}50%{opacity:.22}}
+#acroEntityScreen .morseLine{animation:entityBlink 3.4s infinite}
+@media(prefers-reduced-motion:reduce){#acroEntityScreen .morseLine{animation:none}}
+</style>
+<button id="acroSecretSignal" type="button" aria-label="Open secret message" title=""></button>
+<section id="acroEntityScreen" role="dialog" aria-modal="true" aria-label="Secret Morse code message">
+ <div class="signalWrap">
+  <div class="signalLabel">UNKNOWN TRANSMISSION</div>
+  <div class="morseLine">.... . / .. ... / .-- .- - -.-. .... .. -. --. .-.-.-<br>-.. --- -. - / - .-. -.-- / - --- / -.. . ..-. -.-- / - .... . / . -. - .. - -.-- .-.-.-</div>
+  <div class="decoded">HE IS WATCHING.<br>DONT TRY TO DEFY THE ENTITY.</div>
+  <button class="entityBack" id="acroEntityBack" type="button">RETURN</button>
+ </div>
+</section>
+<script>
+(()=>{const trigger=document.getElementById("acroSecretSignal"),screen=document.getElementById("acroEntityScreen"),back=document.getElementById("acroEntityBack");if(!trigger||!screen||!back)return;function close(){screen.classList.remove("active");trigger.focus()}trigger.addEventListener("click",()=>{screen.classList.add("active");back.focus()});back.addEventListener("click",close);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&screen.classList.contains("active"))close()})})();
+</script>
+
 </body></html>
